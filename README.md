@@ -11,7 +11,12 @@ Use `-o` for compact text and `--json` for JSON. Reconstruction reads JSON at th
 ```sh
 python pycomerge.py compare A.txt B.txt -o comparison.txt --json comparison.json
 python pycomerge.py reconstruct comparison.json A -o recovered-A.txt
+python pycomerge.py merge comparison.json decisions.json -o merged.txt
 ```
+
+Decisions are JSON arrays of records containing the change ID, source letter,
+and exact selected reading. Use IDs and readings from the current comparison.
+An empty decisions array with `--default A` selects source A.
 
 ## Licensing
 

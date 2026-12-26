@@ -449,6 +449,126 @@ def changes(model: dict) -> dict[int, dict]:
     return result
 
 
+def parse_decisions(model: dict, records: list, default: str | None = None) -> tuple[dict, list[str]]:
+    """Validate numbered decisions and optionally check exact quoted evidence."""
+    options = changes(model)
+    picks, warnings = {}, []
+    if not isinstance(records, list):
+        raise ValueError("decisions must be a JSON array")
+    for record in records:
+        if not isinstance(record, list) or len(record) not in (2, 3):
+            raise ValueError("each decision must be [id, side, optional evidence]")
+        number, side = record[:2]
+        if type(number) is not int or number not in options or side not in SIDES:
+            raise ValueError(f"Invalid decision: {record!r}")
+        if number in picks:
+            raise ValueError(f"Duplicate decision {number}")
+        picks[number] = side
+        if len(record) == 3 and record[2] != options[number][side]:
+            warnings.append(f"Change {number}: evidence does not equal selected alternative {side}.")
+    missing = sorted(set(options) - set(picks))
+    if missing:
+        if default not in SIDES:
+            raise ValueError(f"Missing decisions: {missing}; provide them or --default A/B")
+        picks.update({i: default for i in missing})
+        warnings.append(f"Explicit default {default} used for missing changes {missing}.")
+    return picks, warnings
+
+
+def reachable(graph: dict[str, set[str]], start: str, goal: str) -> bool:
+    pending, seen = [start], set()
+    while pending:
+        p = pending.pop()
+        if p == goal:
+            return True
+        if p not in seen:
+            seen.add(p)
+            pending.extend(graph[p] - seen)
+    return False
+
+
+def merge_order(model: dict, active: set[str], picks: dict[int, str]) -> tuple[list[str], list[str]]:
+    """Build pairwise precedence constraints and drop conflicting ones explicitly.
+
+    Priority: invariant order > selected move > one-sided placement. Equal
+    priorities are broken by canonical passage IDs (not by A/B). For a direct
+    contradiction between two move choices, canonical ID order breaks the tie.
+    """
+    positions = {s: {p: i for i, p in enumerate(model["order"][s])} for s in SIDES}
+    moved = {m["passage"]: m["id"] for m in model["moves"]}
+    graph = {p: set() for p in active}
+    warnings, edges = [], []
+    for p, q in combinations(sorted(active), 2):
+        orders = {
+            s: (p, q) if pos[p] < pos[q] else (q, p)
+            for s, pos in positions.items() if p in pos and q in pos
+        }
+        if not orders:
+            continue
+        if len(orders) == 1:
+            edge = next(iter(orders.values()))
+            edges.append((2, *edge, "one-sided placement"))
+        elif orders["A"] == orders["B"]:
+            edges.append((0, *orders["A"], "shared order"))
+        else:
+            votes = [(moved[r], picks[moved[r]]) for r in (p, q) if r in moved]
+            if not votes:
+                raise ValueError(f"No move decision for inverted pair {p}, {q}")
+            chosen = {orders[s] for _, s in votes}
+            desc = ", ".join(f"change {i}={s}" for i, s in votes)
+            if len(chosen) > 1:
+                warnings.append(f"Contradictory move choices for {p}, {q} ({desc}); "
+                                f"using canonical ID order {p} before {q}.")
+                edge = (p, q)
+            else:
+                edge = chosen.pop()
+            edges.append((1, *edge, desc))
+    for _, p, q, reason in sorted(edges):
+        if reachable(graph, q, p):
+            warnings.append(f"Ordering cycle: dropped {p} before {q} ({reason}) "
+                            f"because {q} already precedes {p}.")
+        else:
+            graph[p].add(q)
+    # If two one-sided passages have no common version and no implied order,
+    # their relative placement is unknowable. Report it, not just guess.
+    for p, q in combinations(sorted(active), 2):
+        if not any(p in pos and q in pos for pos in positions.values()):
+            if not reachable(graph, p, q) and not reachable(graph, q, p):
+                warnings.append(f"Placement ambiguous for {p}, {q}; "
+                                "canonical tie-breaking used where necessary.")
+    incoming = {p: 0 for p in active}
+    for successors in graph.values():
+        for q in successors:
+            incoming[q] += 1
+    order = []
+    while incoming:
+        p = min(q for q, degree in incoming.items() if degree == 0)
+        order.append(p)
+        del incoming[p]
+        for q in graph[p]:
+            incoming[q] -= 1
+    return order, warnings
+
+
+def merge(model: dict, records: list, default: str | None = None) -> tuple[str, list[str]]:
+    """Apply choices, with specific warnings for conflicts; never invent text."""
+    picks, warnings = parse_decisions(model, records, default)
+    for dependency in model["dependencies"]:
+        a, b = dependency["ids"]
+        if picks[a] != picks[b]:
+            warnings.append(f"Paired markup choices differ in {dependency['passage']}: "
+                            f"change {a}={picks[a]}, change {b}={picks[b]}.")
+    text = {p["pid"]: read_parts(p["parts"], picks.__getitem__) for p in model["passages"]}
+    active = {p for p, raw in text.items() if raw}
+    order, order_warnings = merge_order(model, active, picks)
+    warnings.extend(order_warnings)
+    for p, q in zip(order, order[1:]):
+        if not text[p].endswith(("\r", "\n")):
+            warnings.append(f"No line terminator between {p} and {q}; "
+                            "selected raw text concatenated without inventing a separator.")
+    return read_parts(model["prefix"], picks.__getitem__) + "".join(text[p] for p in order), warnings
+
+
 def compact_parts(parts: list) -> str:
     def escape(s: str) -> str:
         # Keep actual newlines for readability; escape reserved delimiters and
@@ -518,6 +638,12 @@ def main(argv: list[str] | None = None) -> int:
     reconstruct_cmd.add_argument("model", type=Path)
     reconstruct_cmd.add_argument("side", choices=SIDES)
     reconstruct_cmd.add_argument("-o", "--output", type=Path, required=True)
+    merge_cmd = sub.add_parser("merge", help="Apply numbered A/B decisions")
+    merge_cmd.add_argument("model", type=Path)
+    merge_cmd.add_argument("decisions", type=Path)
+    merge_cmd.add_argument("-o", "--output", type=Path, required=True)
+    merge_cmd.add_argument("--default", choices=SIDES)
+    merge_cmd.add_argument("--warnings", type=Path)
     args = parser.parse_args(argv)
     try:
         if args.command == "compare":
@@ -534,6 +660,14 @@ def main(argv: list[str] | None = None) -> int:
                   f"{sum(bool(p['review']) for p in model['passages'])} flagged matches")
         elif args.command == "reconstruct":
             args.output.write_bytes(reconstruct(load_model(args.model), args.side).encode("utf-8"))
+        else:
+            model = load_model(args.model)
+            text, warnings = merge(model, json.loads(read_text(args.decisions)), args.default)
+            args.output.write_bytes(text.encode("utf-8"))
+            if args.warnings:
+                write_json(args.warnings, warnings)
+            for warning in warnings:
+                print(f"WARNING: {warning}", file=sys.stderr)
     except (ValueError, RuntimeError, OSError) as exc:
         parser.exit(2, f"error: {exc}\n")
     return 0
