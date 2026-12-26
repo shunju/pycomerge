@@ -14,6 +14,30 @@ from modules.decisions import merge
 from modules.html_viewer import render_html
 
 
+def file_identity(path: Path) -> Path | tuple[int, int]:
+    resolved = path.resolve()
+    try:
+        info = resolved.stat()
+    except FileNotFoundError:
+        return resolved
+    return info.st_dev, info.st_ino
+
+
+def check_output_paths(inputs, outputs, *, overwrite_input: bool) -> None:
+    input_files = {} if overwrite_input else {file_identity(path): path for path in inputs}
+    output_files = {}
+    for path in outputs:
+        if path is None:
+            continue
+        identity = file_identity(path)
+        if identity in output_files:
+            raise ValueError(f"outputs {output_files[identity]} and {path} refer to the same file")
+        if identity in input_files:
+            raise ValueError(f"output {path} would overwrite input {input_files[identity]}; "
+                             "use --overwrite-input to allow this")
+        output_files[identity] = path
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -50,8 +74,22 @@ def main(argv: list[str] | None = None) -> int:
     convert_cmd.add_argument("model", type=Path)
     convert_cmd.add_argument("-o", "--output", type=Path, required=True)
     convert_cmd.add_argument("--format", choices=("json", "compact"), required=True)
+    for command in (compare_cmd, reconstruct_cmd, merge_cmd, render_cmd, convert_cmd):
+        command.add_argument("--overwrite-input", action="store_true",
+                             help="Allow an output to overwrite an input file. Outputs must be distinct.")
     args = parser.parse_args(argv)
     try:
+        if args.command == "compare":
+            inputs = args.inputs
+            outputs = (args.output, args.json, args.html)
+        elif args.command == "merge":
+            inputs = (args.model, args.decisions)
+            outputs = (args.output, args.warnings)
+        else:
+            inputs = (args.model,)
+            outputs = (args.output,)
+        check_output_paths(inputs, outputs, overwrite_input=args.overwrite_input)
+
         if args.command == "compare":
             if not any((args.output, args.json, args.html)):
                 raise ValueError("Supply at least one of -o, --json or --html")

@@ -1,4 +1,8 @@
 import json
+import os
+
+import pytest
+
 from pycomerge import main
 from modules.compact_format import load_model
 from .helpers import decisions_for
@@ -28,3 +32,54 @@ def test_compare_json_only(tmp_path):
     b.write_text("Second reading.\n")
     assert main(["compare", str(a), str(b), "--json", str(output)]) == 0
     assert json.loads(output.read_text())["schema"] == 3
+
+
+@pytest.mark.parametrize("alias", ["same", "relative", "symlink", "hardlink"])
+def test_compare_rejects_input_alias_before_writing(tmp_path, monkeypatch, capsys, alias):
+    monkeypatch.chdir(tmp_path)
+    source = tmp_path / "source.txt"
+    source.write_text("First reading.\n")
+    other = tmp_path / "other.txt"
+    other.write_text("Second reading.\n")
+    output = {"same": str(source), "relative": "source.txt"}.get(alias, "alias.txt")
+    if alias == "symlink":
+        (tmp_path / output).symlink_to(source)
+    elif alias == "hardlink":
+        os.link(source, tmp_path / output)
+
+    with pytest.raises(SystemExit) as exc:
+        main(["compare", str(source), str(other), "-o", "new.txt", "--json", output])
+    assert exc.value.code == 2
+    assert "would overwrite input" in capsys.readouterr().err
+    assert source.read_text() == "First reading.\n"
+    assert not (tmp_path / "new.txt").exists()
+
+
+@pytest.mark.parametrize("command", ["compare", "merge"])
+def test_overwrite_input_opt_in_still_rejects_shared_outputs(tmp_path, capsys, command):
+    output = str(tmp_path / "out")
+    if command == "compare":
+        args = ["compare", "A", "B", "-o", output, "--json", output]
+    else:
+        args = ["merge", "model", "decisions", "-o", output, "--warnings", output]
+    with pytest.raises(SystemExit) as exc:
+        main([*args, "--overwrite-input"])
+    assert exc.value.code == 2
+    assert "refer to the same file" in capsys.readouterr().err
+    assert not (tmp_path / "out").exists()
+
+
+def test_convert_overwrite_input_opt_in(tmp_path, capsys):
+    a, b, model = (tmp_path / name for name in ("A", "B", "comparison"))
+    a.write_text("First reading.\n")
+    b.write_text("Second reading.\n")
+    assert main(["compare", str(a), str(b), "--json", str(model)]) == 0
+    original = model.read_bytes()
+    args = ["convert", str(model), "--format", "compact", "-o", str(model)]
+    with pytest.raises(SystemExit) as exc:
+        main(args)
+    assert exc.value.code == 2
+    assert "--overwrite-input" in capsys.readouterr().err
+    assert model.read_bytes() == original
+    assert main([*args, "--overwrite-input"]) == 0
+    assert load_model(model) == json.loads(original)

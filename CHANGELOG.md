@@ -1,5 +1,9 @@
 # Changelog
 
+## Changes since 0.3.0
+
+- Reject shared output paths and require opt-in to overwrite an input.
+
 ## 0.3.0
 
 - Reconcile pairwise alignments across multiple sources, with minimum and mean similarity modes and rejected-link diagnostics.
