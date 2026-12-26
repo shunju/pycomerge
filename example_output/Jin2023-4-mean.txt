@@ -1,0 +1,104 @@
+pycomerge 3
+META {"schema":3,"canonical_side":"C","sources":{"A":"46ec8c22178fec1393ac3ea8cf11b662a70141e04313e571d0b3b8a2a5454c79","B":"bc115e74017f16063c3a07c94875cbdfaedf047b9e5bfe2881583c4de4b95866","C":"30fe2364e677c7eb7fca486ac86ef48b1ecf022b2427a5cc4c5352cd98f6473d","D":"558965dde0016fd313244eac9d3331bfc876a1c39d2acdc4c7e4f197d25fc7bb"},"settings":{"min_similarity":0.75,"min_weight":0.0,"max_group":3,"group_penalty":4.0,"ambiguity_margin":0.05,"review_similarity":0.85,"presentation_order":"auto","group_repeated":false,"cluster_similarity_mode":"mean"},"presentation_side":"D","presentation_scores":{"A":2065.0,"B":3849.0,"C":2065.0,"D":9413.666667},"source_names":{"A":"Jin2023-gemma.txt","B":"Jin2023-granite.txt","C":"Jin2023-ornith.txt","D":"Jin2023-quark.txt"}}
+ORDER A: P001 P002 P003 P004 P011 P015 P019 P020 P021 P012 P013 P014
+ORDER B: P001 P002 P003 P004 P007 P008 P009 P010 P011 P015 P019 P024 P012 P013 P014 P025 P021 P026 P027 P028 P029
+ORDER C: P001 P002 P003 P004 P008 P009 P010 P011 P015 P019 P020 P021 P022 P023 P012 P013 P014
+ORDER D: P001 P002 P003 P004 P005 P006 P008 P009 P010 P011 P012 P013 P014 P015 P016 P017 P018 P019 P020 P021
+BACKBONE: P001 P002 P003 P004 P008 P009 P010 P011 P015 P019 P020 P021
+PREFIX	
+P001 A:1 B:1 C:1 D:1 1:1:1:1 1.0 1518.0
+Source: Jiaye Jin, Toshiki Wulf, Marcel Jorewitz, Thomas Heine, and Knut R. Asmis. “Vibrational spectroscopy of Cu⁺(H₂)₄: about anharmonicity and fluxionality.” Physical Chemistry Chemical Physics 25 (2023), 5262–5270. https://doi.org/10.1039/D2CP05802B\n
+
+P002 A:2 B:2 C:2 D:2 1:1:1:1 1.0 720.0
+Source license: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/\n
+
+P003 A:3 B:3 C:3 D:3 1:1:1:1 1.0 1002.0
+Changes: excerpt as transcribed by OCR and a language model (see SOURCES.md for details). An attribution header was added; the archived reading is otherwise unchanged.\n
+
+P004 A:4-5 B:4-5 C:4-5 D:4-5 1:1:1:1 1.0 366.0
+The transcription includes errors for demonstrative purposes.\n\n
+
+P005 A:- B:- C:- D:6-7 0:0:0:1 null null
+{1:""|""|""|"<think>\n\n"}
+
+P006 A:- B:- C:- D:8-9 0:0:0:1 null null
+{2:""|""|""|"</think>\n\n"}
+
+P007 A:- B:6-7 C:- D:- 0:1:0:0 null null
+{3:""|"# PCCP\n\n"|""|""}
+
+PRESENCE P008	{4:"absent"|"present"|"present"|"present"}
+P008 A:- B:8-9 C:6-7 D:10-11 0:1:1:1 0.916667 17.719
+{5:null|"#"|""|""}# PAPER\n\n
+
+PRESENCE P009	{6:"absent"|"present"|"present"|"present"}
+P009 A:- B:10-11 C:8-9 D:12-13 0:1:1:1 0.904545 133.619
+Published on 31 January 2023{7:null|" <u>"|" | "|". "}Licensed under CC-BY 4.0{8:null|"</u>"|""|""}\n\n
+
+PRESENCE P010	{9:"absent"|"present"|"present"|"present"}
+P010 A:- B:12-13 C:10-11 D:14-15 0:1:1:1 0.962264 144.56
+Cite this: {10:null|"_"|"*"|"*"}Phys. Chem. Chem. Phys.{11:null|"_ "|"*"|"*"}, 2023, 25, 5262\n\n
+
+P011 A:6-9 B:14-15 C:12-15 D:16-19 2:1:2:2 0.864694 725.976
+{12:"# "|""|""|"## "}Vibrational spectroscopy of Cu⁺{13:""|" "|""|""}(H₂)₄: about anharmonicity and fluxionality{14:""|""|" "|""}†{15:"\n\n"|" "|"\n\n"|"\n\n"}Jiaye Jin,{16:"ᵃ"|""|" a"|" a"} Toshiki Wulf,{17:"ᵃᵇᶜ"|""|" abc"|" abc"} Marcel Jorewitz,{18:"ᵃ"|"a"|" a"|" a"} Thomas Heine{19:",ᵃᵇᶜ"|" "|" "|" "}*{20:""|"<sup>"|""|""}{21:""|"bc"|"bc"|"bc"}{22:""|"</sup>"|""|""} and Knut R. Asmis{23:",ᵃ"|" *<sup>a"|" *a"|" *a"}{24:"*"|"</sup>"|""|"*"}\n\n
+
+REVIEW P011 ["Pair C/B: similarity 0.827 below review threshold 0.850","Pair B/A: similarity 0.793 below review threshold 0.850","Pair B/D: similarity 0.816 below review threshold 0.850"]
+P012 A:18 B:22-23 C:28-29 D:20 1:1:1:1 0.968768 912.328
+{25:""|"> "|""|"**"}{26:"ᵃ"|"a"|"a"|"a"}{27:""|""|""|"**"} Wilhelm-Ostwald-Institut für Physikalische und Theoretisch{28:""|""|"e"|"e"} Chemie, Universität Leipzig, Linn{29:"é"|"é"|"e´"|"e´"}str. 2, 04103, Leipzig, Germany. E-mail: knut.asmis@uni-leipzig.de{30:""|""|""|"  "}\n{31:""|"\n"|"\n"|""}
+
+P013 A:19 B:24-25 C:30-31 D:21 1:1:1:1 0.976928 769.289
+{32:""|"> "|""|"**"}{33:"ᵇ"|"b"|"b"|"b"}{34:""|""|""|"**"} Institute of Resource Ecology, Research Site Leipzig, Helmholtz-Zentrum Dresden-Rossendorf, Permoserstr. 15, 04318, Leipzig, Germany{35:""|""|""|"  "}\n{36:""|"\n"|"\n"|""}
+
+P014 A:20-21 B:26-27 C:32-34 D:22-25 2:1:2:2 0.986597 1348.098
+{37:""|"> "|""|"**"}{38:"ᶜ"|"c"|"c"|"c"}{39:""|""|""|"**"} Faculty of Chemistry and Food Chemistry, School of Science, TU Dresden, 01062, Dresden, Germany. E-mail: thomas.heine@tu-dresden.de{40:""|""|""|"  "}{41:"\n"|" "|"\n\n"|"\n\n"}† Electronic supplementary information (ESI) available. See DOI: https://doi.org/10.1039/d2cp05802b\n{42:""|"\n"|""|"\n"}
+
+P015 A:10-11 B:16-17 C:16-17 D:26-27 1:1:1:1 0.996941 7779.202
+The vibrational spectra of the copper(I) cation–dihydrogen complexes Cu⁺{43:""|" "|""|""}(H₂)₄, Cu⁺{44:""|" "|""|""}(D₂)₄ and Cu⁺{45:""|" "|""|""}(D₂)₃H₂ are studied using cryogenic ion trap vibrational spectroscopy in combination with quantum chemical calculations. The infrared photodissociation (IRPD) spectra (2500–7300 cm⁻¹) are assigned based on a comparison to IR spectra calculated using vibrational second-order perturbation theory (VPT2). The IRPD spectra exhibit ≈60 cm⁻¹ broad bands that lack rotational resolution, indicative of rather floppy complexes even at an ion trap temperature of 10 K. The observed vibrational features are assigned to the excitations of dihydrogen stretching fundamentals, combination bands of these fundamentals with low{46:" "|"-"|" "|" "}energy excitations as well as overtone excitations of a minimum-energy structure with {47:"$"|""|""|""}C{48:"_"|""|""|""}s{49:"$"|""|""|""} symmetry. The three distinct dihydrogen positions present in the structure can interconvert via pseudorotations with energy barriers less than 10 cm⁻¹, far below the zero-point vibrational energy. Ab initio Born–Oppenheimer molecular dynamics (BOMD) simulations confirm the fluxional behavior of these complexes and yield an upper limit for the timeframe of the pseudorotation on the order of 10 ps. For Cu⁺{50:""|" "|""|""}(D₂)₃H₂, the H₂ and D₂ loss channels yield different IRPD spectra indicating non-ergodic behavior.\n\n
+
+P016 A:- B:- C:- D:28 0:0:0:1 null null
+{51:""|""|""|"Received 12th December 2022, Accepted 24th January 2023  \n"}
+
+P017 A:- B:- C:- D:29 0:0:0:1 null null
+{52:""|""|""|"DOI: 10.1039/d2cp05802b  \n"}
+
+P018 A:- B:- C:- D:30-31 0:0:0:1 null null
+{53:""|""|""|"rsc.li/pccp\n\n"}
+
+P019 A:12-13 B:18-19 C:18-19 D:32-33 1:1:1:1 0.934641 87.784
+{54:""|"#"|"#"|""}{55:"#"|"#"|"#"|""}# 1 Introduction\n\n
+
+PRESENCE P020	{56:"present"|"absent"|"present"|"present"}
+P020 A:14-15 B:- C:20-21 D:34-35 1:0:1:1 0.999202 4996.014
+Transition metal cations do not only play an important role in dihydrogen activation, but also in efficient H₂/D₂ isotope separation. Recently, substantial progress has been made in developing more sustainable isotope separation methods based on selective adsorption from gaseous mixtures in porous materials.[1–5] Two effects are exploited in such materials: (a) heavier H₂ isotopologues are bound more strongly to the metal center due to their lower zero-point energy (ZPE) contribution to the adsorption energy and (b) they also exhibit a smaller effective kinetic radius as a result of their more localized probability density.[5–9] Porous materials containing undercoordinated Cu(I) adsorption sites, e.g. Cu(I)-MFU-4l, Cu(I)-MOR and Cu(I)-ZSM-5 are found to exhibit superior D₂/H₂ selectivity (>{57:""|null|""|" "}10) also at high temperatures (>{58:""|null|""|" "}77 K).[4,9,10] Understanding the binding of dihydrogen isotopologues to different Cu(I) compounds is therefore important for improving the performance of separation materials. Spectroscopic studies of hydrogen coordination to metal centers in bulk materials typically suffer from structural heterogeneity and hence difficulties in assigning the binding site. This can be avoided by performing experiments on well-defined model compounds isolated in the gas phase using the highly selective and sensitive tool of ion vibrational spectroscopy,[11–14] in particular, in the form of cryogenic ion trap vibrational spectroscopy.[15,16] Another advantage of this approach is that such model compounds are amenable to high-level computational approaches that can be used to benchmark more approximative methods applicable to extended systems.\n\n
+
+P021 A:16-17 B:30-31 C:22-23 D:36 1:1:1:1 0.958464 5308.627
+The copper cation (Cu⁺) represents the simplest form of an under-coordinated Cu(I) site. Cu⁺–H₂ dissociation energies in Cu⁺{59:""|" "|""|""}(H₂)ₙ complexes have been determined by guided ion beam tandem mass spectrometry.{60:"["|"<sup>"|"["|"["}17{61:"]"|"</sup>"|"]"|"]"} Cu⁺ can bind up to four dihydrogen molecules in the first complexation shell. Sequential bond dissociation energies (BDEs) have been obtained from gas{62:" "|"-"|" "|" "}phase equilibrium constants for the reactions Cu⁺{63:""|" "|""|""}(H₂)ₙ → Cu⁺{64:""|" "|""|""}(H₂)ₙ₋₁ + H₂, and amount to 64, 70, 37, and 21 kJ mol⁻¹ for n = 1–4, respectively.{65:"["|"<sup>"|"["|"["}17{66:"]"|"</sup>"|"]"|"]"} Theory indicates that bonding to molecular hydrogen is largely covalent, consisting mainly of electron donation from the σ orbital of H₂ to the empty Cu⁺ 4s orbital and electron backdonation from the filled 3d{67:"ᵧ𝓏"|"<sub>yz"|"_yz"|"_yz"}{68:""|"</sub>"|""|""} (d{69:""|"<sub>"|""|""}π{70:""|"</sub>"|""|""}) orbital to the σ* orbital of H₂.{71:"["|"<sup>"|"["|"["}17{72:"]"|"</sup>"|"]"|"]"} Given the filled d-shell electron configuration ([Ar]3d{73:"¹⁰"|"<sup>10</sup>"|"¹⁰"|"¹⁰"}), Cu⁺ exhibits pronounced backdonation, which leads to strong binding of H₂ and which can be further enhanced by a surrounding framework.{74:"["|"<sup>"|"["|"["}18{75:"]"|"</sup>"|"]"|"]"}\n{76:"\n"|"\n"|"\n"|""}
+
+P022 A:- B:- C:24-25 D:- 0:0:1:0 null null
+{77:""|""|"---\n\n"|""}
+
+P023 A:- B:- C:26-27 D:- 0:0:1:0 null null
+{78:""|""|"**Footnotes:**\n\n"|""}
+
+P024 A:- B:20-21 C:- D:- 0:1:0:0 null null
+{79:""|"Transition metal cations do not only play an important role in dihydrogen activation, but also in efficient H₂/D₂ isotope separation. Recently, substantial progress has been made in developing more sustainable isotope separation methods based on selective adsorption from gaseous mixtures in porous materials.<sup>1–5</sup> Two effects are exploited in such materials: (a) heavier H₂ isotopologues are bound more strongly to the metal center due to their lower zero-point energy (ZPE) contribution to the adsorption energy and (b) they also exhibit a smaller effective kinetic radius as a result of their more localized probability density.<sup>5–9</sup> Porous materials containing undercoordinated Cu(I) adsorption sites, e.g. Cu(I)-MFU-4l, Cu(I)-MOR and Cu(I)-ZSM-5 are found to exhibit superior D₂/H₂ selectivity at high temperatures (477 K).<sup>4,9,10</sup> Understanding the binding of dihydrogen isotopologues to different Cu(I) compounds is therefore important for improving the performance of separation materials. Spectroscopic studies of hydrogen coordination\n\n"|""|""}
+
+P025 A:- B:28-29 C:- D:- 0:1:0:0 null null
+{80:""|"to metal centers in bulk materials typically suffer from structural heterogeneity and hence difficulties in assigning the binding site. This can be avoided by performing experiments on well-defined model compounds isolated in the gas phase using the highly selective and sensitive tool of ion vibrational spectroscopy,<sup>11–14</sup> in particular, in the form of cryogenic ion trap vibrational spectroscopy.<sup>15,16</sup> Another advantage of this approach is that such model compounds are amenable to high-level computational approaches that can be used to benchmark more approximative methods applicable to extended systems.\n\n"|""|""}
+
+P026 A:- B:32-33 C:- D:- 0:1:0:0 null null
+{81:""|"5262 | _Phys. Chem. Chem. Phys._ , 2023, 25, 5262–5270\n\n"|""|""}
+
+P027 A:- B:34-35 C:- D:- 0:1:0:0 null null
+{82:""|"This journal is © the Owner Societies 2023\n\n"|""|""}
+
+P028 A:- B:36-37 C:- D:- 0:1:0:0 null null
+{83:""|"# Output\n\n"|""|""}
+
+P029 A:- B:38 C:- D:- 0:1:0:0 null null
+{84:""|"Return only the restored Markdown document and retain all originally intended scientific information. Use Unicode scientific notation or readable plain text. Do not use LaTeX or HTML.\n"|""|""}
+
+MOVE P012+P013+P014	{85:"P021 < P012+P013+P014 < END; positions 10-12/12"|"P019 < P012+P013+P014 < P021; positions 13-15/21"|"P021 < P012+P013+P014 < END; positions 15-17/17"|"P011 < P012+P013+P014 < P015; positions 11-13/20"}
+RELATED P012 25 27
+RELATED P013 32 34
+RELATED P014 37 39

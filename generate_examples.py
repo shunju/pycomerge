@@ -1,49 +1,44 @@
-"""Build the checked-in demo comparisons from the supplied source files."""
+"""Generate reproducible outputs for the genuine uploaded model transcriptions."""
 from pathlib import Path
+from benchmark import cases
 
 from modules.comparison import compare
-from modules.compact_format import compact
+from modules.compact_format import compact, parse_compact
+from modules.model import changes, fingerprint, read_text, reconstruct, write_json
 from modules.decisions import merge
-from modules.model import changes, read_text, reconstruct, write_json
 from modules.html_viewer import render_html
 
 ROOT = Path(__file__).resolve().parent
-EXAMPLES = ROOT / "examples"
 OUT = ROOT / "example_output"
-
-
-def cases():
-    readings = ('gemma', 'granite', 'ornith', 'quark')
-    return [("Jin2023", [EXAMPLES / f"Jin2023-{label}.txt" for label in readings])]
 
 
 def main():
     OUT.mkdir(exist_ok=True)
-    for name, paths in cases():
+    for name, paths, mode in cases():
         texts = [read_text(path) for path in paths]
-        model = compare(*texts)
+        model = compare(*texts, cluster_similarity_mode=mode)
         model["source_names"] = dict(zip(model["sources"], (path.name for path in paths)))
-        assert all(reconstruct(model, side) == text for side, text in zip("ABCD", texts))
+        view = compact(model)
+        assert parse_compact(view) == model
         write_json(OUT / f"{name}.json", model)
-        (OUT / f"{name}.txt").write_bytes(compact(model).encode("utf-8"))
+        (OUT / f"{name}.txt").write_bytes(view.encode("utf-8"))
         (OUT / f"{name}.html").write_bytes(render_html(model).encode("utf-8"))
-        if name == "Jin2023":
-            body_edit = next(
-                part["id"]
-                for passage in model["passages"]
-                if all(passage["lines"].values()) and min(span[0] for span in passage["lines"].values()) >= 10
-                for part in passage["parts"]
-                if isinstance(part, dict) and part.get("A") and part.get("B") and part["A"] != part["B"]
-            )
-            decisions = []
-            for cid, change in changes(model).items():
-                if change.get("A") is not None:
-                    side = "B" if cid == body_edit else "A"
-                    decisions.append([cid, side, change[side]])
-            merged, warnings = merge(model, decisions)
-            write_json(OUT / "Jin2023-decisions.json", decisions)
-            (OUT / "Jin2023-merged.txt").write_bytes(merged.encode("utf-8"))
-            write_json(OUT / "Jin2023-warnings.json", warnings)
+        for side, original in zip(model["sources"], texts):
+            choices = [[cid, side, v[side]] for cid, v in changes(model).items() if v[side] is not None]
+            result, _ = merge(model, choices)
+            assert result == original == reconstruct(model, side)
+        if name == "Jin2023-3":
+            (OUT / f"{name}-static.html").write_bytes(render_html(model, javascript=False).encode("utf-8"))
+            # Demonstrate fully explicit selection of a source, not a scientific reconciliation.
+            side = "C"
+            choices = [[cid, side, v[side]] for cid, v in changes(model).items() if v[side] is not None]
+            envelope = {"fingerprint": fingerprint(model), "decisions": choices}
+            write_json(OUT / "Jin2023-3-source-C-decisions.json", envelope)
+            merged, warnings = merge(model, envelope)
+            (OUT / "Jin2023-3-source-C-merged.txt").write_bytes(merged.encode("utf-8"))
+            write_json(OUT / "Jin2023-3-source-C-warnings.json", warnings)
+        print(f"{name}: {len(model['passages'])} clusters, {len(changes(model))} decisions, "
+              f"{len(model['rejected_links'])} rejected links")
 
 
 if __name__ == "__main__":

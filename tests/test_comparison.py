@@ -45,33 +45,6 @@ def test_settings_are_not_mutated():
     assert vars(settings)==original
 
 
-def test_jin_reverse_permutation():
-    paths=sorted(EXAMPLES.glob("Jin2023-*.txt"))
-    texts=[read_text(p) for p in paths]
-    a=roundtrip(*texts,group_repeated=True)
-    b=roundtrip(*texts[::-1],group_repeated=True)
-    relabel=dict(zip("ABCD","DCBA"))
-    assert a["order"]=={relabel[s]:order for s,order in b["order"].items()}
-    assert a["backbone"]==b["backbone"]
-    assert a["presentation_side"]==relabel[b["presentation_side"]]
-    assert {i:{s:v[s] for s in a["sources"]} for i,v in changes(a).items()}=={
-        i:{relabel[s]:v[s] for s in b["sources"]} for i,v in changes(b).items()}
-
-
-@pytest.mark.parametrize("n", [2, 3, 4])
-@pytest.mark.parametrize("mode", ["min", "mean"])
-def test_jin_readings(n, mode):
-    paths = sorted(EXAMPLES.glob("Jin2023-*.txt"))
-    texts = [read_text(p) for p in paths[:n]]
-    model = roundtrip(*texts, cluster_similarity_mode=mode)
-    assert len(model["sources"]) == n
-    assert any(
-        all(span and span[0] > text.split("\n\n", 1)[0].count("\n") + 2
-            for span, text in zip((p["lines"][side] for side in model["sources"]), texts))
-        for p in model["passages"]
-    )
-
-
 def test_four_source_joint_move():
     intro = "Archive inventory.\n"
     moved = "Cedar voucher.\nCopper tally.\nParcel stamp.\n"
@@ -98,3 +71,32 @@ def test_table_row_reconciliation_modes():
     assert len(conservative["passages"]) == 2
     assert len(flexible["passages"]) == 1
     assert any("Mean accepted weak pair" in note for p in flexible["passages"] for note in p["review"])
+
+
+@pytest.mark.parametrize("count", (2, 3, 4))
+@pytest.mark.parametrize("mode", ("min", "mean"))
+def test_jin_readings_roundtrip(count, mode):
+    files = sorted(EXAMPLES.glob("Jin2023-*.txt"))
+    assert len(files) == 4
+    texts = [read_text(path) for path in files[:count]]
+    model = roundtrip(*texts, cluster_similarity_mode=mode)
+    assert len(model["sources"]) == count
+    header_lengths = [text.split("\n\n", 1)[0].count("\n") + 2 for text in texts]
+    assert any(
+        all(span and span[0] > header_length
+            for span, header_length in zip(passage["lines"].values(), header_lengths))
+        for passage in model["passages"]
+    )
+
+
+def test_jin_reverse_permutation():
+    texts = [read_text(p) for p in sorted(EXAMPLES.glob("Jin2023-*.txt"))]
+    a = roundtrip(*texts, group_repeated=True)
+    b = roundtrip(*texts[::-1], group_repeated=True)
+    labels = dict(zip("ABCD", "DCBA"))
+    assert a["order"] == {labels[s]: order for s, order in b["order"].items()}
+    assert a["backbone"] == b["backbone"]
+    assert a["presentation_side"] == labels[b["presentation_side"]]
+    assert {i: {s: v[s] for s in a["sources"]} for i, v in changes(a).items()} == {
+        i: {labels[s]: v[s] for s in b["sources"]} for i, v in changes(b).items()
+    }

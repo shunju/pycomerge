@@ -1,42 +1,36 @@
 # pycomerge
 
-Compare independent texts, reconstruct the original readings, and review their differences.
+Compare independent texts, reconstruct the original readings, and merge
+selected readings into a consolidated text. The command line accepts two
+to four UTF-8 input files.
 
-Install runtime dependencies with `python -m pip install -r requirements.txt`.
-
-## Use
-
-Use `-o` for compact text and `--json` for JSON. Both formats support exact reconstruction.
+## Quick start
 
 ```sh
-python pycomerge.py compare A.txt B.txt -o comparison.txt --json comparison.json
-python pycomerge.py reconstruct comparison.json A -o recovered-A.txt
-python pycomerge.py merge comparison.json decisions.json -o merged.txt
-python pycomerge.py convert comparison.txt --format json -o converted.json
-python pycomerge.py render comparison.txt -o comparison.html
-python pycomerge.py compare A.txt B.txt C.txt D.txt -o multi.txt --html multi.html
+python -m pip install -r requirements.txt
+python pycomerge.py compare A.txt B.txt -o comparison.txt --json comparison.json --html comparison.html
+python pycomerge.py reconstruct comparison.txt A -o recovered-A.txt
+python pycomerge.py merge comparison.txt decisions.json -o merged.txt
 ```
 
-Decisions are JSON arrays of records containing the change ID, source letter,
-and exact selected reading. Use IDs and readings from the current comparison.
-An empty decisions array with `--default A` selects source A.
-
-See the [format and behavior reference](FORMAT.md).
+Use `-o` for compact text and `--json` for JSON. You can request either format
+on its own. Source labels follow the order of the input files. The current model uses
+schema 3. Regenerate comparisons from the source texts when moving from
+schema 2.
 
 ## Examples
 
-The [Jin2023 comparison](example_output/Jin2023.txt) shows independent
-OCR and language-model readings of a scientific excerpt. The original
-readings include their source citation and transcription workflow.
+Open the [three-reading Jin viewer](example_output/Jin2023-3.html),
+the [static viewer](example_output/Jin2023-3-static.html), or the
+[four-reading viewer](example_output/Jin2023-4.html). The same cases
+are available as compact text and JSON. For four readings,
+[minimum](example_output/Jin2023-4.txt) and
+[mean](example_output/Jin2023-4-mean.txt) comparisons are available.
+A [fingerprint-bound decisions file](example_output/Jin2023-3-source-C-decisions.json)
+illustrates selecting one source throughout. It has no scientific endorsement.
 
-Open the [offline HTML viewer](example_output/Jin2023.html).
-See the [source notices](examples/SOURCES.md). Run
-`python generate_examples.py` to regenerate the examples.
-
-## History
-
-The early milestones were reconstructed from archived snapshots.
-See [CHANGELOG.md](CHANGELOG.md) for user-visible changes.
+The input files include provenance in the text, and source reuse terms
+are documented alongside them.
 
 ## Licensing
 
@@ -57,6 +51,7 @@ differences from their original sources.
 python -m pip install -r requirements-dev.txt
 python -m pytest -q
 python generate_examples.py
+python benchmark.py
 ```
 
 ### Tested dependency versions
@@ -68,9 +63,9 @@ combinations remains to be verified.
 
 ### Documentation files
 
-- [README.md](README.md) — Quick start, examples, and development commands.
-- [ARCHITECTURE.md](ARCHITECTURE.md) — Modules, invariants, and algorithm details.
-- [FORMAT.md](FORMAT.md) — Comparison formats, decision rules, and viewer details for this version.
-- [CHANGELOG.md](CHANGELOG.md) — User-visible changes and format compatibility by release.
-- [examples/SOURCES.md](examples/SOURCES.md) — Example input provenance, attribution, and reuse terms.
-- [examples/PROMPT_EXAMPLE.md](examples/PROMPT_EXAMPLE.md) — A sample prompt for obtaining editorial decisions.
+- [README.md](README.md) is the quick start, examples guide, and development entry point.
+- [ARCHITECTURE.md](ARCHITECTURE.md) explains the module boundaries and algorithms.
+- [FORMAT.md](FORMAT.md) documents the compact representation, editorial decisions, and viewer.
+- [CHANGELOG.md](CHANGELOG.md) records changes and format compatibility by release.
+- [examples/SOURCES.md](examples/SOURCES.md) records the inputs, attribution, and reuse terms.
+- [examples/PROMPT_EXAMPLE.md](examples/PROMPT_EXAMPLE.md) illustrates a prompt for producing editorial decisions.

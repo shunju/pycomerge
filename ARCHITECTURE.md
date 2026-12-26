@@ -49,8 +49,7 @@ The modules form a directed acyclic dependency graph: comparison orchestrates
 matching, clustering, textdiff, ordering and model; clustering uses matching;
 decisions uses model and ordering; ordering uses matching's normalization and model; the compact codec
 uses model; the viewer consumes a model without matching or editing it.
-The CLI and example generator are separate entry points. The benchmark is
-introduced in the next checkpoint.
+The CLI, example generator and benchmark are separate entry points.
 
 Functions are preferred over service classes. Frozen dataclasses are used
 for bounded typed records (e.g. Settings, Segment, Candidate, Link and
@@ -307,7 +306,8 @@ Generated examples are end-to-end regression fixtures.
 
 Real transcriptions stress markup differences, moves, omissions, duplication
 and model artifacts. Different fixed-width line breaks and repeated identical
-lines can still lead to missed or ambiguous correspondences. Pairwise
+lines can still lead to missed or ambiguous correspondences. The benchmark
+separately measures pairwise matching and reconciliation overhead. Pairwise
 optimality does not imply optimal n-way
 clustering, and successful source reconstruction does not establish that
 the chosen correspondences are accurate. A real-browser visual review and

@@ -21,3 +21,10 @@ def test_cli(tmp_path):
     assert main(["convert",str(view),"-o",str(j),"--format","json"])==0 and load_model(j)==model
     assert main(["render",str(view),"-o",str(h),"--html-columns","CA","--no-js"])==0
     assert "<script>" not in h.read_text()
+
+def test_compare_json_only(tmp_path):
+    a, b, output = [tmp_path / name for name in ("a.txt", "b.txt", "comparison.json")]
+    a.write_text("First reading.\n")
+    b.write_text("Second reading.\n")
+    assert main(["compare", str(a), str(b), "--json", str(output)]) == 0
+    assert json.loads(output.read_text())["schema"] == 3
