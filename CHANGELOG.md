@@ -3,7 +3,8 @@
 ## Changes since 0.3.0
 
 - Reject shared output paths and require opt-in to overwrite an input.
-- `compare`: Report output progress and replace each file only after staging it.
+- all commands: Write output files to temp. staging directory and replace atomically. Report output progress before and after file write.
+- `merge`: Print warnings before writing output files.
 
 ## 0.3.0
 

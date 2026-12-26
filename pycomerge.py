@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 
 from modules.matching import Settings
 from modules.comparison import compare
-from modules.model import SIDES, read_text, write_json, reconstruct, changes
+from modules.model import SIDES, read_text, write_json, json_bytes, reconstruct, changes
 from modules.compact_format import compact, load_model
 from modules.decisions import merge
 from modules.html_viewer import render_html
@@ -41,7 +41,7 @@ def check_output_paths(inputs, outputs, *, overwrite_input: bool) -> None:
         output_files[identity] = path
 
 
-def write_comparison_output(path: Path, label: str, write: Callable[[Path], object]) -> None:
+def write_output(path: Path, label: str, write: Callable[[Path], object]) -> None:
     print(f"Writing {label} output to {path} …", file=sys.stderr, flush=True)
     target = path.resolve()
     try:
@@ -83,7 +83,8 @@ def main(argv: list[str] | None = None) -> int:
     merge_cmd.add_argument("decisions", type=Path)
     merge_cmd.add_argument("-o", "--output", type=Path, required=True)
     merge_cmd.add_argument("--default", choices=SIDES)
-    merge_cmd.add_argument("--warnings", type=Path)
+    merge_cmd.add_argument("--warnings", type=Path,
+                           help="Also save the console warning messages as a JSON list")
     merge_cmd.add_argument("--allow-custom", action="store_true")
     merge_cmd.add_argument("--context-required", action="store_true")
     render_cmd = sub.add_parser("render", help="Generate independent HTML viewer")
@@ -99,6 +100,7 @@ def main(argv: list[str] | None = None) -> int:
         command.add_argument("--overwrite-input", action="store_true",
                              help="Allow an output to overwrite an input file. Outputs must be distinct.")
     args = parser.parse_args(argv)
+    failure_context = ""
     try:
         if args.command == "compare":
             inputs = args.inputs
@@ -123,34 +125,43 @@ def main(argv: list[str] | None = None) -> int:
                   f"{len(model['moves'])} move groups; {len(model['groups'])} repeated-change groups; "
                   f"presentation {model['presentation_side']}", flush=True)
             if args.output:
-                write_comparison_output(args.output, "compact",
-                                        lambda path: path.write_bytes(compact(model).encode("utf-8")))
+                write_output(args.output, "compact",
+                             lambda path: path.write_bytes(compact(model).encode("utf-8")))
             if args.json:
-                write_comparison_output(args.json, "JSON", lambda path: write_json(path, model))
+                write_output(args.json, "JSON", lambda path: write_json(path, model))
             if args.html:
-                write_comparison_output(args.html, "HTML", lambda path: path.write_bytes(
+                write_output(args.html, "HTML", lambda path: path.write_bytes(
                     render_html(model, columns=args.html_columns).encode("utf-8")))
         elif args.command == "reconstruct":
-            args.output.write_bytes(reconstruct(load_model(args.model), args.side).encode("utf-8"))
+            model = load_model(args.model)
+            failure_context = f"Loaded comparison but could not reconstruct source {args.side}: "
+            data = reconstruct(model, args.side).encode("utf-8")
+            failure_context = f"Reconstructed source {args.side} but could not save it to {args.output}: "
+            write_output(args.output, "reconstructed text", lambda path: path.write_bytes(data))
         elif args.command == "render":
-            args.output.write_bytes(render_html(load_model(args.model), javascript=not args.no_js, columns=args.html_columns).encode("utf-8"))
+            model = load_model(args.model)
+            failure_context = "Loaded comparison but could not generate HTML: "
+            data = render_html(model, javascript=not args.no_js, columns=args.html_columns).encode("utf-8")
+            failure_context = f"Generated HTML but could not save it to {args.output}: "
+            write_output(args.output, "HTML", lambda path: path.write_bytes(data))
         elif args.command == "convert":
             model = load_model(args.model)
-            if args.format == "json":
-                write_json(args.output, model)
-            else:
-                args.output.write_bytes(compact(model).encode("utf-8"))
+            label = "JSON" if args.format == "json" else "compact text"
+            failure_context = f"Loaded comparison but could not encode it as {label}: "
+            data = json_bytes(model) if args.format == "json" else compact(model).encode("utf-8")
+            failure_context = f"Prepared {label} but could not save it to {args.output}: "
+            write_output(args.output, label, lambda path: path.write_bytes(data))
         else:
             text, warnings = merge(load_model(args.model), json.loads(read_text(args.decisions)),
                                    args.default, allow_custom=args.allow_custom,
                                    context_required=args.context_required)
-            args.output.write_bytes(text.encode("utf-8"))
-            if args.warnings:
-                write_json(args.warnings, warnings)
             for warning in warnings:
                 print(f"WARNING: {warning}", file=sys.stderr)
+            write_output(args.output, "merged text", lambda path: path.write_bytes(text.encode("utf-8")))
+            if args.warnings:
+                write_output(args.warnings, "warnings", lambda path: write_json(path, warnings))
     except (ValueError, RuntimeError, OSError, KeyError, TypeError) as exc:
-        parser.exit(2, f"error: {exc}\n")
+        parser.exit(2, f"error: {failure_context}{exc}\n")
     return 0
 
 

@@ -30,8 +30,12 @@ def read_text(path: Path) -> str:
     return path.read_bytes().decode("utf-8")
 
 
+def json_bytes(data: Any) -> bytes:
+    return (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+
+
 def write_json(path: Path, data: Any) -> None:
-    path.write_bytes((json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
+    path.write_bytes(json_bytes(data))
 
 
 def digest(text: str) -> str:

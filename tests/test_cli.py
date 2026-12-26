@@ -136,3 +136,87 @@ def test_compare_preserves_destination_if_staging_write_fails(tmp_path, capsys, 
     assert "Done writing" not in error
     assert output.read_text() == "Old output."
     assert not list(tmp_path.glob(".pycomerge-*"))
+
+
+@pytest.mark.parametrize(("command", "options", "label", "milestone", "existing"), [
+    ("reconstruct", ["A"], "reconstructed text", "Reconstructed source A", True),
+    ("render", ["--no-js"], "HTML", "Generated HTML", False),
+    ("convert", ["--format", "json"], "JSON", "Prepared JSON", True),
+    ("convert", ["--format", "compact"], "compact text", "Prepared compact text", False),
+])
+def test_single_output_save_failure_reports_milestone(
+        tmp_path, capsys, monkeypatch, command, options, label, milestone, existing):
+    a, b, model, output = (tmp_path / name for name in ("A", "B", "model.json", "output"))
+    a.write_text("First reading.\n")
+    b.write_text("Second reading.\n")
+    assert main(["compare", str(a), str(b), "--json", str(model)]) == 0
+    capsys.readouterr()
+    if existing:
+        output.write_text("Old output.")
+
+    def fail_replace(staged, destination):
+        assert destination == output
+        assert staged.read_bytes()
+        raise OSError("simulated replacement failure")
+
+    args = [command, str(model), *options, "-o", str(output)]
+    with monkeypatch.context() as patch:
+        patch.setattr(type(output), "replace", fail_replace)
+        with pytest.raises(SystemExit) as exc:
+            main(args)
+    assert exc.value.code == 2
+    result = capsys.readouterr()
+    assert result.out == ""
+    assert result.err == (
+        f"Writing {label} output to {output} …\n"
+        f"error: {milestone} but could not save it to {output}: simulated replacement failure\n"
+    )
+    if existing:
+        assert output.read_text() == "Old output."
+    else:
+        assert not output.exists()
+    assert not list(tmp_path.glob(".pycomerge-*"))
+    assert main(args) == 0
+    result = capsys.readouterr()
+    assert result.out == ""
+    assert result.err.splitlines() == [
+        f"Writing {label} output to {output} …",
+        f"    … Done writing {label} output.",
+    ]
+
+
+def test_merge_reports_warnings_and_completed_text_when_warnings_save_fails(
+        tmp_path, capsys, monkeypatch):
+    a, b, model, decisions, output, warnings = (tmp_path / name for name in
+                                                ("A", "B", "model.json", "decisions.json",
+                                                 "merged.txt", "warnings.json"))
+    a.write_text("The front door is painted blue.\n")
+    b.write_text("The front door is painted red.\n")
+    assert main(["compare", str(a), str(b), "--json", str(model)]) == 0
+    capsys.readouterr()
+    decisions.write_text("[]")
+    warnings.write_text("Old warnings.")
+    replace = type(warnings).replace
+
+    def fail_warnings_replace(staged, destination):
+        if destination == warnings:
+            raise OSError("simulated warnings replacement failure")
+        return replace(staged, destination)
+
+    monkeypatch.setattr(type(warnings), "replace", fail_warnings_replace)
+    with pytest.raises(SystemExit) as exc:
+        main(["merge", str(model), str(decisions), "--default", "A", "-o", str(output),
+              "--warnings", str(warnings)])
+
+    assert exc.value.code == 2
+    warning, *progress = capsys.readouterr().err.splitlines()
+    assert warning.startswith("WARNING: Explicit default A used")
+    assert progress == [
+        f"Writing merged text output to {output} …",
+        "    … Done writing merged text output.",
+        f"Writing warnings output to {warnings} …",
+        "error: simulated warnings replacement failure",
+    ]
+    assert output.read_bytes() == a.read_bytes()
+    assert warnings.read_text() == "Old warnings."
+    assert not list(tmp_path.glob(".pycomerge-*"))
