@@ -3,6 +3,8 @@
 ## Unreleased · 0.3.0
 
 - Reconcile pairwise alignments across multiple sources, with minimum and mean similarity modes and rejected-link diagnostics.
+- Compare two to four readings in the CLI and reconstruct or merge from schema 3 JSON or compact text. Regenerate schema 2 comparison files from the original inputs.
+- Review multi-source alignments in an offline HTML viewer with configurable columns.
 
 ## 0.2.0
 

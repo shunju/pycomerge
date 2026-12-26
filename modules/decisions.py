@@ -45,7 +45,7 @@ def evidence_valid(index: dict[str, list], cid: str, decision: Decision) -> bool
     if cid not in index:  # structural position
         return bool(context) and context in decision.text
     parts = index[cid]
-    for side in SIDES if decision.side == "X" else (decision.side,):
+    for side in (s for s in SIDES if all(isinstance(p,str) or isinstance(p.get(s),str) for p in parts)) if decision.side == "X" else (decision.side,):
         before, after = [], []
         target_seen = False
         for part in parts:
@@ -74,13 +74,15 @@ def parse_decisions(model: dict, records: list | dict, default: str | None = Non
     index = {p["id"]: parts for parts in part_lists(model)
              for p in parts if isinstance(p, dict)}
     groups = model["groups"]
+    if default is not None and default not in model["sources"]:
+        raise ValueError(f"Unknown default source {default}")
     picks, warnings = {}, []
     for record in records:
         if not isinstance(record, list) or len(record) not in (3, 4):
-            raise ValueError("Each v2 decision must be [id, side, exact text, optional context]")
+            raise ValueError("Each decision must be [id, side, exact text, optional context]")
         key, side, text = record[:3]
         cid = str(key) if type(key) in (str, int) else ""
-        if cid not in options or side not in ("A", "B", "X") or not isinstance(text, str):
+        if cid not in options or side not in (*model["sources"], "X") or not isinstance(text, str):
             raise ValueError(f"Invalid decision: {record!r}")
         if cid in picks:
             raise ValueError(f"Duplicate decision {cid}")
@@ -96,42 +98,89 @@ def parse_decisions(model: dict, records: list | dict, default: str | None = Non
         if len(record) == 4 and not isinstance(context, str):
             raise ValueError(f"Change {cid}: context must be a string")
         decision = Decision(side, text, context)
-        if context is not None or context_required:
-            valid = any(evidence_valid(index, m, decision) for m in members)
-            if not valid:
-                message = f"Change {cid}: missing or incorrect contextual evidence"
-                if context_required:
-                    raise ValueError(message)
-                warnings.append(message)
+        # Supplied context is always checked, including unused choices.
+        if context is not None and not any(evidence_valid(index, m, decision) for m in members):
+            message = f"Change {cid}: incorrect contextual evidence"
+            if context_required:
+                raise ValueError(message)
+            warnings.append(message)
         picks[cid] = decision
     resolved = {cid: picks[cid] for cid in changes(model) if cid in picks}
     for group, members in groups.items():
         if group in picks:
             for member in members:
                 resolved.setdefault(member, picks[group])
-    missing = [cid for cid in changes(model) if cid not in resolved]
-    if missing:
-        if default not in SIDES or context_required:
-            raise ValueError(f"Missing decisions: {missing}")
-        for cid in missing:
-            resolved[cid] = Decision(default, options[cid][default])
-        warnings.append(f"Explicit default {default} used for missing changes {missing}.")
-    for cid, decision in resolved.items():
-        if decision.side == "X":
-            p = options[cid]
-            warnings.append(f"Custom change {cid}: A={p['A']!r}, B={p['B']!r}, X={decision.text!r}")
-    return resolved, warnings
+    # Resolve gates first, then text, then placement only for surviving passages.
+    defaulted=[]
+    def require(cid):
+        if cid in resolved:
+            return
+        if default is None or context_required or options[cid].get(default) is None:
+            raise ValueError(f"Missing decision {cid}; no available explicit default")
+        resolved[cid]=Decision(default,options[cid][default])
+        defaulted.append(cid)
+
+    gates={r["passage"]:r["id"] for r in model["presence"]}
+    for cid in gates.values():
+        require(cid)
+    omitted={p for p,cid in gates.items() if resolved[cid].text=="absent"}
+    applicable=set(gates.values())
+    def render(parts):
+        return "".join(p if isinstance(p,str) else resolved[p["id"]].text for p in parts)
+    for p in model["passages"]:
+        pid=p["pid"]
+        cids=[part["id"] for part in p["parts"] if isinstance(part,dict)]
+        if pid in omitted:
+            unused=[cid for cid in cids if cid in resolved]
+            if unused:
+                warnings.append(f"Unused decisions for omitted passage {pid}: {', '.join(unused)}")
+            continue
+        for cid in cids:
+            require(cid)
+            applicable.add(cid)
+        if not render(p["parts"]):
+            omitted.add(pid)
+    for part in model["prefix"]:
+        if isinstance(part,dict):
+            require(part["id"])
+            applicable.add(part["id"])
+    for move in model["moves"]:
+        cid=move["id"]
+        if any(p not in omitted for p in move["passages"]):
+            require(cid)
+            applicable.add(cid)
+        elif cid in resolved:
+            warnings.append(f"Unused move decision {cid} for omitted passages {', '.join(move['passages'])}")
+    if context_required:
+        for cid, decision in picks.items():
+            members = groups.get(cid, [cid])
+            applied = any(m in applicable and resolved.get(m) is decision for m in members)
+            if applied and decision.context is None:
+                raise ValueError(f"Change {cid}: missing contextual evidence")
+    if defaulted:
+        warnings.append(f"Explicit default {default} used for missing changes {defaulted}.")
+    for cid,decision in resolved.items():
+        if cid in applicable and decision.side=="X":
+            p=options[cid]
+            readings=", ".join(f"{s}={p[s]!r}" for s in model["sources"])
+            warnings.append(f"Custom change {cid}: {readings}, X={decision.text!r}")
+    return resolved,warnings
 
 
 def apply_decisions(model: dict, picks: dict[str, Decision], warnings: list[str]) -> tuple[str, list[str]]:
+    gates={r["passage"]:r["id"] for r in model["presence"]}
+    omitted={p for p,cid in gates.items() if picks[cid].text=="absent"}
+    alternatives=changes(model)
     for dep in model["dependencies"]:
-        a, b = dep["ids"]
-        if picks[a].side != picks[b].side or "X" in (picks[a].side, picks[b].side):
-            warnings.append(f"Paired markup choices may differ in {dep['passage']}: "
-                            f"change {a}={picks[a].side}, change {b}={picks[b].side}.")
+        if dep["passage"] in omitted:
+            continue
+        a,b=dep["ids"]
+        known={(alternatives[a][s],alternatives[b][s]) for s in model["sources"]}
+        if (picks[a].text,picks[b].text) not in known:
+            warnings.append(f"Paired markup choices may differ in {dep['passage']}: change {a}={picks[a].side}, change {b}={picks[b].side}.")
     def render(parts):
-        return "".join(p if isinstance(p, str) else picks[p["id"]].text for p in parts)
-    text = {p["pid"]: render(p["parts"]) for p in model["passages"]}
+        return "".join(p if isinstance(p,str) else picks[p["id"]].text for p in parts)
+    text={p["pid"]:render(p["parts"]) for p in model["passages"] if p["pid"] not in omitted}
     active = {p for p, raw in text.items() if raw}
     order, notes = merge_order(model, active, {cid: d.side for cid, d in picks.items()})
     warnings.extend(notes)

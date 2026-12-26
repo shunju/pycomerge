@@ -13,7 +13,7 @@ OUT = ROOT / "example_output"
 
 
 def cases():
-    readings = ('gemma', 'ornith')
+    readings = ('gemma', 'granite', 'ornith', 'quark')
     return [("Jin2023", [EXAMPLES / f"Jin2023-{label}.txt" for label in readings])]
 
 
@@ -22,6 +22,7 @@ def main():
     for name, paths in cases():
         texts = [read_text(path) for path in paths]
         model = compare(*texts)
+        model["source_names"] = dict(zip(model["sources"], (path.name for path in paths)))
         assert all(reconstruct(model, side) == text for side, text in zip("ABCD", texts))
         write_json(OUT / f"{name}.json", model)
         (OUT / f"{name}.txt").write_bytes(compact(model).encode("utf-8"))

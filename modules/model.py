@@ -6,8 +6,8 @@ import json
 from pathlib import Path
 from typing import Any, Iterator
 
-SCHEMA_VERSION = 2
-SIDES = ("A", "B")
+SCHEMA_VERSION = 3
+SIDES = ("A", "B", "C", "D")
 
 
 def presentation_source(model: dict) -> str:
@@ -16,6 +16,13 @@ def presentation_source(model: dict) -> str:
     if side not in SIDES or side not in model["sources"]:
         raise ValueError("Invalid presentation source")
     return side
+
+
+def source_labels(model):
+    sides = list(model["sources"])
+    if not 2 <= len(sides) <= 4 or sides != list(SIDES[:len(sides)]):
+        raise ValueError("Invalid source labels/order")
+    return sides
 
 
 def read_text(path: Path) -> str:
@@ -44,8 +51,8 @@ def read_parts(parts: list, choose) -> str:
 
 def reconstruct(model: dict, side: str) -> str:
     """Reconstruct a single original, validating its SHA-256 digest."""
-    if side not in SIDES:
-        raise ValueError("side must be A or B")
+    if side not in model["sources"]:
+        raise ValueError(f"Unknown source {side}")
     passages = {p["pid"]: p["parts"] for p in model["passages"]}
     choose = lambda _: side
     text = read_parts(model["prefix"], choose) + "".join(
@@ -65,6 +72,7 @@ def part_lists(model: dict):
 def changes(model: dict) -> dict[str, dict]:
     """Index individual textual occurrences and joint move decisions."""
     result = {p["id"]: p for parts in part_lists(model) for p in parts if isinstance(p, dict)}
+    result.update({m["id"]: m for m in model["presence"]})
     result.update({m["id"]: m for m in model["moves"]})
     return result
 

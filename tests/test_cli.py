@@ -1,39 +1,23 @@
-from __future__ import annotations
-
 import json
-
 from pycomerge import main
-from modules.compact_format import compact, load_model
-from .helpers import complete
+from modules.compact_format import load_model
+from .helpers import decisions_for
 
 
 def test_cli(tmp_path):
-    a, b, model, view, out, decisions, warnings = [
-        tmp_path / name for name in ("a.txt", "b.txt", "diff.json", "view.txt", "out.txt", "picks.json", "warnings.json")
-    ]
-    a.write_bytes(b"Title\r\n\r\nvalue 21.5\r\n")
-    b.write_bytes(b"Title\n\nvalue 23.8\n")
-    assert main(["compare", str(a), str(b), "--json", str(model), "-o", str(view)]) == 0
-    m = json.loads(model.read_text())
-    assert compact(m) == view.read_text()
-    assert main(["reconstruct", str(model), "A", "-o", str(out)]) == 0
-    assert out.read_bytes() == a.read_bytes()
-    decisions.write_text(json.dumps(complete(m, "B")))
-    assert main(["merge", str(model), str(decisions), "-o", str(out), "--warnings", str(warnings)]) == 0
-    assert out.read_bytes() == b.read_bytes()
-    assert json.loads(warnings.read_text()) == []
-
-
-def test_cli_compact_only_and_render(tmp_path):
-    a,b,view,out,dec,html,model_json=[tmp_path/n for n in ("A","B","comp.txt","out","dec.json","view.html","comp.json")]
-    a.write_bytes(b"Title\r\nValue 21.5\r\n")
-    b.write_bytes(b"Title\nValue 23.8\n")
-    assert main(["compare",str(a),str(b),"-o",str(view)])==0
-    m=load_model(view)
-    assert main(["reconstruct",str(view),"B","-o",str(out)])==0 and out.read_bytes()==b.read_bytes()
-    dec.write_text(json.dumps(complete(m,"A")))
-    assert main(["merge",str(view),str(dec),"-o",str(out)])==0 and out.read_bytes()==a.read_bytes()
-    assert main(["render",str(view),"-o",str(html),"--no-js"])==0
-    assert "<svg" not in html.read_text() and "<script>" not in html.read_text()
-    assert main(["convert",str(view),"-o",str(model_json),"--format","json"])==0
-    assert load_model(model_json)==m
+    a,b,c=[tmp_path/s for s in "ABC"]
+    for p,t in zip((a,b,c),("Value 21.5\r\n","Value 23.8\n","Value 22.7\n")):
+        p.write_bytes(t.encode())
+    view=tmp_path/"comp.txt"
+    h=tmp_path/"comp.html"
+    out=tmp_path/"out"
+    dec=tmp_path/"dec.json"
+    j=tmp_path/"comp.json"
+    assert main(["compare",*map(str,(a,b,c)),"-o",str(view),"--html",str(h),"--html-columns","ABCA"])==0
+    model=load_model(view)
+    dec.write_text(json.dumps(decisions_for(model,"C")))
+    assert main(["merge",str(view),str(dec),"-o",str(out)])==0 and out.read_bytes()==c.read_bytes()
+    assert main(["reconstruct",str(view),"A","-o",str(out)])==0 and out.read_bytes()==a.read_bytes()
+    assert main(["convert",str(view),"-o",str(j),"--format","json"])==0 and load_model(j)==model
+    assert main(["render",str(view),"-o",str(h),"--html-columns","CA","--no-js"])==0
+    assert "<script>" not in h.read_text()

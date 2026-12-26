@@ -24,6 +24,12 @@ The first page was extracted to Markdown using PyMuPDF4LLM and rasterised with P
 - **Gemma** ([reading](Jin2023-gemma.txt)). [Gemma 4 12B IT Q4_K_M](https://huggingface.co/unsloth/gemma-4-12b-it-GGUF/resolve/main/gemma-4-12b-it-Q4_K_M.gguf), downloaded 2026-11-28.
   SHA-256 `0a270ec9fe6b34f4a0d33992b6135117b484ebc4766ab76b51d4ae8c457e4c42`.
   Model inputs: Extracted Markdown, OCR text, and the rasterised page.
+- **Granite** ([reading](Jin2023-granite.txt)). [IBM Granite 4.2 8B Q4_K_M](https://huggingface.co/ibm-granite/granite-4.2-8b-GGUF/resolve/main/granite-4.2-8b-Q4_K_M.gguf), downloaded 2026-12-23.
+  SHA-256 `16a9369d0805f80b7377d25d87f937a90c05dc04ad79173a52001e42c9aab311`.
+  Model inputs: Extracted Markdown and OCR text.
 - **Ornith** ([reading](Jin2023-ornith.txt)). [Ornith 1.5 9B Q4_K_M](https://huggingface.co/ornith-ai/Ornith-1.5-9B-GGUF/resolve/main/Ornith-1.5-9B-Q4_K_M.gguf), downloaded 2026-12-14.
   SHA-256 `70c112196e0b7023803c9762752e46d29e612a92c83f995bc3ba1ceb07e8fab6`.
+  Model inputs: Extracted Markdown and OCR text.
+- **Quark** ([reading](Jin2023-quark.txt)). [FirstPrinciplesLabs Quark](https://huggingface.co/shunju26/quark-Q4_K_M-GGUF/resolve/main/quark-q4_k_m.gguf), downloaded 2026-12-23.
+  SHA-256 `f6bd649f973853f9c0a9993e7e39e47d19d981c41ef36f846e7217faeac77a32`.
   Model inputs: Extracted Markdown and OCR text.

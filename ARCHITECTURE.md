@@ -1,76 +1,82 @@
-# pycomerge architecture
+# pycomerge 0.3 architecture
 
-## Goal and invariants
+## Goals and design priorities
 
-pycomerge compares independent transcriptions of the same text and produces
+pycomerge compares independent transcriptions or related editions and produces
 a deterministic, lossless collation that can be reconciled by a person or
-an LLM. No source is an original, a baseline, or an authority.
+an LLM. No source is treated as an original, a baseline, or an authority.
+The current implementation supports two to four sources.
 
 - **Correspondence before editing.** Determine which passages represent the
   same material even when they occur far apart, then identify the exact
   changes within those passages. Matching and editorial decisions are
   separate concerns.
-- **Losslessness.** Both UTF-8 originals, including blank lines, line endings,
-  BOMs and missing final newline, can be recovered without original files.
-  SHA-256 digests validate reconstruction. Matching normalization is never
-  applied to the stored text.
+- **Losslessness.** All UTF-8 originals, including blank lines, line endings,
+  BOMs, trailing whitespace and missing final newlines, can be recovered
+  without the original files. SHA-256 digests validate reconstruction.
+  Matching normalization is never applied to the stored text.
 - **Neutrality and determinism.** A lexical orientation fixes algorithmic
-  ties, even when arguments are reversed. The presentation heuristic chooses
-  a readable order, not a preferred transcription. A/B labels always refer
+  ties independently of input argument order, within the reproducibility
+  bounds of the solver. The presentation heuristic chooses a readable
+  order, not a preferred transcription. Source labels (A–D) always refer
   to input argument order.
-- **Review instead of invention.** Ambiguous or weak matches are flagged;
-  inconsistent structural decisions yield a best-effort result with specific
+- **Pragmatism.** No separate rules for prose, headings, affiliations or tables.
+  Accuracy takes precedence over interpretability and compactness, in that order.
+  Inconsistent structural decisions yield a best-effort result with specific
   warnings. Custom text is only accepted after explicit authorization.
-- **Pragmatism.** Aim at scientific documents of roughly 100 lines / 10 kB.
-  There are no separate rules for prose, headings, affiliations or tables.
-  Accuracy takes precedence over interpretability and compactness, in that
-  order; corpus-wide accuracy still needs evaluation. Do not treat a similarity
-  score or validator as a judgment of scientific correctness.
+  Ambiguous or weak matches are flagged.
 
 ## Module boundaries
 
 ```text
 pycomerge.py                  CLI reads/writes; no collation algorithms
 modules/
-  model.py                     schema constants, raw I/O, variant traversal,
+  model.py                     schema constants, raw I/O, source labels,
+                               variant traversal, decision index,
                                fingerprints and reconstruction
-  matching.py                  segmentation, candidate scoring and packing
+  matching.py                  segmentation, candidate scoring and pairwise packing
+  clustering.py                pair comparisons and ranked link reconciliation
   textdiff.py                  inline exact diffs and markup dependency hints
-  ordering.py                  backbone, groups, display order, merge order
+  ordering.py                  stable set, move groups, display and merge order
   comparison.py                pipeline orchestration and ID assignment
-  decisions.py                 decision validation and application
+  decisions.py                 decision validation, presence gates and application
   compact_format.py            compact serialization, parsing and validation
-  html_viewer.py               offline visualization
+  html_viewer.py               offline aligned visualization
 tests/                         unit tests by module, end-to-end CLI and examples
 ```
 
 The modules form a directed acyclic dependency graph: comparison orchestrates
-matching, ordering, textdiff and model; decisions uses model and ordering;
-ordering uses matching's normalization and model; the compact codec uses
-model; the viewer consumes a model without matching or editing it.
-The CLI, generator and benchmark are entry points. Functions are preferred
-over service classes. Frozen dataclasses are used for bounded typed records
-(Settings, Segment, Candidate and Decision); nested dictionaries and lists
-are used for the serializable model. There is no database, network call,
-LLM dependency, or implicit stateful service.
+matching, clustering, textdiff, ordering and model; clustering uses matching;
+decisions uses model and ordering; ordering uses matching's normalization and model; the compact codec
+uses model; the viewer consumes a model without matching or editing it.
+The CLI and example generator are separate entry points. The benchmark is
+introduced in the next checkpoint.
+
+Functions are preferred over service classes. Frozen dataclasses are used
+for bounded typed records (e.g. Settings, Segment, Candidate, Link and
+Decision); nested dictionaries and lists are used for the serializable model.
+There is one schema and one pipeline rather than version compatibility paths.
+There is no database, network call, external LLM dependency or implicit
+stateful service.
 
 ## Comparison pipeline
 
 ### 1. Segment and orient
 
-`comparison.align_passages` determines internal A/B orientation by
-lexicographically comparing input UTF-8 byte streams. It reverses this
-orientation back to caller labels before presentation. Identical texts
-bypass fuzzy matching to avoid spurious moves in repeated lines.
+Sources are ranked lexicographically by their complete UTF-8 byte streams
+for internal computational orientation. Caller labels remain unchanged.
+Pair orientation and ranking ties use content order, not argument order.
+Exact duplicate sources bypass fuzzy matching for their pair to avoid
+spurious moves in repeated identical lines.
 
-`matching.segment_text` attaches consecutive blank/whitespace-only physical
-lines to the preceding nonblank segment; leading whitespace is separate.
-This prevents short, ubiquitous blank lines from competing for global
-matches while retaining all formatting. Each segment carries physical line
-bounds. Segment text is raw. `normalized` collapses whitespace only for
-comparison/scoring, not for rendering or reconstruction.
+Segmentation attaches consecutive blank/whitespace-only physical lines to
+the preceding nonblank segment; leading whitespace is separate. This
+prevents short, ubiquitous blank lines from competing for global matches
+while retaining all formatting. Each segment carries physical line bounds.
+Segment text is raw. Normalization collapses whitespace only for matching
+and scoring, not for rendering or reconstruction.
 
-### 2. Generate and select correspondences
+### 2. Generate and select pairwise correspondences
 
 Candidate intervals cover 1:1, 1:k, k:1 and 2:2 contiguous segment groups
 (up to the configured group limit). RapidFuzz computes normalized
@@ -78,122 +84,231 @@ Levenshtein similarity s; a length-ratio bound cheaply eliminates impossible
 matches before scoring. The weight is:
 
 ```text
-min(normalized lengths) * s² - group_penalty * (line_count_A + line_count_B - 2)
+min(normalized lengths) * s² - group_penalty * (count_a + count_b - 2)
 ```
 
-Candidates below the minimum similarity/weight or nonpositive weight are
-excluded. Long, strong matches earn more weight; exact short lines are not
-forced anchors. Candidate position does not restrict moves.
+Here count_a and count_b are the numbers of meaningful segments in the two
+intervals. Candidates below the minimum similarity/weight or with nonpositive
+weight are excluded. Long, strong matches earn more weight; exact short
+lines are not forced anchors. Candidate position does not restrict moves.
 
 The optimizer uses SciPy's MILP with a binary variable per candidate and
 one at-most-one constraint per meaningful source segment. It maximizes the
-sum of candidate weights rounded to thousandths; a bounded fractional
+sum of candidate weights rounded to integer thousandths; a bounded fractional
 relative-position tie term cannot override a distinct primary optimum.
 This avoids greedy conflicts between individually attractive matches.
-Unselected segments become one-sided passages. Near-weight competing
-counterparts and matches below the review similarity threshold generate
-review notes. Complexity is bounded in candidate generation by group size
-and line counts; MILP is worst-case combinatorial, not guaranteed
-polynomial. Deterministic behavior is tested in the supplied environment;
-exact unresolved optimizer ties across solver versions are not guaranteed.
+Near-weight competing counterparts and matches below the review similarity
+threshold generate review notes. Unselected segments remain available for
+reconciliation across other pairs.
 
-### 3. Identify edits within the selected passages
+Candidate generation is bounded by group size and line counts; MILP is
+worst-case combinatorial, not guaranteed polynomial. Deterministic behavior
+is tested in the supplied environment; exact unresolved optimizer ties across
+solver versions are not guaranteed to resolve identically.
 
-`textdiff.diff_parts` runs SequenceMatcher with autojunk disabled on raw
-character tokens, treating ASCII decimal-like numbers as a single token.
-Unicode superscripts and subscripts remain individual characters. The
-result alternates shared strings and exact variants. One-sided passages
-are one empty/nonempty variant. A lightweight paired-markup heuristic
-emits dependencies but does not parse Markdown or force decisions together.
-At this stage change IDs are temporary integers.
+### 3. Reconcile correspondences across sources
 
-### 4. Separate order from content
+For n sources there are n(n-1)/2 pair optimizations, at most six. A Link
+contains the two source labels, interval candidate and review notes.
+Initially all segments form singleton clusters. In descending pair weight,
+with deterministic content-rank ties, attempt to union all clusters touched
+by an accepted link.
 
-The order lists are computed independently for each source. A weighted
-increasing-subsequence dynamic program in `ordering.maximum_weight_backbone`
-selects the common passages that retain relative order, maximizing summed
-normalized lengths across the two sources. Its standard recurrence checks
-O(n²) predecessor pairs; deterministic chain tie-breaking also stores paths.
-Common passages outside the backbone are moves, not deletions/insertions.
-Consecutive moved passages that have the same internal order in both full
-source lists form a single move decision.
+The resulting cluster must contain one contiguous interval per represented
+source, with no gaps and at most max_group segments. The link itself provides
+concrete expansion evidence; no unrelated segments are added. Normalized
+similarities of the full intervals are checked for every represented source
+pair, not just the candidate endpoints. The minimum (default) or arithmetic
+mean of these similarities must meet the same min_similarity cutoff. The mean
+policy may admit below-threshold members and explicitly flags each one.
 
-The auto-presentation heuristic compares each move group with backbone
-passages whose relative order is reversed. The shorter-before-longer source
-receives the absolute difference in their summed normalized lengths. The
-winning source determines display order; ties use lexical orientation.
-One-sided passages from the other source are appended in their source order.
-The user may explicitly override presentation. This is a navigation aid and
-does not determine the merge order.
+Rejected unions retain source line ranges, weight, similarity, reason and
+references to the eventual distinct clusters. If later legal unions reconcile
+the link endpoints, the earlier rejection is suppressed. Unassigned segments
+remain separate passages. For two sources, the pairwise packing determines
+the correspondences directly.
 
-### 5. Finalize identifiers
+This is deterministic ranked reconciliation, not an optimal n-way packing.
+A locally accepted first link can prevent a better joint grouping. The cutoff
+and raw markup differences can fragment real correspondences; the rejection
+records make these limitations reviewable rather than hiding them.
 
-`comparison.compare` remaps passage IDs to presentation order and assigns
-string IDs to text changes followed by move IDs. Optional repeated-change
-grouping requires identical exact alternatives and an identical immediately
-preceding and following shared character; dotted occurrence IDs permit
-individual overrides. Move and dependency references are remapped together.
-Both originals must reconstruct exactly.
+### 4. Identify edits within the selected passages
+
+For each cluster, use the exact concatenated reading of every represented
+source. The two-reading case uses SequenceMatcher with autojunk disabled
+and lexical orientation. For three or four readings, choose a local medoid
+by minimizing the sum of Levenshtein distances over character/number tokens,
+with lexical raw-byte ties. The medoid is a computational pivot, not an
+editorial selection; different passages may have different medoids.
+ASCII decimal-like numbers are treated as single tokens. Unicode superscripts
+and subscripts remain individual, distinct characters.
+
+Align each nonpivot source to the pivot tokens. Collect changed intervals and
+merge connected overlapping edit ranges. Insertions at the same pivot boundary
+combine; insertions at consuming edit boundaries remain separate unless
+interior to another overlapping range. Each region is rendered from its
+source edits plus unchanged pivot tokens. Emit equal strings once and exact
+differing readings in per-source slots. Verify every represented reading.
+Local overlaps can yield coarser variants than an editor would prefer;
+explicitly authorized custom text (X) remains available.
+
+A passage represented by only one source is one text variant with empty
+readings for absent sources. A passage represented by at least two but fewer
+than n sources has a presence gate; its internal variants use null for
+unavailable sources, distinct from an available empty reading. Shared strings
+implicitly apply only to represented sources. A lightweight paired-markup
+heuristic emits dependency hints but does not parse Markdown or force
+decisions together. At this stage change IDs are temporary.
+
+### 5. Separate order from content
+
+Source order lists are computed independently for every source. An inversion
+graph connects two passages if two sources containing both disagree on their
+relative order. A maximum-weight independent set of matched (multi-source)
+passages gives the stable set (backbone). Passage weights are proportional
+to average normalized reading length, represented as positive integers scaled
+by 12 so weights do not depend on the number of sources present.
+
+For two sources this is the equivalent weighted increasing-subsequence
+dynamic program: the standard recurrence checks O(n²) predecessor pairs
+for n eligible passages, with paths retained for deterministic chain
+tie-breaking. For more than two sources the SciPy MILP infrastructure is used,
+with one variable per eligible passage and one at-most-one constraint per
+inversion. Deterministic content-ranked IDs break ties within the solver's
+reproducibility bounds.
+
+Partial coverage can yield a precedence cycle even with no direct inversion
+(A: X before Y, B: Y before Z, C: Z before X). Build the stable precedence
+graph, identify actual cycle members, demote a minimum-weight member and
+flag ambiguity until the anchors admit a topological order. Demotion for a
+cycle alone is a layout/numbering adjustment, not an inferred conflicting
+move. Every inverted pair has at least one endpoint outside the stable set.
+
+Matched, inverted off-backbone passages are moves, not deletions/insertions.
+Move groups are maximal runs of such passages that are consecutive in all
+containing sources and share the same source availability. Their alternatives
+record anchor brackets and positions; unrepresented source placements are null.
+
+The auto-presentation heuristic compares moved sections with stable anchors
+whose observed relative order conflicts. Sources putting the shorter first
+receive the length difference, using lengths averaged across present readings
+and scaled by the number of sources. The highest-scoring source determines
+the display order; ties use lexical content order. Its passage order is
+preserved. Missing passages can be inserted at unanimous adjacent stable
+brackets or appended in deterministic initial cluster order. Differing
+brackets generate an ambiguous presentation-placement warning.
+
+Explicit source overrides (A–D, as available) and lexical mode are also
+supported. Presentation order is a navigation and numbering aid; it does not
+determine the editorial merge order or privilege a source's readings.
+
+### 6. Finalize identifiers
+
+Remap passage IDs to presentation order and assign final string IDs. Prefix
+variants come first; presence gates precede their related internal text
+decisions; move decisions follow textual choices. Optional repeated-change
+grouping requires identical complete alternative vectors and identical
+immediately preceding and following shared characters. Dotted occurrence
+IDs permit individual overrides.
+
+Move, dependency, group and rejected-link references are remapped together.
+Every original source must reconstruct exactly from the completed model.
 
 ## Model and interchange
 
-A comparison has a schema number, source digests, matcher and display
-settings, leading prefix parts, passage records, per-source order,
-backbone IDs, joint move records, optional dependencies and repeated groups.
-A passage contains its ID, physical ranges, meaningful line counts,
-matching scores/review notes and parts. A part is either common text or
-a dictionary with a change ID and two exact readings. A move has one ID,
-its member passage IDs and two placement descriptions.
+The version-3 comparison model contains source digests and optional names,
+matcher and display settings, raw leading prefix parts, passage records,
+per-source orders, stable IDs, presence and joint move records, rejected
+links, markup dependencies and repeated groups. A passage contains its ID,
+physical ranges, meaningful line counts, aggregate similarity, sum of selected
+link weights, review notes and inline parts. A part is either shared text
+or a record with a change ID and exact per-source alternatives, including
+null for unavailable readings where applicable. A move has one decision ID,
+its member passage IDs and per-source placement alternatives.
 
-The same model has two complete serializations: JSON and LF-delimited
-compact text. Compact stores shared text once with JSON-quoted A/B
-alternatives, escaped literal syntax and separate structural records.
-The parser validates references, orders, groups and original digests.
-It is not a generic diff patch applied to a baseline. A canonical sorted-key
-JSON SHA-256 model fingerprint optionally binds decisions to that precise
-comparison, including settings and IDs. See README for the full compact
-grammar and CLI syntax.
+The same model has two complete, self-contained serializations: JSON and
+LF-delimited compact text. The compact codec stores shared text once and
+represents the model using positional JSON values and structural records.
+It is not a generic diff patch applied to a baseline. Loading validates
+source coverage, variant availability, unique IDs, presence and move support,
+groups, source orders and backbone constraints, structural references and
+original UTF-8 digests. A canonical sorted-key JSON SHA-256 model fingerprint
+can bind decisions to that precise comparison, including settings and IDs.
+Each compact passage has a metadata line, an encoded body line, and a blank
+separator. Source line endings inside the body remain escaped. See
+[FORMAT.md](FORMAT.md) for the compact grammar and [README.md](README.md) for CLI syntax.
 
-The HTML view is a derived, non-editable display, not a storage format.
-The columns preserve each source's original order. Fixed-width wrapped
-rows provide predictable CSS connector positions without JavaScript.
-Optional Fit width mode recomputes connectors with JavaScript. No SVG
-or external assets are needed. The viewer highlights changed whitespace
-and uses visible empty-reading markers; these glyphs are display-only.
+### HTML visualization
+
+The standalone HTML view is a derived, non-editable display, not a storage
+format. Each column preserves its source's original passage order. A custom
+column sequence is purely presentation; the default ABCA sequence for three
+sources covers all three adjacent source pairs. Repeated source columns share
+source-based positions but have separate DOM IDs.
+
+Compute fixed-width monospace display row heights, then walk stable anchors
+in topological order, inserting spacer rows up to the maximum current height
+across participating columns. The anchor starts align while moved passages
+retain their actual order. Adjacent gutters use CSS connector lengths and
+angles computed from those positions. No SVG or external assets are needed.
+Variant highlighting is n-way; tooltips expose adjacent differences. Changed
+whitespace and empty-reading markers are visible; these display glyphs do not
+change the source text.
+
+The fixed-width HTML works independently of JavaScript. An optional script
+recomputes spacer heights and connector geometry using DOM measurements
+after resizing or fitting the display width.
 
 ## Editorial merge
 
-1. `decisions.parse_decisions` validates every ID, explicit A/B/X selection,
-   the exact selected text or placement description, and optional context.
-   Explicit X is restricted to textual spans. Group defaults apply before
-   individual overrides. Missing decisions require a deliberate fallback
-   flag; there is no implicit default. Warnings include custom provenance.
-2. `decisions.apply_decisions` renders all spans without normalization and
-   drops empty passages. It checks paired-marker choices and passes active
-   passages and selected move alternatives to the order solver.
-3. `ordering.merge_order` builds precedence edges for every active pair.
-   Shared order has highest priority, selected move constraints next,
-   one-sided placement last. Each joint move member has the same vote.
-   Contradictory move choices and cycle-producing edges are reported.
-   Edges are added in deterministic order; a path test prevents cycles.
-   Topological sorting uses passage IDs for remaining ties. Pairs never
-   co-occurring in any version may have ambiguous placement, which is
-   flagged when not implied by other constraints.
-4. Concatenate the selected raw prefix and passage texts in solved order.
-   Warn about missing physical line boundaries, but do not insert characters
-   or otherwise repair the output. The result and warnings are separate.
+1. **Validate decisions.** Reject unknown or duplicate IDs, nonmatching source
+   text, unavailable selections and unauthorized X substitutions. Validate
+   explicit source choices against the recorded readings or placement
+   descriptions, and validate any supplied context. Strict mode requires
+   evidence for applicable submitted records. X is restricted to textual
+   spans. Expand group defaults before individual overrides. Missing decisions
+   require a deliberate fallback setting; there is no implicit default.
+2. **Resolve presence and text.** Resolve presence gates first, then applicable
+   textual choices. Warn about valid but unused choices for omitted content.
+   Explicit defaults apply only if the chosen source offers the required
+   reading. Record custom substitutions and fallback use. Apply selected
+   readings to the prefix and passages without normalization, drop inactive
+   or empty passages and check paired-marker choices.
+3. **Resolve moves and merge order.** Apply move choices for surviving passages.
+   For every active pair, build precedence edges from invariant multi-source
+   observed order first, compatible selected move votes next, and unambiguous
+   single-source placement last. A source lacking either member casts no
+   vote; members of a joint move share its choice. Contradictory or unresolved
+   votes use deterministic passage-ID fallback with a warning. Add edges in
+   priority order, using a path test to reject cycle-producing edges. Topological
+   sorting uses passage IDs for remaining ties. Pairs never co-occurring in
+   any source are flagged if no relative order is implied by other constraints.
+4. **Render.** Concatenate the selected raw prefix and active passage texts
+   in solved order. Warn about missing physical line boundaries, but do not
+   insert characters or otherwise repair the output. The result and warnings
+   are separate.
 
-A comparison reconstructed with only A choices or only B choices should
-exactly equal that original. Mixed choices, unlike source reconstruction,
-can create inconsistent markup or ordering; warnings are informational and
-do not assert scientific validity.
+Selecting a single source consistently should reproduce that original
+exactly, including its order and formatting. Mixed choices, unlike source
+reconstruction, can produce inconsistent markup or ordering; the tool reports
+such inconsistencies rather than silently changing the selected readings.
 
-## Verification and extension points
+## Verification and limitations
 
-Tests are organized by responsibility: matching, textdiff, ordering,
-comparison, model, compact codec, decisions, HTML and CLI. Synthetic and
-current examples and independent fixtures cover moves, splits/joins, omissions, exact
-number and Unicode edits. The generated examples are end-to-end regression
-fixtures. The current schema is deliberately two-source; a future multi-source
-design must revise how correspondence clusters, inline alternatives and
-precedence constraints are formed, not just add a C field to every record.
+Tests are organized by responsibility: matching, clustering, textdiff,
+ordering, comparison, model, compact codec, decisions, HTML and CLI. Synthetic
+and independent fixtures cover moves, splits/joins, omissions, duplication,
+exact number and Unicode edits, inline overlaps, absence versus null, pair
+optimization, transitive rejection and mean acceptance, context and group
+decisions, cycle handling, permutation symmetry, codec validation, HTML
+structure and spacer geometry, CLI behavior and output regeneration.
+Generated examples are end-to-end regression fixtures.
+
+Real transcriptions stress markup differences, moves, omissions, duplication
+and model artifacts. Different fixed-width line breaks and repeated identical
+lines can still lead to missed or ambiguous correspondences. Pairwise
+optimality does not imply optimal n-way
+clustering, and successful source reconstruction does not establish that
+the chosen correspondences are accurate. A real-browser visual review and
+systematic corpus accuracy evaluation remain necessary.

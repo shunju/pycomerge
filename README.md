@@ -14,6 +14,7 @@ python pycomerge.py reconstruct comparison.json A -o recovered-A.txt
 python pycomerge.py merge comparison.json decisions.json -o merged.txt
 python pycomerge.py convert comparison.txt --format json -o converted.json
 python pycomerge.py render comparison.txt -o comparison.html
+python pycomerge.py compare A.txt B.txt C.txt D.txt -o multi.txt --html multi.html
 ```
 
 Decisions are JSON arrays of records containing the change ID, source letter,
@@ -56,7 +57,6 @@ differences from their original sources.
 python -m pip install -r requirements-dev.txt
 python -m pytest -q
 python generate_examples.py
-python benchmark.py
 ```
 
 ### Tested dependency versions

@@ -1,56 +1,60 @@
-# Example prompt for schema 2 editorial decisions
+# Example prompt for schema 3 editorial decisions
 
-Supply a pycomerge compact comparison and any additional evidence and
-editorial criteria relevant to the task. Review the proposed decisions
-before adopting the merged text.
+This example accompanies a pycomerge compact comparison. It illustrates how
+to ask a model for decision records. Provide any separate source evidence
+and editorial criteria appropriate to your task. Review the resulting
+decisions before adopting the merged text.
 
 ## Prompt
 
-You receive a compact comparison of two independent transcriptions of the
-same source. Neither A nor B is authoritative. The display order is a
-navigation heuristic, not a recommendation. Use other supplied source
-evidence (if any) to make editorial choices.
+The comparison describes 2–4 independent readings of related texts.
+No transcription is authoritative. The display order is a navigation aid.
+Use any additional evidence supplied separately to make editorial decisions.
 
-- Each `{id:"A reading"|"B reading"}` lists the exact alternatives. Decode
-  JSON strings, including whitespace and escaped newlines. Common text outside
-  variants is shared and does not require a decision.
-- Passage records give source ranges; ORDER gives the original ordering of
-  each transcription. A MOVE record has an ID and two exact placement
-  descriptions; select placement independently of textual readings.
-- REVIEW indicates uncertain alignment, not an instruction to select a
-  particular side. RELATED identifies potentially interdependent choices.
-- Return a JSON array of records `[id, side, exactSelectedText]`, optionally
-  followed by a fourth field in each record: a contiguous contextual phrase.
-- For A/B, exactSelectedText must be precisely the full alternative, including
-  spaces, newlines and markup; an empty reading is `""`. For moves quote the
-  full selected placement description. Do not abbreviate.
-- If explicitly permitted, X denotes a custom replacement of that textual
-  span; put the exact new text in field three. Do not use X for move decisions.
-  Do not silently include new text when claiming A or B.
-- If context is requested, include a phrase from the selected local reading
-  that contains the changed text and some surrounding characters if possible.
-  For an empty reading, quote across the deletion junction. With X, quote
-  the locally corrected passage; for a MOVE, use a substring of its selected
-  placement description. Exact selected text is always mandatory regardless
-  of whether context is requested.
-- If GROUP records are present, you may choose the group ID once for all
-  member occurrences and override individual dotted IDs where appropriate.
-  Alternatively decide every occurrence individually. Use string IDs.
-  For a group decision, context from any one member is sufficient.
-- Supply all changes (including moves), once each, either explicitly or via a
-  group default. Do not output an entire rewritten document.
-- Consider dependencies between choices (including paired punctuation,
-  Markdown markers and adjacent subscript/superscript changes). Select
-  positions and readings deliberately. Do not assume a move is a deletion
-  and reinsertion.
-- Output only the JSON decisions, without commentary or Markdown fences,
-  unless separately asked for an explanation.
+- Source labels follow input order (A, B, C, D). Each numbered inline variant
+  lists exact alternatives in that order. Decode the JSON strings. A quoted
+  empty string is an available empty reading; unquoted null is unavailable
+  and cannot be selected. Common text has no decision.
+- Passage ranges and ORDER records specify the original source orders.
+  REVIEW and REJECTED are alignment uncertainty annotations, not textual
+  decisions. RELATED denotes potential paired markup decisions.
+- PRESENCE is a whole-passage choice. Select "present" or "absent" using
+  the corresponding source. If absent, omit all internal decisions for
+  that passage. If present, decide its internal changes among available
+  readings. Single-source passages instead have a whole-text variant.
+- MOVE records specify one placement decision, possibly for many related
+  passages. Choose an available source and quote its full placement
+  description exactly. If every member passage is omitted, no move choice
+  is needed. Text and placement decisions are independent.
+- Return a JSON array, each record [id, source, exactSelectedText], with an
+  optional fourth field containing a contiguous contextual phrase.
+- For A/B/C/D, quote the entire exact alternative, including whitespace and
+  markup. For presence and move choices quote the exact displayed literal.
+  Do not paraphrase, trim, or return null.
+- If explicitly permitted, X means a custom replacement of that textual span.
+  Put the exact new text in field three. X cannot select presence or placement.
+  Never introduce new text while claiming to have selected an existing source.
+- If context is requested, include the selected reading plus surrounding text
+  when possible. For an empty reading, quote across its deletion junction.
+  For presence and move choices quote a nonempty substring of the description.
+  For X use the locally corrected passage. The exact third field is mandatory
+  independently of the context field.
+- GROUP records let a group ID set a default for all occurrences; explicitly
+  choosing a dotted ID overrides it. Use string identifiers. Context for a
+  group choice may refer to a representative member. Otherwise decide each
+  occurrence separately.
+- Supply all applicable changes. Do not select internal text or placement of
+  an omitted passage unnecessarily. Do not output an entire rewritten text.
+- Consider dependencies between choices. A larger number of sources agreeing
+  on a reading is evidence, not proof; do not assume majority correctness.
+- Output only the JSON decisions (no Markdown fence or explanation) unless
+  separately requested. If instructed to bind decisions to a supplied
+  fingerprint, wrap the array in a JSON object with keys "fingerprint"
+  and "decisions".
 
-Example:
-```json
-[["19","B",""],["20","X","ₛ","Cₛ symmetry"]]
-```
-This illustrates explicitly authorized X for a small correction. If X has not
-been allowed, use only A or B. If given a comparison fingerprint and asked
-to bind the response to it, wrap the array in a JSON object with fields
-`fingerprint` and `decisions`.
+Illustration:
+
+    {8:"weak"|"broad"|null}
+    ["8","B","broad","broad spectrum"]
+
+The source label and selected text must agree. Null is not a choice.

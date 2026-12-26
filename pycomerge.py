@@ -18,13 +18,14 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     compare_cmd = sub.add_parser("compare", help="Generate JSON and/or lossless compact comparison")
-    compare_cmd.add_argument("a", type=Path)
-    compare_cmd.add_argument("b", type=Path)
+    compare_cmd.add_argument("inputs", nargs="+", type=Path)
     compare_cmd.add_argument("-o", dest="output", type=Path, help="Compact text output")
     compare_cmd.add_argument("--json", type=Path, help="JSON output")
     compare_cmd.add_argument("--html", type=Path, help="HTML viewer output")
     compare_cmd.add_argument("--presentation-order", choices=("auto", "lexical", *SIDES), default="auto")
     compare_cmd.add_argument("--group-repeated", action="store_true")
+    compare_cmd.add_argument("--cluster-similarity-mode", choices=("min","mean"), default="min")
+    compare_cmd.add_argument("--html-columns")
     for name in vars(Settings()):
         value = getattr(Settings(), name)
         compare_cmd.add_argument("--" + name.replace("_", "-"), type=type(value), default=value)
@@ -44,7 +45,8 @@ def main(argv: list[str] | None = None) -> int:
     render_cmd.add_argument("model", type=Path)
     render_cmd.add_argument("-o", "--output", type=Path, required=True)
     render_cmd.add_argument("--no-js", action="store_true")
-    convert_cmd = sub.add_parser("convert", help="Convert between v2 JSON and compact")
+    render_cmd.add_argument("--html-columns")
+    convert_cmd = sub.add_parser("convert", help="Convert between JSON and compact")
     convert_cmd.add_argument("model", type=Path)
     convert_cmd.add_argument("-o", "--output", type=Path, required=True)
     convert_cmd.add_argument("--format", choices=("json", "compact"), required=True)
@@ -54,21 +56,23 @@ def main(argv: list[str] | None = None) -> int:
             if not any((args.output, args.json, args.html)):
                 raise ValueError("Supply at least one of -o, --json or --html")
             settings = Settings(**{k: getattr(args, k) for k in vars(Settings())})
-            model = compare(read_text(args.a), read_text(args.b), settings,
+            model = compare(*(read_text(p) for p in args.inputs), settings=settings,
+                            cluster_similarity_mode=args.cluster_similarity_mode,
                             presentation_order=args.presentation_order, group_repeated=args.group_repeated)
+            model["source_names"] = dict(zip(model["sources"], (p.name for p in args.inputs)))
             if args.output:
                 args.output.write_bytes(compact(model).encode("utf-8"))
             if args.json:
                 write_json(args.json, model)
             if args.html:
-                args.html.write_bytes(render_html(model).encode("utf-8"))
+                args.html.write_bytes(render_html(model, columns=args.html_columns).encode("utf-8"))
             print(f"{len(model['passages'])} passages; {len(changes(model))} individual changes; "
                   f"{len(model['moves'])} move groups; {len(model['groups'])} repeated-change groups; "
                   f"presentation {model['presentation_side']}")
         elif args.command == "reconstruct":
             args.output.write_bytes(reconstruct(load_model(args.model), args.side).encode("utf-8"))
         elif args.command == "render":
-            args.output.write_bytes(render_html(load_model(args.model), javascript=not args.no_js).encode("utf-8"))
+            args.output.write_bytes(render_html(load_model(args.model), javascript=not args.no_js, columns=args.html_columns).encode("utf-8"))
         elif args.command == "convert":
             model = load_model(args.model)
             if args.format == "json":

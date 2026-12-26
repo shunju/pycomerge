@@ -1,7 +1,35 @@
-# Schema 2 compact grammar and matching
+# Schema 3 formats, decisions, and HTML
 
-Each record starts on its own physical LF-delimited line. The compact model
-does not repeat instructions, only data.
+The compact format is a complete reversible comparison. Shared text is
+stored once, and each variant contains one positional JSON string or null
+per source in A/B/C/D order:
+
+```text
+The value is {7:"21.5"|"23.8"|"22.7"} degrees.
+C{8:"ₛ*"|"s"|"ₛ"} symmetry
+```
+
+A genuine empty string is `""`. Unquoted `null` means a source has no
+available reading at this location; it is **not selectable**. Identical
+readings are deliberately repeated to keep the positional grammar clear.
+
+If a passage is present in at least two sources but absent in another,
+a presence decision gates all the internal text:
+
+```text
+PRESENCE P012    {17:"present"|"present"|"absent"}
+P012 A:5 B:7 C:- 1:1:0 0.91 42.0    The {18:"weak"|"broad"|null} spectrum.
+```
+
+The actual field separator is a tab. For a passage present in only one
+source, the entire passage is a single textual variant with empty strings
+in all absent slots, as before. Shared text in a partially present passage
+is shared among its present sources only.
+
+### Record grammar
+
+Each record starts on its own physical LF-delimited line. The first header
+is `pycomerge 3`; no instructions are duplicated in every file.
 
 A passage header is followed by one line of encoded inline parts and a
 blank line. Source line endings inside the encoded body remain escaped.
@@ -17,49 +45,110 @@ The red folder.\n
 
 | Record | Meaning |
 |---|---|
-| `pycomerge 2` | Format marker |
-| `META <JSON object>` | Schema, source digests, matcher and presentation settings |
-| `ORDER A:`, `ORDER B:` | Complete passage ID sequence for each original |
-| `BACKBONE:` | Maximum-weight stable passage sequence |
-| `PREFIX<TAB><inline parts>` | Leading blank/whitespace text |
-| `Pnnn A:<range> B:<range> <counts> <similarity> <weight><LF><inline parts><LF><LF>` | Passage with physical line ranges, meaningful line counts and alignment scores |
-| `REVIEW Pnnn <JSON array>` | Low-confidence or ambiguous alignment warning |
-| `MOVE Pnnn+Pnnn<TAB>{id:"A position"\|"B position"}` | Single placement decision for the listed passages |
+| `META <JSON object>` | Schema, source labels/digests, settings, display source/scores, optional filenames |
+| `ORDER A:`, etc. | Full passage order per source |
+| `BACKBONE:` | Ordered stable alignment anchors (possibly missing from particular sources) |
+| `PREFIX<TAB><inline parts>` | Leading whitespace |
+| `PRESENCE Pnnn<TAB><variant>` | Whole-passage presence gate |
+| `Pnnn A:<range> ... <counts> <similarity> <weight><LF><inline parts><LF><LF>` | Passage record |
+| `REVIEW Pnnn <JSON array>` | Uncertain alignment/order notes |
+| `REJECTED <JSON object>` | Incompatible pairwise link, final passage IDs, ranges and reason |
+| `MOVE Pnnn+Pnnn<TAB><variant>` | Joint placement decision, null when source unavailable |
 | `RELATED Pnnn id id` | Potential paired-markup dependency |
-| `GROUP id id.1 id.2 ...` | Experimental repeated-change members |
+| `GROUP id id.1 id.2 ...` | Optional repeated text changes |
 
-A range is one physical line number, an inclusive range, or `-` (absent).
-Counts are `A:B`; scores are JSON numbers or `null`.
-Inline common text is literal except for `\\`, `\{`, `\}`, `\n`, `\r`,
-`\t`, and `\uNNNN` escape sequences. A variant is
-`{id:"A reading"|"B reading"}`, using standard JSON string escapes. Only
-unescaped braces delimit a variant; pipe inside a JSON string is literal.
-To parse, use `compact_format.parse_compact` or `load_model`, not a split
-on pipe or brace. The parser verifies structure and original source digests.
-Similarity scores refer to normalized matching text, not to raw edit spans.
+A physical range is one line, an inclusive range, or `-` (absent); meaningful
+line counts are colon-separated by source. Similarity and weight are JSON
+numbers or null. Common text escapes backslash, braces, physical CR/LF,
+tabs and control characters. Variant alternatives use normal JSON string
+escaping, so a pipe or brace inside quotes has no special meaning.
+Use the parser instead of splitting inline strings on `|`.
+Original SHA-256 digests are checked on load/reconstruction. The optional
+comparison fingerprint is the SHA-256 of sorted-key compact model JSON,
+including settings and filenames if present.
 
-## Matching
+## Editorial decisions
 
-Global nonblank-line and bounded adjacent split/join candidates are scored by
-RapidFuzz Levenshtein similarity and text length. SciPy MILP selects a
-maximum-weight non-overlapping candidate set. Exact matches are not forced as
-anchors. Blank/whitespace-only physical lines are attached to the preceding
-nonblank line, or retained in the prefix. A maximum-weight ordered backbone
-distinguishes moves; character-level diff runs after alignment and groups
-ASCII numeric tokens such as decimal numbers, while treating Unicode
-subscripts/superscripts separately.
+Return a JSON array with records in the existing three/four-field format:
+ID, source label or X, exact selected text, and optional context.
 
-All original matching flags remain available (see `compare --help`):
+For the presence example:
 
-| Flag | Default |
-|---|---:|
-| `--min-similarity` | 0.75 |
-| `--min-weight` | 0 |
-| `--max-group` | 3 |
-| `--group-penalty` | 4 |
-| `--ambiguity-margin` | 0.05 |
-| `--review-similarity` | 0.85 |
+```json
+[
+  ["17", "A", "present"],
+  ["18", "B", "broad", "broad spectrum"]
+]
+```
 
-Thresholds need corpus calibration. No special treatment of prose, headings,
-affiliations or tables. The solver is not guaranteed polynomial time, but the
-included 10 kB stress benchmark is small in practice.
+Alternatively omit the passage with `[["17","C","absent"]]`. No decision for
+18 is then required. If a valid choice for 18 is nonetheless supplied, the
+program ignores it and warns. For a move, select an available source and
+quote the exact full placement description. No move choice is required
+if all members of that move group are omitted. For an incompletely omitted
+group its surviving members use the chosen source's placement.
+
+A/B/C/D text must match exactly, including whitespace. A supplied null
+reading is not a valid choice. Custom X readings replace only the chosen
+text span and require explicit `--allow-custom`. X cannot choose presence
+or structural placement. All applied custom readings are logged with
+their original alternatives. No implicit default source exists.
+
+```sh
+python pycomerge.py merge comp.txt decisions.json --allow-custom \
+    --context-required -o merged.txt --warnings warnings.json
+```
+
+Context is a contiguous phrase from the selected local reading, covering
+the changed text and some surrounding characters if possible. For an empty
+reading it should straddle the deletion junction; for presence and moves,
+use a nonempty substring of the selected displayed description. For X it
+must match the locally substituted reading in an available source.
+Invalid provided context warns by default; `--context-required` rejects
+incorrect context and requires it for applicable submitted choices. Explicit
+defaults cannot satisfy strict context mode.
+
+`--default A` (or B/C/D) fills missing applicable decisions only when that
+source offers a reading; unavailable defaults are errors. If a presence
+gate omits a passage, its descendants need no default. Contradictory move
+choices, order cycles, unavailable order evidence, ambiguous placements,
+unused choices and potential markup inconsistencies generate specific
+warnings with best-effort output. The tool does not silently repair text.
+All applicable selections from one source reproduce that source exactly.
+
+A decision array may optionally be wrapped in
+`{"fingerprint":"<model hash>","decisions":[...]}` to bind it to one model.
+
+### Experimental groups
+
+With `--group-repeated`, repeated variants with identical full alternative
+vectors (including null) and the same immediately preceding/following
+shared characters receive dotted IDs, e.g.:
+
+```text
+{5.1:"x"|"ₓ"|"ₓ"} ... {5.2:"x"|"ₓ"|"ₓ"}
+GROUP 5 5.1 5.2
+```
+
+`[["5","B","ₓ"],["5.2","A","x"]]` sets the group default and overrides one
+member. Group-level contextual evidence can come from any one member.
+Explicit group decisions are expanded before conditional presence checks.
+
+## HTML review
+
+The default column order is AB (two), ABCA (three) or ABCD (four).
+`--html-columns` can select pairs or repeat/reorder columns without
+affecting the model or IDs, e.g. AC, CB, ABCA, ABCDACBD. The latter covers
+all six four-source pairs with one repeated adjacency. Backbone starts
+align vertically, adding whitespace rather than reordering text.
+Duplicate columns show the same source with unique internal link targets.
+CSS lines join matching passage headers in adjacent columns; moves are
+blue. Text highlighting uses **the same n-way change IDs** throughout,
+with dotted underlines for globally changed text that agrees with its
+visible neighbors. Titles show available alternative readings and adjacent
+differences. Whitespace markers and empty-choice glyphs are display-only.
+
+The default fixed-width layout works without scripts. Optional JavaScript
+enables Fit width and recalculates spacers/connectors. Fixed wrapping
+approximates glyph cell widths; unusual font metrics and Unicode can
+affect appearance. The viewer is review-only, not an interchange format.

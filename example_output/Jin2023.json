@@ -1,9 +1,11 @@
 {
-  "schema": 2,
-  "canonical_side": "B",
+  "schema": 3,
+  "canonical_side": "C",
   "sources": {
     "A": "46ec8c22178fec1393ac3ea8cf11b662a70141e04313e571d0b3b8a2a5454c79",
-    "B": "30fe2364e677c7eb7fca486ac86ef48b1ecf022b2427a5cc4c5352cd98f6473d"
+    "B": "bc115e74017f16063c3a07c94875cbdfaedf047b9e5bfe2881583c4de4b95866",
+    "C": "30fe2364e677c7eb7fca486ac86ef48b1ecf022b2427a5cc4c5352cd98f6473d",
+    "D": "558965dde0016fd313244eac9d3331bfc876a1c39d2acdc4c7e4f197d25fc7bb"
   },
   "settings": {
     "min_similarity": 0.75,
@@ -13,7 +15,8 @@
     "ambiguity_margin": 0.05,
     "review_similarity": 0.85,
     "presentation_order": "auto",
-    "group_repeated": false
+    "group_repeated": false,
+    "cluster_similarity_mode": "min"
   },
   "prefix": [],
   "passages": [
@@ -27,14 +30,24 @@
         "B": [
           1,
           1
+        ],
+        "C": [
+          1,
+          1
+        ],
+        "D": [
+          1,
+          1
         ]
       },
       "line_counts": {
         "A": 1,
-        "B": 1
+        "B": 1,
+        "C": 1,
+        "D": 1
       },
       "similarity": 1.0,
-      "weight": 253.0,
+      "weight": 1518.0,
       "review": [],
       "parts": [
         "Source: Jiaye Jin, Toshiki Wulf, Marcel Jorewitz, Thomas Heine, and Knut R. Asmis. “Vibrational spectroscopy of Cu⁺(H₂)₄: about anharmonicity and fluxionality.” Physical Chemistry Chemical Physics 25 (2023), 5262–5270. https://doi.org/10.1039/D2CP05802B\n"
@@ -50,14 +63,24 @@
         "B": [
           2,
           2
+        ],
+        "C": [
+          2,
+          2
+        ],
+        "D": [
+          2,
+          2
         ]
       },
       "line_counts": {
         "A": 1,
-        "B": 1
+        "B": 1,
+        "C": 1,
+        "D": 1
       },
       "similarity": 1.0,
-      "weight": 120.0,
+      "weight": 720.0,
       "review": [],
       "parts": [
         "Source license: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/\n"
@@ -73,14 +96,24 @@
         "B": [
           3,
           3
+        ],
+        "C": [
+          3,
+          3
+        ],
+        "D": [
+          3,
+          3
         ]
       },
       "line_counts": {
         "A": 1,
-        "B": 1
+        "B": 1,
+        "C": 1,
+        "D": 1
       },
       "similarity": 1.0,
-      "weight": 167.0,
+      "weight": 1002.0,
       "review": [],
       "parts": [
         "Changes: excerpt as transcribed by OCR and a language model (see SOURCES.md for details). An attribution header was added; the archived reading is otherwise unchanged.\n"
@@ -96,14 +129,24 @@
         "B": [
           4,
           5
+        ],
+        "C": [
+          4,
+          5
+        ],
+        "D": [
+          4,
+          5
         ]
       },
       "line_counts": {
         "A": 1,
-        "B": 1
+        "B": 1,
+        "C": 1,
+        "D": 1
       },
       "similarity": 1.0,
-      "weight": 61.0,
+      "weight": 366.0,
       "review": [],
       "parts": [
         "The transcription includes errors for demonstrative purposes.\n\n"
@@ -113,14 +156,18 @@
       "pid": "P005",
       "lines": {
         "A": null,
-        "B": [
+        "B": null,
+        "C": null,
+        "D": [
           6,
           7
         ]
       },
       "line_counts": {
         "A": 0,
-        "B": 1
+        "B": 0,
+        "C": 0,
+        "D": 1
       },
       "similarity": null,
       "weight": null,
@@ -129,7 +176,9 @@
         {
           "id": "1",
           "A": "",
-          "B": "# PAPER\n\n"
+          "B": "",
+          "C": "",
+          "D": "<think>\n\n"
         }
       ]
     },
@@ -137,14 +186,18 @@
       "pid": "P006",
       "lines": {
         "A": null,
-        "B": [
+        "B": null,
+        "C": null,
+        "D": [
           8,
           9
         ]
       },
       "line_counts": {
         "A": 0,
-        "B": 1
+        "B": 0,
+        "C": 0,
+        "D": 1
       },
       "similarity": null,
       "weight": null,
@@ -153,7 +206,9 @@
         {
           "id": "2",
           "A": "",
-          "B": "Published on 31 January 2023 | Licensed under CC-BY 4.0\n\n"
+          "B": "",
+          "C": "",
+          "D": "</think>\n\n"
         }
       ]
     },
@@ -162,13 +217,17 @@
       "lines": {
         "A": null,
         "B": [
-          10,
-          11
-        ]
+          6,
+          7
+        ],
+        "C": null,
+        "D": null
       },
       "line_counts": {
         "A": 0,
-        "B": 1
+        "B": 1,
+        "C": 0,
+        "D": 0
       },
       "similarity": null,
       "weight": null,
@@ -177,113 +236,510 @@
         {
           "id": "3",
           "A": "",
-          "B": "Cite this: *Phys. Chem. Chem. Phys.*, 2023, 25, 5262\n\n"
+          "B": "# PCCP\n\n",
+          "C": "",
+          "D": ""
         }
       ]
     },
     {
       "pid": "P008",
       "lines": {
-        "A": [
+        "A": null,
+        "B": [
+          8,
+          9
+        ],
+        "C": [
           6,
           7
         ],
-        "B": [
-          12,
-          13
+        "D": [
+          10,
+          11
         ]
       },
       "line_counts": {
-        "A": 1,
-        "B": 1
+        "A": 0,
+        "B": 1,
+        "C": 1,
+        "D": 1
       },
-      "similarity": 0.961039,
-      "weight": 70.193,
+      "similarity": 0.875,
+      "weight": 17.719,
       "review": [],
       "parts": [
         {
-          "id": "4",
-          "A": "# ",
-          "B": ""
-        },
-        "Vibrational spectroscopy of Cu⁺(H₂)₄: about anharmonicity and fluxionality",
-        {
           "id": "5",
-          "A": "",
-          "B": " "
+          "A": null,
+          "B": "#",
+          "C": "",
+          "D": ""
         },
-        "†\n\n"
+        "# PAPER\n\n"
       ]
     },
     {
       "pid": "P009",
       "lines": {
-        "A": [
+        "A": null,
+        "B": [
+          10,
+          11
+        ],
+        "C": [
           8,
           9
         ],
-        "B": [
-          14,
-          15
+        "D": [
+          12,
+          13
         ]
       },
       "line_counts": {
-        "A": 1,
-        "B": 1
+        "A": 0,
+        "B": 1,
+        "C": 1,
+        "D": 1
       },
-      "similarity": 0.816092,
-      "weight": 56.611,
-      "review": [
-        "Similarity 0.816 below review threshold 0.850"
-      ],
+      "similarity": 0.866667,
+      "weight": 133.619,
+      "review": [],
       "parts": [
-        "Jiaye Jin,",
-        {
-          "id": "6",
-          "A": "ᵃ",
-          "B": " a"
-        },
-        " Toshiki Wulf,",
+        "Published on 31 January 2023",
         {
           "id": "7",
-          "A": "ᵃᵇᶜ",
-          "B": " abc"
+          "A": null,
+          "B": " <u>",
+          "C": " | ",
+          "D": ". "
         },
-        " Marcel Jorewitz,",
+        "Licensed under CC-BY 4.0",
         {
           "id": "8",
-          "A": "ᵃ",
-          "B": " a"
-        },
-        " Thomas Heine",
-        {
-          "id": "9",
-          "A": ",ᵃᵇᶜ",
-          "B": " "
-        },
-        "*",
-        {
-          "id": "10",
-          "A": "",
-          "B": "bc"
-        },
-        " and Knut R. Asmis",
-        {
-          "id": "11",
-          "A": ",ᵃ",
-          "B": " "
-        },
-        "*",
-        {
-          "id": "12",
-          "A": "",
-          "B": "a"
+          "A": null,
+          "B": "</u>",
+          "C": "",
+          "D": ""
         },
         "\n\n"
       ]
     },
     {
       "pid": "P010",
+      "lines": {
+        "A": null,
+        "B": [
+          12,
+          13
+        ],
+        "C": [
+          10,
+          11
+        ],
+        "D": [
+          14,
+          15
+        ]
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 1,
+        "C": 1,
+        "D": 1
+      },
+      "similarity": 0.943396,
+      "weight": 144.56,
+      "review": [],
+      "parts": [
+        "Cite this: ",
+        {
+          "id": "10",
+          "A": null,
+          "B": "_",
+          "C": "*",
+          "D": "*"
+        },
+        "Phys. Chem. Chem. Phys.",
+        {
+          "id": "11",
+          "A": null,
+          "B": "_ ",
+          "C": "*",
+          "D": "*"
+        },
+        ", 2023, 25, 5262\n\n"
+      ]
+    },
+    {
+      "pid": "P011",
+      "lines": {
+        "A": [
+          6,
+          9
+        ],
+        "B": [
+          14,
+          15
+        ],
+        "C": [
+          12,
+          15
+        ],
+        "D": [
+          16,
+          19
+        ]
+      },
+      "line_counts": {
+        "A": 2,
+        "B": 1,
+        "C": 2,
+        "D": 2
+      },
+      "similarity": 0.793296,
+      "weight": 725.976,
+      "review": [
+        "Pair C/B: similarity 0.827 below review threshold 0.850",
+        "Pair B/A: similarity 0.793 below review threshold 0.850",
+        "Pair B/D: similarity 0.816 below review threshold 0.850"
+      ],
+      "parts": [
+        {
+          "id": "12",
+          "A": "# ",
+          "B": "",
+          "C": "",
+          "D": "## "
+        },
+        "Vibrational spectroscopy of Cu⁺",
+        {
+          "id": "13",
+          "A": "",
+          "B": " ",
+          "C": "",
+          "D": ""
+        },
+        "(H₂)₄: about anharmonicity and fluxionality",
+        {
+          "id": "14",
+          "A": "",
+          "B": "",
+          "C": " ",
+          "D": ""
+        },
+        "†",
+        {
+          "id": "15",
+          "A": "\n\n",
+          "B": " ",
+          "C": "\n\n",
+          "D": "\n\n"
+        },
+        "Jiaye Jin,",
+        {
+          "id": "16",
+          "A": "ᵃ",
+          "B": "",
+          "C": " a",
+          "D": " a"
+        },
+        " Toshiki Wulf,",
+        {
+          "id": "17",
+          "A": "ᵃᵇᶜ",
+          "B": "",
+          "C": " abc",
+          "D": " abc"
+        },
+        " Marcel Jorewitz,",
+        {
+          "id": "18",
+          "A": "ᵃ",
+          "B": "a",
+          "C": " a",
+          "D": " a"
+        },
+        " Thomas Heine",
+        {
+          "id": "19",
+          "A": ",ᵃᵇᶜ",
+          "B": " ",
+          "C": " ",
+          "D": " "
+        },
+        "*",
+        {
+          "id": "20",
+          "A": "",
+          "B": "<sup>",
+          "C": "",
+          "D": ""
+        },
+        {
+          "id": "21",
+          "A": "",
+          "B": "bc",
+          "C": "bc",
+          "D": "bc"
+        },
+        {
+          "id": "22",
+          "A": "",
+          "B": "</sup>",
+          "C": "",
+          "D": ""
+        },
+        " and Knut R. Asmis",
+        {
+          "id": "23",
+          "A": ",ᵃ",
+          "B": " *<sup>a",
+          "C": " *a",
+          "D": " *a"
+        },
+        {
+          "id": "24",
+          "A": "*",
+          "B": "</sup>",
+          "C": "",
+          "D": "*"
+        },
+        "\n\n"
+      ]
+    },
+    {
+      "pid": "P012",
+      "lines": {
+        "A": [
+          18,
+          18
+        ],
+        "B": [
+          22,
+          23
+        ],
+        "C": [
+          28,
+          29
+        ],
+        "D": [
+          20,
+          20
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1,
+        "C": 1,
+        "D": 1
+      },
+      "similarity": 0.952096,
+      "weight": 912.328,
+      "review": [],
+      "parts": [
+        {
+          "id": "25",
+          "A": "",
+          "B": "> ",
+          "C": "",
+          "D": "**"
+        },
+        {
+          "id": "26",
+          "A": "ᵃ",
+          "B": "a",
+          "C": "a",
+          "D": "a"
+        },
+        {
+          "id": "27",
+          "A": "",
+          "B": "",
+          "C": "",
+          "D": "**"
+        },
+        " Wilhelm-Ostwald-Institut für Physikalische und Theoretisch",
+        {
+          "id": "28",
+          "A": "",
+          "B": "",
+          "C": "e",
+          "D": "e"
+        },
+        " Chemie, Universität Leipzig, Linn",
+        {
+          "id": "29",
+          "A": "é",
+          "B": "é",
+          "C": "e´",
+          "D": "e´"
+        },
+        "str. 2, 04103, Leipzig, Germany. E-mail: knut.asmis@uni-leipzig.de",
+        {
+          "id": "30",
+          "A": "",
+          "B": "",
+          "C": "",
+          "D": "  "
+        },
+        "\n",
+        {
+          "id": "31",
+          "A": "",
+          "B": "\n",
+          "C": "\n",
+          "D": ""
+        }
+      ]
+    },
+    {
+      "pid": "P013",
+      "lines": {
+        "A": [
+          19,
+          19
+        ],
+        "B": [
+          24,
+          25
+        ],
+        "C": [
+          30,
+          31
+        ],
+        "D": [
+          21,
+          21
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1,
+        "C": 1,
+        "D": 1
+      },
+      "similarity": 0.963768,
+      "weight": 769.289,
+      "review": [],
+      "parts": [
+        {
+          "id": "32",
+          "A": "",
+          "B": "> ",
+          "C": "",
+          "D": "**"
+        },
+        {
+          "id": "33",
+          "A": "ᵇ",
+          "B": "b",
+          "C": "b",
+          "D": "b"
+        },
+        {
+          "id": "34",
+          "A": "",
+          "B": "",
+          "C": "",
+          "D": "**"
+        },
+        " Institute of Resource Ecology, Research Site Leipzig, Helmholtz-Zentrum Dresden-Rossendorf, Permoserstr. 15, 04318, Leipzig, Germany",
+        {
+          "id": "35",
+          "A": "",
+          "B": "",
+          "C": "",
+          "D": "  "
+        },
+        "\n",
+        {
+          "id": "36",
+          "A": "",
+          "B": "\n",
+          "C": "\n",
+          "D": ""
+        }
+      ]
+    },
+    {
+      "pid": "P014",
+      "lines": {
+        "A": [
+          20,
+          21
+        ],
+        "B": [
+          26,
+          27
+        ],
+        "C": [
+          32,
+          34
+        ],
+        "D": [
+          22,
+          25
+        ]
+      },
+      "line_counts": {
+        "A": 2,
+        "B": 1,
+        "C": 2,
+        "D": 2
+      },
+      "similarity": 0.978903,
+      "weight": 1348.098,
+      "review": [],
+      "parts": [
+        {
+          "id": "37",
+          "A": "",
+          "B": "> ",
+          "C": "",
+          "D": "**"
+        },
+        {
+          "id": "38",
+          "A": "ᶜ",
+          "B": "c",
+          "C": "c",
+          "D": "c"
+        },
+        {
+          "id": "39",
+          "A": "",
+          "B": "",
+          "C": "",
+          "D": "**"
+        },
+        " Faculty of Chemistry and Food Chemistry, School of Science, TU Dresden, 01062, Dresden, Germany. E-mail: thomas.heine@tu-dresden.de",
+        {
+          "id": "40",
+          "A": "",
+          "B": "",
+          "C": "",
+          "D": "  "
+        },
+        {
+          "id": "41",
+          "A": "\n",
+          "B": " ",
+          "C": "\n\n",
+          "D": "\n\n"
+        },
+        "† Electronic supplementary information (ESI) available. See DOI: https://doi.org/10.1039/d2cp05802b\n",
+        {
+          "id": "42",
+          "A": "",
+          "B": "\n",
+          "C": "",
+          "D": "\n"
+        }
+      ]
+    },
+    {
+      "pid": "P015",
       "lines": {
         "A": [
           10,
@@ -292,39 +748,185 @@
         "B": [
           16,
           17
+        ],
+        "C": [
+          16,
+          17
+        ],
+        "D": [
+          26,
+          27
         ]
       },
       "line_counts": {
         "A": 1,
-        "B": 1
+        "B": 1,
+        "C": 1,
+        "D": 1
       },
-      "similarity": 0.997705,
-      "weight": 1298.021,
+      "similarity": 0.993884,
+      "weight": 7779.202,
       "review": [],
       "parts": [
-        "The vibrational spectra of the copper(I) cation–dihydrogen complexes Cu⁺(H₂)₄, Cu⁺(D₂)₄ and Cu⁺(D₂)₃H₂ are studied using cryogenic ion trap vibrational spectroscopy in combination with quantum chemical calculations. The infrared photodissociation (IRPD) spectra (2500–7300 cm⁻¹) are assigned based on a comparison to IR spectra calculated using vibrational second-order perturbation theory (VPT2). The IRPD spectra exhibit ≈60 cm⁻¹ broad bands that lack rotational resolution, indicative of rather floppy complexes even at an ion trap temperature of 10 K. The observed vibrational features are assigned to the excitations of dihydrogen stretching fundamentals, combination bands of these fundamentals with low energy excitations as well as overtone excitations of a minimum-energy structure with ",
+        "The vibrational spectra of the copper(I) cation–dihydrogen complexes Cu⁺",
         {
-          "id": "13",
+          "id": "43",
+          "A": "",
+          "B": " ",
+          "C": "",
+          "D": ""
+        },
+        "(H₂)₄, Cu⁺",
+        {
+          "id": "44",
+          "A": "",
+          "B": " ",
+          "C": "",
+          "D": ""
+        },
+        "(D₂)₄ and Cu⁺",
+        {
+          "id": "45",
+          "A": "",
+          "B": " ",
+          "C": "",
+          "D": ""
+        },
+        "(D₂)₃H₂ are studied using cryogenic ion trap vibrational spectroscopy in combination with quantum chemical calculations. The infrared photodissociation (IRPD) spectra (2500–7300 cm⁻¹) are assigned based on a comparison to IR spectra calculated using vibrational second-order perturbation theory (VPT2). The IRPD spectra exhibit ≈60 cm⁻¹ broad bands that lack rotational resolution, indicative of rather floppy complexes even at an ion trap temperature of 10 K. The observed vibrational features are assigned to the excitations of dihydrogen stretching fundamentals, combination bands of these fundamentals with low",
+        {
+          "id": "46",
+          "A": " ",
+          "B": "-",
+          "C": " ",
+          "D": " "
+        },
+        "energy excitations as well as overtone excitations of a minimum-energy structure with ",
+        {
+          "id": "47",
           "A": "$",
-          "B": ""
+          "B": "",
+          "C": "",
+          "D": ""
         },
         "C",
         {
-          "id": "14",
+          "id": "48",
           "A": "_",
-          "B": ""
+          "B": "",
+          "C": "",
+          "D": ""
         },
         "s",
         {
-          "id": "15",
+          "id": "49",
           "A": "$",
-          "B": ""
+          "B": "",
+          "C": "",
+          "D": ""
         },
-        " symmetry. The three distinct dihydrogen positions present in the structure can interconvert via pseudorotations with energy barriers less than 10 cm⁻¹, far below the zero-point vibrational energy. Ab initio Born–Oppenheimer molecular dynamics (BOMD) simulations confirm the fluxional behavior of these complexes and yield an upper limit for the timeframe of the pseudorotation on the order of 10 ps. For Cu⁺(D₂)₃H₂, the H₂ and D₂ loss channels yield different IRPD spectra indicating non-ergodic behavior.\n\n"
+        " symmetry. The three distinct dihydrogen positions present in the structure can interconvert via pseudorotations with energy barriers less than 10 cm⁻¹, far below the zero-point vibrational energy. Ab initio Born–Oppenheimer molecular dynamics (BOMD) simulations confirm the fluxional behavior of these complexes and yield an upper limit for the timeframe of the pseudorotation on the order of 10 ps. For Cu⁺",
+        {
+          "id": "50",
+          "A": "",
+          "B": " ",
+          "C": "",
+          "D": ""
+        },
+        "(D₂)₃H₂, the H₂ and D₂ loss channels yield different IRPD spectra indicating non-ergodic behavior.\n\n"
       ]
     },
     {
-      "pid": "P011",
+      "pid": "P016",
+      "lines": {
+        "A": null,
+        "B": null,
+        "C": null,
+        "D": [
+          28,
+          28
+        ]
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 1
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "51",
+          "A": "",
+          "B": "",
+          "C": "",
+          "D": "Received 12th December 2022, Accepted 24th January 2023  \n"
+        }
+      ]
+    },
+    {
+      "pid": "P017",
+      "lines": {
+        "A": null,
+        "B": null,
+        "C": null,
+        "D": [
+          29,
+          29
+        ]
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 1
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "52",
+          "A": "",
+          "B": "",
+          "C": "",
+          "D": "DOI: 10.1039/d2cp05802b  \n"
+        }
+      ]
+    },
+    {
+      "pid": "P018",
+      "lines": {
+        "A": null,
+        "B": null,
+        "C": null,
+        "D": [
+          30,
+          31
+        ]
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 1
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "53",
+          "A": "",
+          "B": "",
+          "C": "",
+          "D": "rsc.li/pccp\n\n"
+        }
+      ]
+    },
+    {
+      "pid": "P019",
       "lines": {
         "A": [
           12,
@@ -333,256 +935,502 @@
         "B": [
           18,
           19
-        ]
-      },
-      "line_counts": {
-        "A": 1,
-        "B": 1
-      },
-      "similarity": 0.944444,
-      "weight": 15.164,
-      "review": [],
-      "parts": [
-        {
-          "id": "16",
-          "A": "",
-          "B": "#"
-        },
-        "## 1 Introduction\n\n"
-      ]
-    },
-    {
-      "pid": "P012",
-      "lines": {
-        "A": [
-          14,
-          15
         ],
-        "B": [
-          20,
-          21
-        ]
-      },
-      "line_counts": {
-        "A": 1,
-        "B": 1
-      },
-      "similarity": 1.0,
-      "weight": 1668.0,
-      "review": [],
-      "parts": [
-        "Transition metal cations do not only play an important role in dihydrogen activation, but also in efficient H₂/D₂ isotope separation. Recently, substantial progress has been made in developing more sustainable isotope separation methods based on selective adsorption from gaseous mixtures in porous materials.[1–5] Two effects are exploited in such materials: (a) heavier H₂ isotopologues are bound more strongly to the metal center due to their lower zero-point energy (ZPE) contribution to the adsorption energy and (b) they also exhibit a smaller effective kinetic radius as a result of their more localized probability density.[5–9] Porous materials containing undercoordinated Cu(I) adsorption sites, e.g. Cu(I)-MFU-4l, Cu(I)-MOR and Cu(I)-ZSM-5 are found to exhibit superior D₂/H₂ selectivity (>10) also at high temperatures (>77 K).[4,9,10] Understanding the binding of dihydrogen isotopologues to different Cu(I) compounds is therefore important for improving the performance of separation materials. Spectroscopic studies of hydrogen coordination to metal centers in bulk materials typically suffer from structural heterogeneity and hence difficulties in assigning the binding site. This can be avoided by performing experiments on well-defined model compounds isolated in the gas phase using the highly selective and sensitive tool of ion vibrational spectroscopy,[11–14] in particular, in the form of cryogenic ion trap vibrational spectroscopy.[15,16] Another advantage of this approach is that such model compounds are amenable to high-level computational approaches that can be used to benchmark more approximative methods applicable to extended systems.\n\n"
-      ]
-    },
-    {
-      "pid": "P013",
-      "lines": {
-        "A": [
-          16,
-          17
-        ],
-        "B": [
-          22,
-          23
-        ]
-      },
-      "line_counts": {
-        "A": 1,
-        "B": 1
-      },
-      "similarity": 0.996881,
-      "weight": 955.016,
-      "review": [],
-      "parts": [
-        "The copper cation (Cu⁺) represents the simplest form of an under-coordinated Cu(I) site. Cu⁺–H₂ dissociation energies in Cu⁺(H₂)ₙ complexes have been determined by guided ion beam tandem mass spectrometry.[17] Cu⁺ can bind up to four dihydrogen molecules in the first complexation shell. Sequential bond dissociation energies (BDEs) have been obtained from gas phase equilibrium constants for the reactions Cu⁺(H₂)ₙ → Cu⁺(H₂)ₙ₋₁ + H₂, and amount to 64, 70, 37, and 21 kJ mol⁻¹ for n = 1–4, respectively.[17] Theory indicates that bonding to molecular hydrogen is largely covalent, consisting mainly of electron donation from the σ orbital of H₂ to the empty Cu⁺ 4s orbital and electron backdonation from the filled 3d",
-        {
-          "id": "17",
-          "A": "ᵧ𝓏",
-          "B": "_yz"
-        },
-        " (dπ) orbital to the σ* orbital of H₂.[17] Given the filled d-shell electron configuration ([Ar]3d¹⁰), Cu⁺ exhibits pronounced backdonation, which leads to strong binding of H₂ and which can be further enhanced by a surrounding framework.[18]\n\n"
-      ]
-    },
-    {
-      "pid": "P014",
-      "lines": {
-        "A": null,
-        "B": [
-          24,
-          25
-        ]
-      },
-      "line_counts": {
-        "A": 0,
-        "B": 1
-      },
-      "similarity": null,
-      "weight": null,
-      "review": [],
-      "parts": [
-        {
-          "id": "18",
-          "A": "",
-          "B": "---\n\n"
-        }
-      ]
-    },
-    {
-      "pid": "P015",
-      "lines": {
-        "A": null,
-        "B": [
-          26,
-          27
-        ]
-      },
-      "line_counts": {
-        "A": 0,
-        "B": 1
-      },
-      "similarity": null,
-      "weight": null,
-      "review": [],
-      "parts": [
-        {
-          "id": "19",
-          "A": "",
-          "B": "**Footnotes:**\n\n"
-        }
-      ]
-    },
-    {
-      "pid": "P016",
-      "lines": {
-        "A": [
+        "C": [
           18,
-          18
-        ],
-        "B": [
-          28,
-          29
-        ]
-      },
-      "line_counts": {
-        "A": 1,
-        "B": 1
-      },
-      "similarity": 0.97546,
-      "weight": 153.195,
-      "review": [],
-      "parts": [
-        {
-          "id": "20",
-          "A": "ᵃ",
-          "B": "a"
-        },
-        " Wilhelm-Ostwald-Institut für Physikalische und Theoretisch",
-        {
-          "id": "21",
-          "A": "",
-          "B": "e"
-        },
-        " Chemie, Universität Leipzig, Linn",
-        {
-          "id": "22",
-          "A": "é",
-          "B": "e´"
-        },
-        "str. 2, 04103, Leipzig, Germany. E-mail: knut.asmis@uni-leipzig.de\n",
-        {
-          "id": "23",
-          "A": "",
-          "B": "\n"
-        }
-      ]
-    },
-    {
-      "pid": "P017",
-      "lines": {
-        "A": [
-          19,
           19
         ],
-        "B": [
-          30,
-          31
-        ]
-      },
-      "line_counts": {
-        "A": 1,
-        "B": 1
-      },
-      "similarity": 0.992537,
-      "weight": 132.007,
-      "review": [],
-      "parts": [
-        {
-          "id": "24",
-          "A": "ᵇ",
-          "B": "b"
-        },
-        " Institute of Resource Ecology, Research Site Leipzig, Helmholtz-Zentrum Dresden-Rossendorf, Permoserstr. 15, 04318, Leipzig, Germany\n",
-        {
-          "id": "25",
-          "A": "",
-          "B": "\n"
-        }
-      ]
-    },
-    {
-      "pid": "P018",
-      "lines": {
-        "A": [
-          20,
-          20
-        ],
-        "B": [
+        "D": [
           32,
           33
         ]
       },
       "line_counts": {
         "A": 1,
-        "B": 1
+        "B": 1,
+        "C": 1,
+        "D": 1
       },
-      "similarity": 0.992481,
-      "weight": 131.008,
+      "similarity": 0.888889,
+      "weight": 87.784,
       "review": [],
       "parts": [
         {
-          "id": "26",
-          "A": "ᶜ",
-          "B": "c"
-        },
-        " Faculty of Chemistry and Food Chemistry, School of Science, TU Dresden, 01062, Dresden, Germany. E-mail: thomas.heine@tu-dresden.de\n",
-        {
-          "id": "27",
+          "id": "54",
           "A": "",
-          "B": "\n"
-        }
+          "B": "#",
+          "C": "#",
+          "D": ""
+        },
+        {
+          "id": "55",
+          "A": "#",
+          "B": "#",
+          "C": "#",
+          "D": ""
+        },
+        "# 1 Introduction\n\n"
       ]
     },
     {
-      "pid": "P019",
+      "pid": "P020",
       "lines": {
         "A": [
-          21,
+          14,
+          15
+        ],
+        "B": null,
+        "C": [
+          20,
           21
         ],
-        "B": [
+        "D": [
           34,
-          34
+          35
         ]
       },
       "line_counts": {
         "A": 1,
-        "B": 1
+        "B": 0,
+        "C": 1,
+        "D": 1
       },
-      "similarity": 1.0,
-      "weight": 99.0,
+      "similarity": 0.998802,
+      "weight": 4996.014,
       "review": [],
       "parts": [
-        "† Electronic supplementary information (ESI) available. See DOI: https://doi.org/10.1039/d2cp05802b\n"
+        "Transition metal cations do not only play an important role in dihydrogen activation, but also in efficient H₂/D₂ isotope separation. Recently, substantial progress has been made in developing more sustainable isotope separation methods based on selective adsorption from gaseous mixtures in porous materials.[1–5] Two effects are exploited in such materials: (a) heavier H₂ isotopologues are bound more strongly to the metal center due to their lower zero-point energy (ZPE) contribution to the adsorption energy and (b) they also exhibit a smaller effective kinetic radius as a result of their more localized probability density.[5–9] Porous materials containing undercoordinated Cu(I) adsorption sites, e.g. Cu(I)-MFU-4l, Cu(I)-MOR and Cu(I)-ZSM-5 are found to exhibit superior D₂/H₂ selectivity (>",
+        {
+          "id": "57",
+          "A": "",
+          "B": null,
+          "C": "",
+          "D": " "
+        },
+        "10) also at high temperatures (>",
+        {
+          "id": "58",
+          "A": "",
+          "B": null,
+          "C": "",
+          "D": " "
+        },
+        "77 K).[4,9,10] Understanding the binding of dihydrogen isotopologues to different Cu(I) compounds is therefore important for improving the performance of separation materials. Spectroscopic studies of hydrogen coordination to metal centers in bulk materials typically suffer from structural heterogeneity and hence difficulties in assigning the binding site. This can be avoided by performing experiments on well-defined model compounds isolated in the gas phase using the highly selective and sensitive tool of ion vibrational spectroscopy,[11–14] in particular, in the form of cryogenic ion trap vibrational spectroscopy.[15,16] Another advantage of this approach is that such model compounds are amenable to high-level computational approaches that can be used to benchmark more approximative methods applicable to extended systems.\n\n"
+      ]
+    },
+    {
+      "pid": "P021",
+      "lines": {
+        "A": [
+          16,
+          17
+        ],
+        "B": [
+          30,
+          31
+        ],
+        "C": [
+          22,
+          23
+        ],
+        "D": [
+          36,
+          36
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1,
+        "C": 1,
+        "D": 1
+      },
+      "similarity": 0.917715,
+      "weight": 5308.627,
+      "review": [],
+      "parts": [
+        "The copper cation (Cu⁺) represents the simplest form of an under-coordinated Cu(I) site. Cu⁺–H₂ dissociation energies in Cu⁺",
+        {
+          "id": "59",
+          "A": "",
+          "B": " ",
+          "C": "",
+          "D": ""
+        },
+        "(H₂)ₙ complexes have been determined by guided ion beam tandem mass spectrometry.",
+        {
+          "id": "60",
+          "A": "[",
+          "B": "<sup>",
+          "C": "[",
+          "D": "["
+        },
+        "17",
+        {
+          "id": "61",
+          "A": "]",
+          "B": "</sup>",
+          "C": "]",
+          "D": "]"
+        },
+        " Cu⁺ can bind up to four dihydrogen molecules in the first complexation shell. Sequential bond dissociation energies (BDEs) have been obtained from gas",
+        {
+          "id": "62",
+          "A": " ",
+          "B": "-",
+          "C": " ",
+          "D": " "
+        },
+        "phase equilibrium constants for the reactions Cu⁺",
+        {
+          "id": "63",
+          "A": "",
+          "B": " ",
+          "C": "",
+          "D": ""
+        },
+        "(H₂)ₙ → Cu⁺",
+        {
+          "id": "64",
+          "A": "",
+          "B": " ",
+          "C": "",
+          "D": ""
+        },
+        "(H₂)ₙ₋₁ + H₂, and amount to 64, 70, 37, and 21 kJ mol⁻¹ for n = 1–4, respectively.",
+        {
+          "id": "65",
+          "A": "[",
+          "B": "<sup>",
+          "C": "[",
+          "D": "["
+        },
+        "17",
+        {
+          "id": "66",
+          "A": "]",
+          "B": "</sup>",
+          "C": "]",
+          "D": "]"
+        },
+        " Theory indicates that bonding to molecular hydrogen is largely covalent, consisting mainly of electron donation from the σ orbital of H₂ to the empty Cu⁺ 4s orbital and electron backdonation from the filled 3d",
+        {
+          "id": "67",
+          "A": "ᵧ𝓏",
+          "B": "<sub>yz",
+          "C": "_yz",
+          "D": "_yz"
+        },
+        {
+          "id": "68",
+          "A": "",
+          "B": "</sub>",
+          "C": "",
+          "D": ""
+        },
+        " (d",
+        {
+          "id": "69",
+          "A": "",
+          "B": "<sub>",
+          "C": "",
+          "D": ""
+        },
+        "π",
+        {
+          "id": "70",
+          "A": "",
+          "B": "</sub>",
+          "C": "",
+          "D": ""
+        },
+        ") orbital to the σ* orbital of H₂.",
+        {
+          "id": "71",
+          "A": "[",
+          "B": "<sup>",
+          "C": "[",
+          "D": "["
+        },
+        "17",
+        {
+          "id": "72",
+          "A": "]",
+          "B": "</sup>",
+          "C": "]",
+          "D": "]"
+        },
+        " Given the filled d-shell electron configuration ([Ar]3d",
+        {
+          "id": "73",
+          "A": "¹⁰",
+          "B": "<sup>10</sup>",
+          "C": "¹⁰",
+          "D": "¹⁰"
+        },
+        "), Cu⁺ exhibits pronounced backdonation, which leads to strong binding of H₂ and which can be further enhanced by a surrounding framework.",
+        {
+          "id": "74",
+          "A": "[",
+          "B": "<sup>",
+          "C": "[",
+          "D": "["
+        },
+        "18",
+        {
+          "id": "75",
+          "A": "]",
+          "B": "</sup>",
+          "C": "]",
+          "D": "]"
+        },
+        "\n",
+        {
+          "id": "76",
+          "A": "\n",
+          "B": "\n",
+          "C": "\n",
+          "D": ""
+        }
+      ]
+    },
+    {
+      "pid": "P022",
+      "lines": {
+        "A": null,
+        "B": null,
+        "C": [
+          24,
+          25
+        ],
+        "D": null
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 0,
+        "C": 1,
+        "D": 0
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "77",
+          "A": "",
+          "B": "",
+          "C": "---\n\n",
+          "D": ""
+        }
+      ]
+    },
+    {
+      "pid": "P023",
+      "lines": {
+        "A": null,
+        "B": null,
+        "C": [
+          26,
+          27
+        ],
+        "D": null
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 0,
+        "C": 1,
+        "D": 0
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "78",
+          "A": "",
+          "B": "",
+          "C": "**Footnotes:**\n\n",
+          "D": ""
+        }
+      ]
+    },
+    {
+      "pid": "P024",
+      "lines": {
+        "A": null,
+        "B": [
+          20,
+          21
+        ],
+        "C": null,
+        "D": null
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 1,
+        "C": 0,
+        "D": 0
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "79",
+          "A": "",
+          "B": "Transition metal cations do not only play an important role in dihydrogen activation, but also in efficient H₂/D₂ isotope separation. Recently, substantial progress has been made in developing more sustainable isotope separation methods based on selective adsorption from gaseous mixtures in porous materials.<sup>1–5</sup> Two effects are exploited in such materials: (a) heavier H₂ isotopologues are bound more strongly to the metal center due to their lower zero-point energy (ZPE) contribution to the adsorption energy and (b) they also exhibit a smaller effective kinetic radius as a result of their more localized probability density.<sup>5–9</sup> Porous materials containing undercoordinated Cu(I) adsorption sites, e.g. Cu(I)-MFU-4l, Cu(I)-MOR and Cu(I)-ZSM-5 are found to exhibit superior D₂/H₂ selectivity at high temperatures (477 K).<sup>4,9,10</sup> Understanding the binding of dihydrogen isotopologues to different Cu(I) compounds is therefore important for improving the performance of separation materials. Spectroscopic studies of hydrogen coordination\n\n",
+          "C": "",
+          "D": ""
+        }
+      ]
+    },
+    {
+      "pid": "P025",
+      "lines": {
+        "A": null,
+        "B": [
+          28,
+          29
+        ],
+        "C": null,
+        "D": null
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 1,
+        "C": 0,
+        "D": 0
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "80",
+          "A": "",
+          "B": "to metal centers in bulk materials typically suffer from structural heterogeneity and hence difficulties in assigning the binding site. This can be avoided by performing experiments on well-defined model compounds isolated in the gas phase using the highly selective and sensitive tool of ion vibrational spectroscopy,<sup>11–14</sup> in particular, in the form of cryogenic ion trap vibrational spectroscopy.<sup>15,16</sup> Another advantage of this approach is that such model compounds are amenable to high-level computational approaches that can be used to benchmark more approximative methods applicable to extended systems.\n\n",
+          "C": "",
+          "D": ""
+        }
+      ]
+    },
+    {
+      "pid": "P026",
+      "lines": {
+        "A": null,
+        "B": [
+          32,
+          33
+        ],
+        "C": null,
+        "D": null
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 1,
+        "C": 0,
+        "D": 0
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "81",
+          "A": "",
+          "B": "5262 | _Phys. Chem. Chem. Phys._ , 2023, 25, 5262–5270\n\n",
+          "C": "",
+          "D": ""
+        }
+      ]
+    },
+    {
+      "pid": "P027",
+      "lines": {
+        "A": null,
+        "B": [
+          34,
+          35
+        ],
+        "C": null,
+        "D": null
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 1,
+        "C": 0,
+        "D": 0
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "82",
+          "A": "",
+          "B": "This journal is © the Owner Societies 2023\n\n",
+          "C": "",
+          "D": ""
+        }
+      ]
+    },
+    {
+      "pid": "P028",
+      "lines": {
+        "A": null,
+        "B": [
+          36,
+          37
+        ],
+        "C": null,
+        "D": null
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 1,
+        "C": 0,
+        "D": 0
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "83",
+          "A": "",
+          "B": "# Output\n\n",
+          "C": "",
+          "D": ""
+        }
+      ]
+    },
+    {
+      "pid": "P029",
+      "lines": {
+        "A": null,
+        "B": [
+          38,
+          38
+        ],
+        "C": null,
+        "D": null
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 1,
+        "C": 0,
+        "D": 0
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "84",
+          "A": "",
+          "B": "Return only the restored Markdown document and retain all originally intended scientific information. Use Unicode scientific notation or readable plain text. Do not use LaTeX or HTML.\n",
+          "C": "",
+          "D": ""
+        }
       ]
     }
   ],
@@ -592,25 +1440,64 @@
       "P002",
       "P003",
       "P004",
-      "P008",
-      "P009",
-      "P010",
       "P011",
+      "P015",
+      "P019",
+      "P020",
+      "P021",
       "P012",
       "P013",
-      "P016",
-      "P017",
-      "P018",
-      "P019"
+      "P014"
     ],
     "B": [
       "P001",
       "P002",
       "P003",
       "P004",
+      "P007",
+      "P008",
+      "P009",
+      "P010",
+      "P011",
+      "P015",
+      "P019",
+      "P024",
+      "P012",
+      "P013",
+      "P014",
+      "P025",
+      "P021",
+      "P026",
+      "P027",
+      "P028",
+      "P029"
+    ],
+    "C": [
+      "P001",
+      "P002",
+      "P003",
+      "P004",
+      "P008",
+      "P009",
+      "P010",
+      "P011",
+      "P015",
+      "P019",
+      "P020",
+      "P021",
+      "P022",
+      "P023",
+      "P012",
+      "P013",
+      "P014"
+    ],
+    "D": [
+      "P001",
+      "P002",
+      "P003",
+      "P004",
       "P005",
       "P006",
-      "P007",
       "P008",
       "P009",
       "P010",
@@ -622,7 +1509,9 @@
       "P016",
       "P017",
       "P018",
-      "P019"
+      "P019",
+      "P020",
+      "P021"
     ]
   },
   "backbone": [
@@ -634,19 +1523,95 @@
     "P009",
     "P010",
     "P011",
-    "P012",
-    "P013",
-    "P016",
-    "P017",
-    "P018",
-    "P019"
+    "P015",
+    "P019",
+    "P020",
+    "P021"
   ],
-  "moves": [],
-  "dependencies": [],
-  "presentation_side": "B",
+  "presence": [
+    {
+      "id": "4",
+      "passage": "P008",
+      "A": "absent",
+      "B": "present",
+      "C": "present",
+      "D": "present"
+    },
+    {
+      "id": "6",
+      "passage": "P009",
+      "A": "absent",
+      "B": "present",
+      "C": "present",
+      "D": "present"
+    },
+    {
+      "id": "9",
+      "passage": "P010",
+      "A": "absent",
+      "B": "present",
+      "C": "present",
+      "D": "present"
+    },
+    {
+      "id": "56",
+      "passage": "P020",
+      "A": "present",
+      "B": "absent",
+      "C": "present",
+      "D": "present"
+    }
+  ],
+  "moves": [
+    {
+      "id": "85",
+      "passages": [
+        "P012",
+        "P013",
+        "P014"
+      ],
+      "A": "P021 < P012+P013+P014 < END; positions 10-12/12",
+      "B": "P019 < P012+P013+P014 < P021; positions 13-15/21",
+      "C": "P021 < P012+P013+P014 < END; positions 15-17/17",
+      "D": "P011 < P012+P013+P014 < P015; positions 11-13/20"
+    }
+  ],
+  "dependencies": [
+    {
+      "passage": "P012",
+      "ids": [
+        "25",
+        "27"
+      ]
+    },
+    {
+      "passage": "P013",
+      "ids": [
+        "32",
+        "34"
+      ]
+    },
+    {
+      "passage": "P014",
+      "ids": [
+        "37",
+        "39"
+      ]
+    }
+  ],
+  "rejected_links": [],
+  "presentation_side": "D",
   "presentation_scores": {
-    "A": 0,
-    "B": 0
+    "A": 2065.0,
+    "B": 3849.0,
+    "C": 2065.0,
+    "D": 9413.666667
   },
-  "groups": {}
+  "groups": {},
+  "source_names": {
+    "A": "Jin2023-gemma.txt",
+    "B": "Jin2023-granite.txt",
+    "C": "Jin2023-ornith.txt",
+    "D": "Jin2023-quark.txt"
+  }
 }
