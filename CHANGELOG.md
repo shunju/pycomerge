@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · 0.3.0
+
+- Reconcile pairwise alignments across multiple sources, with minimum and mean similarity modes and rejected-link diagnostics.
+
 ## 0.2.0
 
 - Group moved passages and apply revised editorial decisions in the schema 2 model. Schema 1 files require regeneration.
