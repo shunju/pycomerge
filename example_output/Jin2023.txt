@@ -1,0 +1,66 @@
+Alternatives: {id:"A reading"|"B reading"}; empty string means absent.
+Choose A or B for each numbered change (no version is preferred).
+Return JSON [[id, "A or B", "exact selected reading"], ...].
+For moves, quote the selected position string as evidence.
+ORDER A: P001 P002 P003 P004 P008 P009 P010 P011 P012 P013 P016 P017 P018 P019
+ORDER B: P001 P002 P003 P004 P005 P006 P007 P008 P009 P010 P011 P012 P013 P014 P015 P016 P017 P018 P019
+P001  A:1 B:1
+Source: Jiaye Jin, Toshiki Wulf, Marcel Jorewitz, Thomas Heine, and Knut R. Asmis. “Vibrational spectroscopy of Cu⁺(H₂)₄: about anharmonicity and fluxionality.” Physical Chemistry Chemical Physics 25 (2023), 5262–5270. https://doi.org/10.1039/D2CP05802B
+
+P002  A:2 B:2
+Source license: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+
+P003  A:3 B:3
+Changes: excerpt as transcribed by OCR and a language model (see SOURCES.md for details). An attribution header was added; the archived reading is otherwise unchanged.
+
+P004  A:4-5 B:4-5
+The transcription includes errors for demonstrative purposes.
+
+
+P005  A:- B:6-7
+{1:""|"# PAPER\n\n"}
+P006  A:- B:8-9
+{2:""|"Published on 31 January 2023 | Licensed under CC-BY 4.0\n\n"}
+P007  A:- B:10-11
+{3:""|"Cite this: *Phys. Chem. Chem. Phys.*, 2023, 25, 5262\n\n"}
+P008  A:6-7 B:12-13
+{4:"# "|""}Vibrational spectroscopy of Cu⁺(H₂)₄: about anharmonicity and fluxionality{5:""|" "}†
+
+
+P009  A:8-9 B:14-15
+Jiaye Jin,{6:"ᵃ"|" a"} Toshiki Wulf,{7:"ᵃᵇᶜ"|" abc"} Marcel Jorewitz,{8:"ᵃ"|" a"} Thomas Heine{9:",ᵃᵇᶜ"|" "}*{10:""|"bc"} and Knut R. Asmis{11:",ᵃ"|" "}*{12:""|"a"}
+
+
+REVIEW P009: Similarity 0.816 below review threshold 0.850
+P010  A:10-11 B:16-17
+The vibrational spectra of the copper(I) cation–dihydrogen complexes Cu⁺(H₂)₄, Cu⁺(D₂)₄ and Cu⁺(D₂)₃H₂ are studied using cryogenic ion trap vibrational spectroscopy in combination with quantum chemical calculations. The infrared photodissociation (IRPD) spectra (2500–7300 cm⁻¹) are assigned based on a comparison to IR spectra calculated using vibrational second-order perturbation theory (VPT2). The IRPD spectra exhibit ≈60 cm⁻¹ broad bands that lack rotational resolution, indicative of rather floppy complexes even at an ion trap temperature of 10 K. The observed vibrational features are assigned to the excitations of dihydrogen stretching fundamentals, combination bands of these fundamentals with low energy excitations as well as overtone excitations of a minimum-energy structure with {13:"$"|""}C{14:"_"|""}s{15:"$"|""} symmetry. The three distinct dihydrogen positions present in the structure can interconvert via pseudorotations with energy barriers less than 10 cm⁻¹, far below the zero-point vibrational energy. Ab initio Born–Oppenheimer molecular dynamics (BOMD) simulations confirm the fluxional behavior of these complexes and yield an upper limit for the timeframe of the pseudorotation on the order of 10 ps. For Cu⁺(D₂)₃H₂, the H₂ and D₂ loss channels yield different IRPD spectra indicating non-ergodic behavior.
+
+
+P011  A:12-13 B:18-19
+{16:""|"#"}## 1 Introduction
+
+
+P012  A:14-15 B:20-21
+Transition metal cations do not only play an important role in dihydrogen activation, but also in efficient H₂/D₂ isotope separation. Recently, substantial progress has been made in developing more sustainable isotope separation methods based on selective adsorption from gaseous mixtures in porous materials.[1–5] Two effects are exploited in such materials: (a) heavier H₂ isotopologues are bound more strongly to the metal center due to their lower zero-point energy (ZPE) contribution to the adsorption energy and (b) they also exhibit a smaller effective kinetic radius as a result of their more localized probability density.[5–9] Porous materials containing undercoordinated Cu(I) adsorption sites, e.g. Cu(I)-MFU-4l, Cu(I)-MOR and Cu(I)-ZSM-5 are found to exhibit superior D₂/H₂ selectivity (>10) also at high temperatures (>77 K).[4,9,10] Understanding the binding of dihydrogen isotopologues to different Cu(I) compounds is therefore important for improving the performance of separation materials. Spectroscopic studies of hydrogen coordination to metal centers in bulk materials typically suffer from structural heterogeneity and hence difficulties in assigning the binding site. This can be avoided by performing experiments on well-defined model compounds isolated in the gas phase using the highly selective and sensitive tool of ion vibrational spectroscopy,[11–14] in particular, in the form of cryogenic ion trap vibrational spectroscopy.[15,16] Another advantage of this approach is that such model compounds are amenable to high-level computational approaches that can be used to benchmark more approximative methods applicable to extended systems.
+
+
+P013  A:16-17 B:22-23
+The copper cation (Cu⁺) represents the simplest form of an under-coordinated Cu(I) site. Cu⁺–H₂ dissociation energies in Cu⁺(H₂)ₙ complexes have been determined by guided ion beam tandem mass spectrometry.[17] Cu⁺ can bind up to four dihydrogen molecules in the first complexation shell. Sequential bond dissociation energies (BDEs) have been obtained from gas phase equilibrium constants for the reactions Cu⁺(H₂)ₙ → Cu⁺(H₂)ₙ₋₁ + H₂, and amount to 64, 70, 37, and 21 kJ mol⁻¹ for n = 1–4, respectively.[17] Theory indicates that bonding to molecular hydrogen is largely covalent, consisting mainly of electron donation from the σ orbital of H₂ to the empty Cu⁺ 4s orbital and electron backdonation from the filled 3d{17:"ᵧ𝓏"|"_yz"} (dπ) orbital to the σ* orbital of H₂.[17] Given the filled d-shell electron configuration ([Ar]3d¹⁰), Cu⁺ exhibits pronounced backdonation, which leads to strong binding of H₂ and which can be further enhanced by a surrounding framework.[18]
+
+
+P014  A:- B:24-25
+{18:""|"---\n\n"}
+P015  A:- B:26-27
+{19:""|"**Footnotes:**\n\n"}
+P016  A:18 B:28-29
+{20:"ᵃ"|"a"} Wilhelm-Ostwald-Institut für Physikalische und Theoretisch{21:""|"e"} Chemie, Universität Leipzig, Linn{22:"é"|"e´"}str. 2, 04103, Leipzig, Germany. E-mail: knut.asmis@uni-leipzig.de
+{23:""|"\n"}
+P017  A:19 B:30-31
+{24:"ᵇ"|"b"} Institute of Resource Ecology, Research Site Leipzig, Helmholtz-Zentrum Dresden-Rossendorf, Permoserstr. 15, 04318, Leipzig, Germany
+{25:""|"\n"}
+P018  A:20 B:32-33
+{26:"ᶜ"|"c"} Faculty of Chemistry and Food Chemistry, School of Science, TU Dresden, 01062, Dresden, Germany. E-mail: thomas.heine@tu-dresden.de
+{27:""|"\n"}
+P019  A:21 B:34
+† Electronic supplementary information (ESI) available. See DOI: https://doi.org/10.1039/d2cp05802b
+

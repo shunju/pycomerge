@@ -18,16 +18,42 @@ Decisions are JSON arrays of records containing the change ID, source letter,
 and exact selected reading. Use IDs and readings from the current comparison.
 An empty decisions array with `--default A` selects source A.
 
+See the [format and behavior reference](FORMAT.md).
+
+## Examples
+
+The [Jin2023 comparison](example_output/Jin2023.txt) shows independent
+OCR and language-model readings of a scientific excerpt. The original
+readings include their source citation and transcription workflow.
+
+See the [source notices](examples/SOURCES.md). Run
+`python generate_examples.py` to regenerate the examples.
+
+## History
+
+The early milestones were reconstructed from archived snapshots.
+See [CHANGELOG.md](CHANGELOG.md) for user-visible changes.
+
 ## Licensing
 
 The pycomerge source code and original project documentation are licensed under
 the [MIT License](LICENSE).
+
+Third-party source texts, example transcriptions, benchmark inputs, and their
+derived comparison outputs are subject to their respective reuse terms and are
+not generally relicensed under MIT. See [examples/SOURCES.md](examples/SOURCES.md)
+for source-specific attribution, licenses, and permissions.
+
+The examples may contain OCR errors, model-generated artefacts, and other
+differences from their original sources.
 
 ## Development
 
 ```sh
 python -m pip install -r requirements-dev.txt
 python -m pytest -q
+python generate_examples.py
+python benchmark.py
 ```
 
 ### Tested dependency versions
@@ -40,4 +66,6 @@ combinations remains to be verified.
 ### Documentation files
 
 - [README.md](README.md) — Quick start, examples, and development commands.
+- [FORMAT.md](FORMAT.md) — Comparison formats, decision rules, and viewer details for this version.
 - [CHANGELOG.md](CHANGELOG.md) — User-visible changes and format compatibility by release.
+- [examples/SOURCES.md](examples/SOURCES.md) — Example input provenance, attribution, and reuse terms.
