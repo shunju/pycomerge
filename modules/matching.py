@@ -1,15 +1,14 @@
-"""pycomerge matching."""
+"""Nonblank segmentation, candidate scoring and global set packing."""
 from __future__ import annotations
 
 from dataclasses import dataclass
 import re
 from typing import Iterator
+
 import numpy as np
 from rapidfuzz.distance import Levenshtein
 from scipy.optimize import Bounds, LinearConstraint, milp
 from scipy.sparse import coo_matrix
-
-
 
 PHYSICAL_LINES = re.compile(r"[^\r\n]*(?:\r\n|\r|\n)|[^\r\n]+$")
 
@@ -133,21 +132,6 @@ def _solve_packing(candidates: list[Candidate], na: int, nb: int,
     return [c for c, selected in zip(candidates, result.x) if selected > 0.5]
 
 
-def optimize_candidates_index_tiebreak_legacy(
-    candidates: list[Candidate], na: int, nb: int
-) -> list[Candidate]:
-    """Original set-packing objective, preserved at the user's request.
-
-    Index-only ties can give equal total scores to distinct permutations of
-    repeated lines, even in identical documents, manufacturing false moves.
-    The revised optimizer prefers relative positional proximity on score ties.
-    """
-    n = len(candidates)
-    weights = np.array([round(c.weight * 1000) for c in candidates], dtype=float)
-    tie = (n - np.arange(n)) / (n * (n + 1) + 1)
-    return _solve_packing(candidates, na, nb, weights + tie)
-
-
 def optimize_candidates(candidates: list[Candidate], na: int, nb: int) -> list[Candidate]:
     """Maximum-weight packing, secondarily preferring positional proximity.
 
@@ -166,6 +150,10 @@ def optimize_candidates(candidates: list[Candidate], na: int, nb: int) -> list[C
     ])
     tie = 0.49 * proximity / min(na, nb)
     return _solve_packing(candidates, na, nb, weights + tie)
+
+
+def physical_range(segments: list[Segment], indices: tuple[int, ...]) -> list[int] | None:
+    return [segments[indices[0]].first, segments[indices[-1]].last] if indices else None
 
 
 def ambiguity_notes(chosen: Candidate, candidates: list[Candidate], margin: float,
@@ -190,7 +178,3 @@ def ambiguity_notes(chosen: Candidate, candidates: list[Candidate], margin: floa
             notes.append(f"Alternative {other.upper()} {span}: "
                          f"similarity {best.similarity:.3f}, weight {best.weight:.2f}")
     return notes
-
-
-def physical_range(segments: list[Segment], indices: tuple[int, ...]) -> list[int] | None:
-    return [segments[indices[0]].first, segments[indices[-1]].last] if indices else None

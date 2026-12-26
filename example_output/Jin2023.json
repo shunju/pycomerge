@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "canonical_side": "B",
   "sources": {
     "A": "46ec8c22178fec1393ac3ea8cf11b662a70141e04313e571d0b3b8a2a5454c79",
@@ -11,7 +11,9 @@
     "max_group": 3,
     "group_penalty": 4.0,
     "ambiguity_margin": 0.05,
-    "review_similarity": 0.85
+    "review_similarity": 0.85,
+    "presentation_order": "auto",
+    "group_repeated": false
   },
   "prefix": [],
   "passages": [
@@ -125,7 +127,7 @@
       "review": [],
       "parts": [
         {
-          "id": 1,
+          "id": "1",
           "A": "",
           "B": "# PAPER\n\n"
         }
@@ -149,7 +151,7 @@
       "review": [],
       "parts": [
         {
-          "id": 2,
+          "id": "2",
           "A": "",
           "B": "Published on 31 January 2023 | Licensed under CC-BY 4.0\n\n"
         }
@@ -173,7 +175,7 @@
       "review": [],
       "parts": [
         {
-          "id": 3,
+          "id": "3",
           "A": "",
           "B": "Cite this: *Phys. Chem. Chem. Phys.*, 2023, 25, 5262\n\n"
         }
@@ -200,13 +202,13 @@
       "review": [],
       "parts": [
         {
-          "id": 4,
+          "id": "4",
           "A": "# ",
           "B": ""
         },
         "Vibrational spectroscopy of Cu⁺(H₂)₄: about anharmonicity and fluxionality",
         {
-          "id": 5,
+          "id": "5",
           "A": "",
           "B": " "
         },
@@ -237,43 +239,43 @@
       "parts": [
         "Jiaye Jin,",
         {
-          "id": 6,
+          "id": "6",
           "A": "ᵃ",
           "B": " a"
         },
         " Toshiki Wulf,",
         {
-          "id": 7,
+          "id": "7",
           "A": "ᵃᵇᶜ",
           "B": " abc"
         },
         " Marcel Jorewitz,",
         {
-          "id": 8,
+          "id": "8",
           "A": "ᵃ",
           "B": " a"
         },
         " Thomas Heine",
         {
-          "id": 9,
+          "id": "9",
           "A": ",ᵃᵇᶜ",
           "B": " "
         },
         "*",
         {
-          "id": 10,
+          "id": "10",
           "A": "",
           "B": "bc"
         },
         " and Knut R. Asmis",
         {
-          "id": 11,
+          "id": "11",
           "A": ",ᵃ",
           "B": " "
         },
         "*",
         {
-          "id": 12,
+          "id": "12",
           "A": "",
           "B": "a"
         },
@@ -302,19 +304,19 @@
       "parts": [
         "The vibrational spectra of the copper(I) cation–dihydrogen complexes Cu⁺(H₂)₄, Cu⁺(D₂)₄ and Cu⁺(D₂)₃H₂ are studied using cryogenic ion trap vibrational spectroscopy in combination with quantum chemical calculations. The infrared photodissociation (IRPD) spectra (2500–7300 cm⁻¹) are assigned based on a comparison to IR spectra calculated using vibrational second-order perturbation theory (VPT2). The IRPD spectra exhibit ≈60 cm⁻¹ broad bands that lack rotational resolution, indicative of rather floppy complexes even at an ion trap temperature of 10 K. The observed vibrational features are assigned to the excitations of dihydrogen stretching fundamentals, combination bands of these fundamentals with low energy excitations as well as overtone excitations of a minimum-energy structure with ",
         {
-          "id": 13,
+          "id": "13",
           "A": "$",
           "B": ""
         },
         "C",
         {
-          "id": 14,
+          "id": "14",
           "A": "_",
           "B": ""
         },
         "s",
         {
-          "id": 15,
+          "id": "15",
           "A": "$",
           "B": ""
         },
@@ -342,7 +344,7 @@
       "review": [],
       "parts": [
         {
-          "id": 16,
+          "id": "16",
           "A": "",
           "B": "#"
         },
@@ -394,7 +396,7 @@
       "parts": [
         "The copper cation (Cu⁺) represents the simplest form of an under-coordinated Cu(I) site. Cu⁺–H₂ dissociation energies in Cu⁺(H₂)ₙ complexes have been determined by guided ion beam tandem mass spectrometry.[17] Cu⁺ can bind up to four dihydrogen molecules in the first complexation shell. Sequential bond dissociation energies (BDEs) have been obtained from gas phase equilibrium constants for the reactions Cu⁺(H₂)ₙ → Cu⁺(H₂)ₙ₋₁ + H₂, and amount to 64, 70, 37, and 21 kJ mol⁻¹ for n = 1–4, respectively.[17] Theory indicates that bonding to molecular hydrogen is largely covalent, consisting mainly of electron donation from the σ orbital of H₂ to the empty Cu⁺ 4s orbital and electron backdonation from the filled 3d",
         {
-          "id": 17,
+          "id": "17",
           "A": "ᵧ𝓏",
           "B": "_yz"
         },
@@ -419,7 +421,7 @@
       "review": [],
       "parts": [
         {
-          "id": 18,
+          "id": "18",
           "A": "",
           "B": "---\n\n"
         }
@@ -443,7 +445,7 @@
       "review": [],
       "parts": [
         {
-          "id": 19,
+          "id": "19",
           "A": "",
           "B": "**Footnotes:**\n\n"
         }
@@ -470,25 +472,25 @@
       "review": [],
       "parts": [
         {
-          "id": 20,
+          "id": "20",
           "A": "ᵃ",
           "B": "a"
         },
         " Wilhelm-Ostwald-Institut für Physikalische und Theoretisch",
         {
-          "id": 21,
+          "id": "21",
           "A": "",
           "B": "e"
         },
         " Chemie, Universität Leipzig, Linn",
         {
-          "id": 22,
+          "id": "22",
           "A": "é",
           "B": "e´"
         },
         "str. 2, 04103, Leipzig, Germany. E-mail: knut.asmis@uni-leipzig.de\n",
         {
-          "id": 23,
+          "id": "23",
           "A": "",
           "B": "\n"
         }
@@ -515,13 +517,13 @@
       "review": [],
       "parts": [
         {
-          "id": 24,
+          "id": "24",
           "A": "ᵇ",
           "B": "b"
         },
         " Institute of Resource Ecology, Research Site Leipzig, Helmholtz-Zentrum Dresden-Rossendorf, Permoserstr. 15, 04318, Leipzig, Germany\n",
         {
-          "id": 25,
+          "id": "25",
           "A": "",
           "B": "\n"
         }
@@ -548,13 +550,13 @@
       "review": [],
       "parts": [
         {
-          "id": 26,
+          "id": "26",
           "A": "ᶜ",
           "B": "c"
         },
         " Faculty of Chemistry and Food Chemistry, School of Science, TU Dresden, 01062, Dresden, Germany. E-mail: thomas.heine@tu-dresden.de\n",
         {
-          "id": 27,
+          "id": "27",
           "A": "",
           "B": "\n"
         }
@@ -640,5 +642,11 @@
     "P019"
   ],
   "moves": [],
-  "dependencies": []
+  "dependencies": [],
+  "presentation_side": "B",
+  "presentation_scores": {
+    "A": 0,
+    "B": 0
+  },
+  "groups": {}
 }

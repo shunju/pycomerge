@@ -1,0 +1,48 @@
+from __future__ import annotations
+
+from modules.matching import (
+    Settings, Candidate, segment_text, generate_candidates, optimize_candidates, ambiguity_notes,
+)
+
+
+def test_blank_lines_excluded():
+    prefix, segments = segment_text("\n \t\r\nThis\n \nThat\r\n")
+    assert prefix == "\n \t\r\n"
+    assert len(segments) == 2
+    assert (segments[0].first, segments[0].last) == (3, 4)
+    assert segments[0].raw == "This\n \n"
+    assert segments[1].raw == "That\r\n"
+
+
+def test_global_optimizer_not_greedy():
+    candidates = [
+        Candidate((0,), (0,), .98, 98, 100),
+        Candidate((0,), (1,), .96, 96, 100),
+        Candidate((1,), (0,), .97, 97, 100),
+        Candidate((1,), (1,), .60, 60, 100),
+    ]
+    got = optimize_candidates(candidates, 2, 2)
+    assert {(c.a, c.b) for c in got} == {((0,), (1,)), ((1,), (0,))}
+
+
+def test_similarity_cutoff_and_weight_cutoff():
+    a, b = [segment_text(x)[1] for x in ("abcdef\n", "abcdeX\n")]
+    assert not generate_candidates(a, b, Settings(min_similarity=.9))
+    assert generate_candidates(a, b, Settings(min_similarity=.8))
+    assert not generate_candidates(a, b, Settings(min_similarity=.8, min_weight=10))
+
+
+def test_ambiguous_match_flag():
+    selected = Candidate((0,), (0,), .98, 98, 100)
+    other = Candidate((0,), (1,), .96, 96, 100)
+    assert ambiguity_notes(selected, [selected, other], .05)
+    assert not ambiguity_notes(selected, [selected, other], .01)
+
+
+def test_positional_ties_with_duplicate_candidates():
+    candidates = [
+        Candidate((i,), (j,), 1.0, 10.0, 10)
+        for i in range(3) for j in range(3)
+    ]
+    got = optimize_candidates(candidates, 3, 3)
+    assert {(c.a, c.b) for c in got} == {((i,), (i,)) for i in range(3)}

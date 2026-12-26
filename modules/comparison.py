@@ -1,14 +1,22 @@
-"""pycomerge comparison."""
+"""Orchestrate passage alignment, presentation and change numbering."""
 from __future__ import annotations
 
-from .matching import Candidate, Settings, ambiguity_notes, generate_candidates, group_text, normalized, optimize_candidates, physical_range, segment_text
-from .model import SCHEMA_VERSION, SIDES, counter, digest, reconstruct
+from collections import defaultdict
+
+from .matching import (
+    Settings, Candidate, normalized, segment_text, generate_candidates,
+    optimize_candidates, ambiguity_notes, group_text, physical_range,
+)
+from .model import SCHEMA_VERSION, SIDES, counter, digest, part_lists, reconstruct
 from .textdiff import diff_parts, markup_dependencies
-from .ordering import location, maximum_weight_backbone
+from .ordering import (
+    maximum_weight_backbone, move_groups, presentation_scores,
+    choose_presentation, group_location,
+)
 
 
-def swap_versions(model: dict) -> dict:
-    """Swap readings in-place without changing the canonical IDs."""
+def restore_input_labels(model: dict) -> None:
+    """Restore caller A/B labels on the intermediate alignment in-place."""
     def swap(mapping):
         mapping["A"], mapping["B"] = mapping["B"], mapping["A"]
     swap(model["sources"])
@@ -27,14 +35,11 @@ def swap_versions(model: dict) -> dict:
     for part in model["prefix"]:
         if isinstance(part, dict):
             swap(part)
-    for move in model["moves"]:
-        swap(move)
     model["canonical_side"] = "B"
-    return model
 
 
-def compare(text_a: str, text_b: str, settings: Settings = Settings()) -> dict:
-    """Collate two equal-status texts, assigning stable canonical change IDs."""
+def align_passages(text_a: str, text_b: str, settings: Settings = Settings()) -> dict:
+    """Align passages in a deterministic lexical orientation, before presentation."""
     reversed_input = text_a.encode("utf-8") > text_b.encode("utf-8")
     a, b = (text_b, text_a) if reversed_input else (text_a, text_b)
     prefix_a, sa = segment_text(a)
@@ -85,21 +90,91 @@ def compare(text_a: str, text_b: str, settings: Settings = Settings()) -> dict:
         dependencies.extend({"passage": pid, "ids": list(pair)} for pair in markup_dependencies(parts))
     oa, ob = [[pid for _, pid in sorted(order)] for order in (order_a, order_b)]
     backbone = maximum_weight_backbone(oa, ob, weights)
-    moved = sorted((set(oa) & set(ob)) - set(backbone))
-    moves = [
-        {"id": next(ids), "passage": p, "A": location(oa, p, backbone), "B": location(ob, p, backbone)}
-        for p in moved
-    ]
     model = {
         "schema": SCHEMA_VERSION, "canonical_side": "A",
         "sources": {"A": digest(a), "B": digest(b)},
-        "settings": vars(settings), "prefix": prefix, "passages": passages,
+        "settings": dict(vars(settings)), "prefix": prefix, "passages": passages,
         "order": {"A": oa, "B": ob}, "backbone": backbone,
-        "moves": moves, "dependencies": dependencies,
+        "moves": [], "dependencies": dependencies,
     }
     if reversed_input:
-        swap_versions(model)
-    for side, text in zip(SIDES, (text_a, text_b)):
-        if reconstruct(model, side) != text:
-            raise AssertionError(f"Lossless reconstruction failed for {side}")
+        restore_input_labels(model)
+    return model
+
+
+def number_changes(model: dict, grouped: bool) -> None:
+    """Assign textual IDs in presentation order, optionally sharing a group ID.
+
+    A repeated variant qualifies only with a shared character immediately on
+    each side, and identical exact A and B alternatives and shared context.
+    No grouping of adjacent variants or entire one-sided passages.
+    """
+    occurrences = []
+    repeated = defaultdict(list)
+    for parts in part_lists(model):
+        for i, part in enumerate(parts):
+            if isinstance(part, str):
+                continue
+            key = None
+            if (grouped and i > 0 and i + 1 < len(parts)
+                    and isinstance(parts[i - 1], str) and parts[i - 1]
+                    and isinstance(parts[i + 1], str) and parts[i + 1]):
+                key = (part["A"], part["B"], parts[i - 1][-1], parts[i + 1][0])
+                repeated[key].append(part)
+            occurrences.append((part, key))
+    ids = counter()
+    remap, group_ids = {}, {}
+    groups = {}
+    for part, key in occurrences:
+        old = part["id"]
+        if key is not None and len(repeated[key]) > 1:
+            if key not in group_ids:
+                group_ids[key] = str(next(ids))
+                groups[group_ids[key]] = []
+            group = group_ids[key]
+            new = f"{group}.{len(groups[group]) + 1}"
+            groups[group].append(new)
+        else:
+            new = str(next(ids))
+        remap[old] = new
+        part["id"] = new
+    for dependency in model["dependencies"]:
+        dependency["ids"] = [remap[i] for i in dependency["ids"]]
+    model["groups"] = groups
+    for move in model["moves"]:
+        move["id"] = str(next(ids))
+
+
+def compare(text_a: str, text_b: str, settings: Settings = Settings(), *,
+            presentation_order: str = "auto", group_repeated: bool = False) -> dict:
+    """Construct a lossless two-source model, then assign presentation IDs."""
+    model = align_passages(text_a, text_b, settings)
+    groups = move_groups(model)
+    scores = presentation_scores(model, groups)
+    side = choose_presentation(model, scores, presentation_order)
+    display = model["order"][side] + [
+        p for p in model["order"]["B" if side == "A" else "A"]
+        if p not in model["order"][side]
+    ]
+    mapping = {old: f"P{i:03}" for i, old in enumerate(display, 1)}
+    old_passages = {p["pid"]: p for p in model["passages"]}
+    model["passages"] = [old_passages[p] for p in display]
+    for passage in model["passages"]:
+        passage["pid"] = mapping[passage["pid"]]
+    model["order"] = {s: [mapping[p] for p in model["order"][s]] for s in SIDES}
+    model["backbone"] = [mapping[p] for p in model["backbone"]]
+    for dependency in model["dependencies"]:
+        dependency["passage"] = mapping[dependency["passage"]]
+    model["dependencies"].sort(key=lambda d: d["passage"])
+    groups = sorted(([mapping[p] for p in g] for g in groups), key=lambda g: g[0])
+    model["moves"] = [
+        {"id": None, "passages": group,
+         **{s: group_location(model["order"][s], group, model["backbone"]) for s in SIDES}}
+        for group in groups
+    ]
+    model.update(presentation_side=side, presentation_scores=scores)
+    model["settings"].update(presentation_order=presentation_order, group_repeated=group_repeated)
+    number_changes(model, group_repeated)
+    for s, text in zip(SIDES, (text_a, text_b)):
+        assert reconstruct(model, s) == text
     return model

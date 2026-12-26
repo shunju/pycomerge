@@ -1,9 +1,10 @@
-"""pycomerge ordering."""
+"""Stable backbone, moved groups, presentation and merged precedence."""
 from __future__ import annotations
 
 from itertools import combinations
 
-from .model import SIDES
+from .matching import normalized
+from .model import SIDES, read_parts
 
 
 def maximum_weight_backbone(order_a: list[str], order_b: list[str],
@@ -26,30 +27,67 @@ def maximum_weight_backbone(order_a: list[str], order_b: list[str],
     return list(min(zip(scores, chains), key=lambda x: (-x[0], x[1]))[1]) if common else []
 
 
-def location_immediate_neighbors_legacy(order: list[str], passage: str) -> str:
-    """Original move evidence; insufficient for internal passages of a moved
-    block, whose immediate neighbours can be identical in both readings.
-    Retained for comparison with the revised implementation.
+def move_groups(model: dict) -> list[list[str]]:
+    """Maximal runs moved together: consecutive in both full source orders."""
+    moved = (set(model["order"]["A"]) & set(model["order"]["B"])) - set(model["backbone"])
+    a, b = (model["order"][s] for s in SIDES)
+    bp = {p: i for i, p in enumerate(b)}
+    groups: list[list[str]] = []
+    previous = None
+    for p in a:
+        if p in moved:
+            if previous in moved and bp[p] == bp[previous] + 1:
+                groups[-1].append(p)
+            else:
+                groups.append([p])
+        previous = p
+    return groups
+
+
+def presentation_scores(model: dict, groups: list[list[str]]) -> dict[str, int]:
+    """Vote for shorter-before-longer only on reversed move/backbone pairs.
+
+    Use symmetric summed normalized lengths; score a contiguous moved group
+    as one section. No one-sided passages or unchanged order influence this.
     """
-    i = order.index(passage)
-    before = order[i - 1] if i else "START"
-    after = order[i + 1] if i + 1 < len(order) else "END"
-    return f"{before} < {passage} < {after}"
+    lookup = {p["pid"]: p for p in model["passages"]}
+    weights = {
+        pid: sum(len(normalized(read_parts(p["parts"], lambda _: s))) for s in SIDES)
+        for pid, p in lookup.items()
+    }
+    pos = {s: {p: i for i, p in enumerate(model["order"][s])} for s in SIDES}
+    scores = dict.fromkeys(SIDES, 0)
+    for group in groups:
+        weight = sum(weights[p] for p in group)
+        for anchor in model["backbone"]:
+            a_first = pos["A"][group[0]] < pos["A"][anchor]
+            b_first = pos["B"][group[0]] < pos["B"][anchor]
+            if a_first == b_first:
+                continue
+            for side, moved_first in zip(SIDES, (a_first, b_first)):
+                scores[side] += max(0, weights[anchor] - weight if moved_first else weight - weights[anchor])
+    return scores
 
 
-def location(order: list[str], passage: str, backbone: list[str]) -> str:
-    """Report placement relative to stable passages, plus immediate neighbours.
+def choose_presentation(model: dict, scores: dict[str, int], mode: str) -> str:
+    if mode in SIDES:
+        return mode
+    if mode == "lexical":
+        return model["canonical_side"]
+    if mode != "auto":
+        raise ValueError("presentation order must be auto, lexical, A or B")
+    if scores["A"] == scores["B"]:
+        return model["canonical_side"]
+    return max(SIDES, key=scores.__getitem__)
 
-    Unlike the legacy function this distinguishes every relocated passage's
-    A/B positions, even when several adjacent passages move together.
-    """
-    i = order.index(passage)
+
+def group_location(order: list[str], group: list[str], backbone: list[str]) -> str:
+    start, end = order.index(group[0]), order.index(group[-1])
     stable = set(backbone)
-    before = next((p for p in reversed(order[:i]) if p in stable), "START")
-    after = next((p for p in order[i + 1:] if p in stable), "END")
-    return (f"{before} < {passage} < {after}; "
-            f"neighbours: {location_immediate_neighbors_legacy(order, passage)}; "
-            f"position {i + 1}/{len(order)}")
+    before = next((p for p in reversed(order[:start]) if p in stable), "START")
+    after = next((p for p in order[end + 1:] if p in stable), "END")
+    label = "+".join(group)
+    return f"{before} < {label} < {after}; positions {start + 1}-{end + 1}/{len(order)}"
 
 
 def reachable(graph: dict[str, set[str]], start: str, goal: str) -> bool:
@@ -64,7 +102,7 @@ def reachable(graph: dict[str, set[str]], start: str, goal: str) -> bool:
     return False
 
 
-def merge_order(model: dict, active: set[str], picks: dict[int, str]) -> tuple[list[str], list[str]]:
+def merge_order(model: dict, active: set[str], picks: dict[str, str]) -> tuple[list[str], list[str]]:
     """Build pairwise precedence constraints and drop conflicting ones explicitly.
 
     Priority: invariant order > selected move > one-sided placement. Equal
@@ -72,7 +110,7 @@ def merge_order(model: dict, active: set[str], picks: dict[int, str]) -> tuple[l
     contradiction between two move choices, canonical ID order breaks the tie.
     """
     positions = {s: {p: i for i, p in enumerate(model["order"][s])} for s in SIDES}
-    moved = {m["passage"]: m["id"] for m in model["moves"]}
+    moved = {p: m["id"] for m in model["moves"] for p in m["passages"]}
     graph = {p: set() for p in active}
     warnings, edges = [], []
     for p, q in combinations(sorted(active), 2):

@@ -1,4 +1,4 @@
-"""pycomerge textdiff."""
+"""Lossless character/number diff and lightweight markup dependencies."""
 from __future__ import annotations
 
 from difflib import SequenceMatcher
@@ -7,7 +7,7 @@ from typing import Iterator
 
 from .model import SIDES
 
-
+# ASCII digits intentionally exclude Unicode superscripts/subscripts.
 ATOMS = re.compile(r"[0-9]+(?:[.,][0-9]+)*|[\s\S]")
 
 

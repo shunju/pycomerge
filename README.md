@@ -18,6 +18,9 @@ Decisions are JSON arrays of records containing the change ID, source letter,
 and exact selected reading. Use IDs and readings from the current comparison.
 An empty decisions array with `--default A` selects source A.
 
+This checkpoint saves the reversible model as JSON and can write an optional
+compact view. Reconstruction and merge take JSON here.
+
 See the [format and behavior reference](FORMAT.md).
 
 ## Examples

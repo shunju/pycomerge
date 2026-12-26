@@ -1,7 +1,10 @@
 """Build the checked-in demo comparisons from the supplied source files."""
 from pathlib import Path
 
-from pycomerge import changes, compact, compare, merge, read_text, reconstruct, write_json
+from modules.comparison import compare
+from modules.compact_format import compact
+from modules.decisions import merge
+from modules.model import changes, read_text, reconstruct, write_json
 
 ROOT = Path(__file__).resolve().parent
 EXAMPLES = ROOT / "examples"

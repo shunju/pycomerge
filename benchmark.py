@@ -3,7 +3,8 @@ import random
 import string
 from time import perf_counter
 
-from pycomerge import compare, reconstruct
+from modules.comparison import compare
+from modules.model import reconstruct
 
 
 def main():
