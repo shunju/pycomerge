@@ -10,6 +10,7 @@
 Consult the relevant documents before making changes.
 
 - [README.md](README.md) — Installation, quick start, basic usage, examples guide, and development entry point.
+- [DOCUMENTATION.md](DOCUMENTATION.md) — CLI reference and worked editorial workflow. Update it when changes affect documented commands, output behaviour, or workflows.
 - [ARCHITECTURE.md](ARCHITECTURE.md) — Architecture, engineering decisions, module boundaries and algorithms. Read before changing component responsibilities or interfaces.
 - [FORMAT.md](FORMAT.md) – Documents diff representations, editorial decisions, and viewer.
 - [CHANGELOG.md](CHANGELOG.md) — Changes between versions and upgrade requirements.

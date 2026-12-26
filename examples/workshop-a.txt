@@ -1,0 +1,18 @@
+# Workshop: Comparing text variants with pycomerge
+
+Join trainer Max Mustermann for a hands-on introduction to comparing and merging independent versions of a document. Bring a laptop with Python installed.
+
+The workshop runs from 09:00 to 12:00 on Saturday.
+Venue for the workshop: room tba. Please bring your registration confirmation.
+
+## Agenda
+
+- Set up pycomerge and check the command-line help.
+- Run a comparison on two versions of a notice.
+- Read source labels, passage ranges and change IDs.
+- Inspect the same differences in the offline HTML viewer.
+- Check disputed details against the available evidence.
+- Record editorial decisions in a JSON file.
+- Merge selected readings and investigate any warnings.
+- Reconstruct an original and check it against the input.
+- Guided work on your own files

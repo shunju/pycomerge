@@ -3,6 +3,11 @@
 The MIT license covers the pycomerge software. The source documents have
 their own reuse terms.
 
+## Workshop tutorial
+
+`workshop-a.txt` and `workshop-b.txt` are original fictional notices for the
+[CLI guide](../DOCUMENTATION.md).
+
 ## Jin2023
 
 Jiaye Jin, Toshiki Wulf, Marcel Jorewitz, Thomas Heine, and Knut R. Asmis, “Vibrational spectroscopy of Cu⁺(H₂)₄: about anharmonicity and fluxionality,”

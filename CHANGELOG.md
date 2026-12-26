@@ -5,6 +5,7 @@
 - Reject shared output paths and require opt-in to overwrite an input.
 - all commands: Write output files to temp. staging directory and replace atomically. Report output progress before and after file write.
 - `merge`: Print warnings before writing output files.
+- Expand CLI help and add a command guide with a worked merge tutorial.
 
 ## 0.3.0
 

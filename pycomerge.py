@@ -63,39 +63,71 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     compare_cmd = sub.add_parser("compare", help="Generate JSON and/or lossless compact comparison")
-    compare_cmd.add_argument("inputs", nargs="+", type=Path)
+    compare_cmd.add_argument("inputs", nargs="+", type=Path,
+                             help="Two to four UTF-8 input files. The program assigns source labels "
+                                  "in the order given: first file A, second file B, and so on.")
     compare_cmd.add_argument("-o", dest="output", type=Path, help="Compact text output")
     compare_cmd.add_argument("--json", type=Path, help="JSON output")
     compare_cmd.add_argument("--html", type=Path, help="HTML viewer output")
-    compare_cmd.add_argument("--presentation-order", choices=("auto", "lexical", *SIDES), default="auto")
-    compare_cmd.add_argument("--group-repeated", action="store_true")
-    compare_cmd.add_argument("--cluster-similarity-mode", choices=("min","mean"), default="min")
-    compare_cmd.add_argument("--html-columns")
-    for name in vars(Settings()):
-        value = getattr(Settings(), name)
-        compare_cmd.add_argument("--" + name.replace("_", "-"), type=type(value), default=value)
+    compare_cmd.add_argument("--presentation-order", choices=("auto", "lexical", *SIDES),
+                             default="auto",
+                             help="Choose the source whose passage order guides display and numbering. "
+                                  "Use A–D for a specific source, auto to pick based on moved passages, "
+                                  "or lexical to pick the source whose text sorts first "
+                                  "(default: %(default)s).")
+    compare_cmd.add_argument("--group-repeated", action="store_true",
+                             help="Allow one editorial decision for repeated text differences "
+                                  "with the same alternatives and matching adjacent characters")
+    compare_cmd.add_argument("--cluster-similarity-mode", choices=("min","mean"), default="min",
+                             help="Use the minimum or mean pairwise similarity to accept "
+                                  "multi-source clusters (default: %(default)s)")
+    columns_help = ("HTML source columns in order, e.g. ABCA. Repeated labels are allowed. "
+                    "Defaults to ABCA for three sources and input order otherwise.")
+    compare_cmd.add_argument("--html-columns", help=columns_help)
+    matching_help = {
+        "min_similarity": "Minimum normalised similarity for a candidate match",
+        "min_weight": "Minimum candidate weight for matching",
+        "max_group": "Maximum number of nonblank lines in a matched group (1–5)",
+        "group_penalty": "Weight subtracted for each extra line in a grouped candidate",
+        "ambiguity_margin": "Relative weight margin for flagging alternative candidates",
+        "review_similarity": "Similarity below which an accepted pair is flagged for review",
+    }
+    for name, value in vars(Settings()).items():
+        compare_cmd.add_argument("--" + name.replace("_", "-"), type=type(value), default=value,
+                                 help=f"{matching_help[name]} (default: %(default)s)")
+    model_help = "Input comparison file in JSON or compact format"
     reconstruct_cmd = sub.add_parser("reconstruct", help="Recover one original from JSON or compact")
-    reconstruct_cmd.add_argument("model", type=Path)
-    reconstruct_cmd.add_argument("side", choices=SIDES)
-    reconstruct_cmd.add_argument("-o", "--output", type=Path, required=True)
+    reconstruct_cmd.add_argument("model", type=Path, help=model_help)
+    reconstruct_cmd.add_argument("side", choices=SIDES, help="Label of the source to reconstruct")
+    reconstruct_cmd.add_argument("-o", "--output", type=Path, required=True,
+                                 help="Destination for the reconstructed source text")
     merge_cmd = sub.add_parser("merge", help="Apply decisions from a JSON array or envelope")
-    merge_cmd.add_argument("model", type=Path)
-    merge_cmd.add_argument("decisions", type=Path)
-    merge_cmd.add_argument("-o", "--output", type=Path, required=True)
-    merge_cmd.add_argument("--default", choices=SIDES)
+    merge_cmd.add_argument("model", type=Path, help=model_help)
+    merge_cmd.add_argument("decisions", type=Path, help="Input JSON file containing editorial decisions")
+    merge_cmd.add_argument("-o", "--output", type=Path, required=True, help="Destination for merged text")
+    merge_cmd.add_argument("--default", choices=SIDES,
+                           help="Fill missing applicable decisions from this source where it has a "
+                                "reading. Disabled by --context-required.")
     merge_cmd.add_argument("--warnings", type=Path,
                            help="Also save the console warning messages as a JSON list")
-    merge_cmd.add_argument("--allow-custom", action="store_true")
-    merge_cmd.add_argument("--context-required", action="store_true")
+    merge_cmd.add_argument("--allow-custom", action="store_true",
+                           help="Allow custom wording (X) for text changes when the source "
+                                "alternatives do not suffice")
+    merge_cmd.add_argument("--context-required", action="store_true",
+                           help="Require valid context for applicable decisions; defaults cannot satisfy it")
     render_cmd = sub.add_parser("render", help="Generate independent HTML viewer")
-    render_cmd.add_argument("model", type=Path)
-    render_cmd.add_argument("-o", "--output", type=Path, required=True)
-    render_cmd.add_argument("--no-js", action="store_true")
-    render_cmd.add_argument("--html-columns")
+    render_cmd.add_argument("model", type=Path, help=model_help)
+    render_cmd.add_argument("-o", "--output", type=Path, required=True,
+                            help="Destination for the standalone HTML viewer")
+    render_cmd.add_argument("--no-js", action="store_true",
+                            help="Generate the fixed-width viewer without JavaScript")
+    render_cmd.add_argument("--html-columns", help=columns_help)
     convert_cmd = sub.add_parser("convert", help="Convert between JSON and compact")
-    convert_cmd.add_argument("model", type=Path)
-    convert_cmd.add_argument("-o", "--output", type=Path, required=True)
-    convert_cmd.add_argument("--format", choices=("json", "compact"), required=True)
+    convert_cmd.add_argument("model", type=Path, help=model_help)
+    convert_cmd.add_argument("-o", "--output", type=Path, required=True,
+                             help="Destination for the converted comparison")
+    convert_cmd.add_argument("--format", choices=("json", "compact"), required=True,
+                             help="Output comparison format")
     for command in (compare_cmd, reconstruct_cmd, merge_cmd, render_cmd, convert_cmd):
         command.add_argument("--overwrite-input", action="store_true",
                              help="Allow an output to overwrite an input file. Outputs must be distinct.")

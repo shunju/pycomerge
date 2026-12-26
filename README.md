@@ -20,20 +20,15 @@ schema 2.
 
 ## Examples
 
-The [Jin example](example_output/Jin2023-4.html) and the [NIST example](example_output/nist-4.html)
-show independent OCR and model readings of scientific and technical material.
-The [Frankenstein example](example_output/frankenstein.html) compares the 1818
-and 1831 editions across the full creation chapter, volume I, chapter IV
-and chapter V respectively. Original line breaks are preserved. Around the
-bookkeeping passage, a revision shifts the line wrapping and the matcher
-misses some passages with nearly identical wording.
+- [Jin compact comparison](example_output/Jin2023-4.txt) shows independent OCR and model readings of a scientific excerpt. [HTML](example_output/Jin2023-4.html) · [JSON](example_output/Jin2023-4.json)
+- [NIST compact comparison](example_output/nist-4.txt) shows independent OCR and model readings of a technical checklist. [HTML](example_output/nist-4.html) · [JSON](example_output/nist-4.json)
+- [Frankenstein compact comparison](example_output/frankenstein.txt) compares the full creation chapter in the 1818 and 1831 editions, volume I, chapter IV and chapter V respectively. Original line breaks are preserved. Around the bookkeeping passage, a revision shifts the line wrapping and the matcher misses some passages with nearly identical wording. [HTML](example_output/frankenstein.html) · [JSON](example_output/frankenstein.json)
 
-The compact views are [Jin](example_output/Jin2023-4.txt),
-[NIST](example_output/nist-4.txt), and [Frankenstein](example_output/frankenstein.txt).
-Editors can inspect the examples without installing Python.
+To use the HTML viewer from GitHub, download the HTML file and open it locally
+in a browser. The [workshop tutorial](DOCUMENTATION.md#workshop-tutorial) walks
+through making your own comparison and merging selected readings.
 
-The input files include provenance in the text, and source reuse terms
-are documented alongside them.
+Source provenance and reuse terms are documented in [examples/SOURCES.md](examples/SOURCES.md).
 
 ## Licensing
 
@@ -77,6 +72,7 @@ dependency combinations remains to be verified.
 ### Documentation files
 
 - [README.md](README.md) is the quick start, examples guide, and development entry point.
+- [DOCUMENTATION.md](DOCUMENTATION.md) is the command reference and worked editorial workflow.
 - [ARCHITECTURE.md](ARCHITECTURE.md) explains the module boundaries and algorithms.
 - [FORMAT.md](FORMAT.md) documents the compact representation, editorial decisions, and viewer.
 - [CHANGELOG.md](CHANGELOG.md) records changes and format compatibility by release.
