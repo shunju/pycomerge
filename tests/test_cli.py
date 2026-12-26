@@ -1,8 +1,10 @@
 import json
 import os
+import sys
 
 import pytest
 
+import pycomerge
 from pycomerge import main
 from modules.compact_format import load_model
 from .helpers import decisions_for
@@ -83,3 +85,54 @@ def test_convert_overwrite_input_opt_in(tmp_path, capsys):
     assert model.read_bytes() == original
     assert main([*args, "--overwrite-input"]) == 0
     assert load_model(model) == json.loads(original)
+
+
+def test_compare_reports_completed_outputs_when_html_fails(tmp_path, capsys, monkeypatch):
+    a, b, text, model, html = (tmp_path / name for name in
+                              ("A", "B", "out.txt", "out.json", "out.html"))
+    a.write_text("First reading.\n")
+    b.write_text("Second reading.\n")
+    for path in (text, model, html):
+        path.write_text("Old output.")
+    monkeypatch.setattr(sys, "stderr", sys.stdout)
+
+    with pytest.raises(SystemExit) as exc:
+        main(["compare", str(a), str(b), "--html", str(html), "--html-columns", "Z",
+              "--json", str(model), "-o", str(text)])
+
+    assert exc.value.code == 2
+    summary, *progress = capsys.readouterr().out.splitlines()
+    assert "passages;" in summary and "presentation " in summary
+    assert progress == [
+        f"Writing compact output to {text} …",
+        "    … Done writing compact output.",
+        f"Writing JSON output to {model} …",
+        "    … Done writing JSON output.",
+        f"Writing HTML output to {html} …",
+        "error: --html-columns must name at least two available source columns",
+    ]
+    assert load_model(text) == load_model(model)
+    assert html.read_text() == "Old output."
+    assert not list(tmp_path.glob(".pycomerge-*"))
+
+
+def test_compare_preserves_destination_if_staging_write_fails(tmp_path, capsys, monkeypatch):
+    a, b, output = (tmp_path / name for name in ("A", "B", "out.json"))
+    a.write_text("First reading.\n")
+    b.write_text("Second reading.\n")
+    output.write_text("Old output.")
+
+    def fail_after_partial_write(path, data):
+        path.write_bytes(b"partial output")
+        raise OSError("simulated write failure")
+
+    monkeypatch.setattr(pycomerge, "write_json", fail_after_partial_write)
+    with pytest.raises(SystemExit) as exc:
+        main(["compare", str(a), str(b), "--json", str(output)])
+
+    assert exc.value.code == 2
+    error = capsys.readouterr().err
+    assert "simulated write failure" in error
+    assert "Done writing" not in error
+    assert output.read_text() == "Old output."
+    assert not list(tmp_path.glob(".pycomerge-*"))

@@ -3,6 +3,7 @@
 ## Changes since 0.3.0
 
 - Reject shared output paths and require opt-in to overwrite an input.
+- `compare`: Report output progress and replace each file only after staging it.
 
 ## 0.3.0
 

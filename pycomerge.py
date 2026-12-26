@@ -2,9 +2,12 @@
 from __future__ import annotations
 
 import argparse
+from collections.abc import Callable
 import json
 from pathlib import Path
+import stat
 import sys
+from tempfile import TemporaryDirectory
 
 from modules.matching import Settings
 from modules.comparison import compare
@@ -36,6 +39,24 @@ def check_output_paths(inputs, outputs, *, overwrite_input: bool) -> None:
             raise ValueError(f"output {path} would overwrite input {input_files[identity]}; "
                              "use --overwrite-input to allow this")
         output_files[identity] = path
+
+
+def write_comparison_output(path: Path, label: str, write: Callable[[Path], object]) -> None:
+    print(f"Writing {label} output to {path} …", file=sys.stderr, flush=True)
+    target = path.resolve()
+    try:
+        mode = target.stat().st_mode
+    except FileNotFoundError:
+        mode = None
+    if mode is not None and not stat.S_ISREG(mode):
+        raise ValueError(f"{label} output is not a regular file: {path}")
+    with TemporaryDirectory(dir=target.parent, prefix=".pycomerge-") as directory:
+        staged = Path(directory) / "output"
+        write(staged)
+        if mode is not None:
+            staged.chmod(mode & 0o777)
+        staged.replace(target)
+    print(f"    … Done writing {label} output.", file=sys.stderr, flush=True)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -98,15 +119,17 @@ def main(argv: list[str] | None = None) -> int:
                             cluster_similarity_mode=args.cluster_similarity_mode,
                             presentation_order=args.presentation_order, group_repeated=args.group_repeated)
             model["source_names"] = dict(zip(model["sources"], (p.name for p in args.inputs)))
-            if args.output:
-                args.output.write_bytes(compact(model).encode("utf-8"))
-            if args.json:
-                write_json(args.json, model)
-            if args.html:
-                args.html.write_bytes(render_html(model, columns=args.html_columns).encode("utf-8"))
             print(f"{len(model['passages'])} passages; {len(changes(model))} individual changes; "
                   f"{len(model['moves'])} move groups; {len(model['groups'])} repeated-change groups; "
-                  f"presentation {model['presentation_side']}")
+                  f"presentation {model['presentation_side']}", flush=True)
+            if args.output:
+                write_comparison_output(args.output, "compact",
+                                        lambda path: path.write_bytes(compact(model).encode("utf-8")))
+            if args.json:
+                write_comparison_output(args.json, "JSON", lambda path: write_json(path, model))
+            if args.html:
+                write_comparison_output(args.html, "HTML", lambda path: path.write_bytes(
+                    render_html(model, columns=args.html_columns).encode("utf-8")))
         elif args.command == "reconstruct":
             args.output.write_bytes(reconstruct(load_model(args.model), args.side).encode("utf-8"))
         elif args.command == "render":
