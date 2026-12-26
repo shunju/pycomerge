@@ -13,6 +13,7 @@ python pycomerge.py compare A.txt B.txt -o comparison.txt --json comparison.json
 python pycomerge.py reconstruct comparison.json A -o recovered-A.txt
 python pycomerge.py merge comparison.json decisions.json -o merged.txt
 python pycomerge.py convert comparison.txt --format json -o converted.json
+python pycomerge.py render comparison.txt -o comparison.html
 ```
 
 Decisions are JSON arrays of records containing the change ID, source letter,
@@ -27,6 +28,7 @@ The [Jin2023 comparison](example_output/Jin2023.txt) shows independent
 OCR and language-model readings of a scientific excerpt. The original
 readings include their source citation and transcription workflow.
 
+Open the [offline HTML viewer](example_output/Jin2023.html).
 See the [source notices](examples/SOURCES.md). Run
 `python generate_examples.py` to regenerate the examples.
 
@@ -67,6 +69,7 @@ combinations remains to be verified.
 ### Documentation files
 
 - [README.md](README.md) — Quick start, examples, and development commands.
+- [ARCHITECTURE.md](ARCHITECTURE.md) — Modules, invariants, and algorithm details.
 - [FORMAT.md](FORMAT.md) — Comparison formats, decision rules, and viewer details for this version.
 - [CHANGELOG.md](CHANGELOG.md) — User-visible changes and format compatibility by release.
 - [examples/SOURCES.md](examples/SOURCES.md) — Example input provenance, attribution, and reuse terms.

@@ -33,5 +33,7 @@ def test_cli_compact_only_and_render(tmp_path):
     assert main(["reconstruct",str(view),"B","-o",str(out)])==0 and out.read_bytes()==b.read_bytes()
     dec.write_text(json.dumps(complete(m,"A")))
     assert main(["merge",str(view),str(dec),"-o",str(out)])==0 and out.read_bytes()==a.read_bytes()
+    assert main(["render",str(view),"-o",str(html),"--no-js"])==0
+    assert "<svg" not in html.read_text() and "<script>" not in html.read_text()
     assert main(["convert",str(view),"-o",str(model_json),"--format","json"])==0
     assert load_model(model_json)==m

@@ -5,6 +5,7 @@ from modules.comparison import compare
 from modules.compact_format import compact
 from modules.decisions import merge
 from modules.model import changes, read_text, reconstruct, write_json
+from modules.html_viewer import render_html
 
 ROOT = Path(__file__).resolve().parent
 EXAMPLES = ROOT / "examples"
@@ -24,6 +25,7 @@ def main():
         assert all(reconstruct(model, side) == text for side, text in zip("ABCD", texts))
         write_json(OUT / f"{name}.json", model)
         (OUT / f"{name}.txt").write_bytes(compact(model).encode("utf-8"))
+        (OUT / f"{name}.html").write_bytes(render_html(model).encode("utf-8"))
         if name == "Jin2023":
             body_edit = next(
                 part["id"]

@@ -11,6 +11,7 @@ from modules.comparison import compare
 from modules.model import SIDES, read_text, write_json, reconstruct, changes
 from modules.compact_format import compact, load_model
 from modules.decisions import merge
+from modules.html_viewer import render_html
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -21,6 +22,7 @@ def main(argv: list[str] | None = None) -> int:
     compare_cmd.add_argument("b", type=Path)
     compare_cmd.add_argument("-o", dest="output", type=Path, help="Compact text output")
     compare_cmd.add_argument("--json", type=Path, help="JSON output")
+    compare_cmd.add_argument("--html", type=Path, help="HTML viewer output")
     compare_cmd.add_argument("--presentation-order", choices=("auto", "lexical", *SIDES), default="auto")
     compare_cmd.add_argument("--group-repeated", action="store_true")
     for name in vars(Settings()):
@@ -38,6 +40,10 @@ def main(argv: list[str] | None = None) -> int:
     merge_cmd.add_argument("--warnings", type=Path)
     merge_cmd.add_argument("--allow-custom", action="store_true")
     merge_cmd.add_argument("--context-required", action="store_true")
+    render_cmd = sub.add_parser("render", help="Generate independent HTML viewer")
+    render_cmd.add_argument("model", type=Path)
+    render_cmd.add_argument("-o", "--output", type=Path, required=True)
+    render_cmd.add_argument("--no-js", action="store_true")
     convert_cmd = sub.add_parser("convert", help="Convert between v2 JSON and compact")
     convert_cmd.add_argument("model", type=Path)
     convert_cmd.add_argument("-o", "--output", type=Path, required=True)
@@ -45,8 +51,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         if args.command == "compare":
-            if not any((args.output, args.json)):
-                raise ValueError("Supply at least one of -o or --json")
+            if not any((args.output, args.json, args.html)):
+                raise ValueError("Supply at least one of -o, --json or --html")
             settings = Settings(**{k: getattr(args, k) for k in vars(Settings())})
             model = compare(read_text(args.a), read_text(args.b), settings,
                             presentation_order=args.presentation_order, group_repeated=args.group_repeated)
@@ -54,11 +60,15 @@ def main(argv: list[str] | None = None) -> int:
                 args.output.write_bytes(compact(model).encode("utf-8"))
             if args.json:
                 write_json(args.json, model)
+            if args.html:
+                args.html.write_bytes(render_html(model).encode("utf-8"))
             print(f"{len(model['passages'])} passages; {len(changes(model))} individual changes; "
                   f"{len(model['moves'])} move groups; {len(model['groups'])} repeated-change groups; "
                   f"presentation {model['presentation_side']}")
         elif args.command == "reconstruct":
             args.output.write_bytes(reconstruct(load_model(args.model), args.side).encode("utf-8"))
+        elif args.command == "render":
+            args.output.write_bytes(render_html(load_model(args.model), javascript=not args.no_js).encode("utf-8"))
         elif args.command == "convert":
             model = load_model(args.model)
             if args.format == "json":
