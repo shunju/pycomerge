@@ -24,3 +24,14 @@ def test_cli(tmp_path):
     assert json.loads(warnings.read_text()) == []
 
 
+def test_cli_compact_only_and_render(tmp_path):
+    a,b,view,out,dec,html,model_json=[tmp_path/n for n in ("A","B","comp.txt","out","dec.json","view.html","comp.json")]
+    a.write_bytes(b"Title\r\nValue 21.5\r\n")
+    b.write_bytes(b"Title\nValue 23.8\n")
+    assert main(["compare",str(a),str(b),"-o",str(view)])==0
+    m=load_model(view)
+    assert main(["reconstruct",str(view),"B","-o",str(out)])==0 and out.read_bytes()==b.read_bytes()
+    dec.write_text(json.dumps(complete(m,"A")))
+    assert main(["merge",str(view),str(dec),"-o",str(out)])==0 and out.read_bytes()==a.read_bytes()
+    assert main(["convert",str(view),"-o",str(model_json),"--format","json"])==0
+    assert load_model(model_json)==m

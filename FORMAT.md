@@ -1,7 +1,5 @@
 # Schema 2 compact grammar and matching
 
-This checkpoint writes a schema 2 JSON comparison. It can also emit the compact view described here. The next checkpoint adds the compact reader and conversion.
-
 Each record starts on its own physical LF-delimited line. The compact model
 does not repeat instructions, only data.
 

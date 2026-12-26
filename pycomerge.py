@@ -16,7 +16,7 @@ from modules.decisions import merge
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
-    compare_cmd = sub.add_parser("compare", help="Generate a JSON comparison and optional compact view")
+    compare_cmd = sub.add_parser("compare", help="Generate JSON and/or lossless compact comparison")
     compare_cmd.add_argument("a", type=Path)
     compare_cmd.add_argument("b", type=Path)
     compare_cmd.add_argument("-o", dest="output", type=Path, help="Compact text output")
@@ -26,7 +26,7 @@ def main(argv: list[str] | None = None) -> int:
     for name in vars(Settings()):
         value = getattr(Settings(), name)
         compare_cmd.add_argument("--" + name.replace("_", "-"), type=type(value), default=value)
-    reconstruct_cmd = sub.add_parser("reconstruct", help="Recover one original from JSON")
+    reconstruct_cmd = sub.add_parser("reconstruct", help="Recover one original from JSON or compact")
     reconstruct_cmd.add_argument("model", type=Path)
     reconstruct_cmd.add_argument("side", choices=SIDES)
     reconstruct_cmd.add_argument("-o", "--output", type=Path, required=True)
@@ -38,10 +38,14 @@ def main(argv: list[str] | None = None) -> int:
     merge_cmd.add_argument("--warnings", type=Path)
     merge_cmd.add_argument("--allow-custom", action="store_true")
     merge_cmd.add_argument("--context-required", action="store_true")
+    convert_cmd = sub.add_parser("convert", help="Convert between v2 JSON and compact")
+    convert_cmd.add_argument("model", type=Path)
+    convert_cmd.add_argument("-o", "--output", type=Path, required=True)
+    convert_cmd.add_argument("--format", choices=("json", "compact"), required=True)
     args = parser.parse_args(argv)
     try:
         if args.command == "compare":
-            if not (args.output or args.json):
+            if not any((args.output, args.json)):
                 raise ValueError("Supply at least one of -o or --json")
             settings = Settings(**{k: getattr(args, k) for k in vars(Settings())})
             model = compare(read_text(args.a), read_text(args.b), settings,
@@ -55,6 +59,12 @@ def main(argv: list[str] | None = None) -> int:
                   f"presentation {model['presentation_side']}")
         elif args.command == "reconstruct":
             args.output.write_bytes(reconstruct(load_model(args.model), args.side).encode("utf-8"))
+        elif args.command == "convert":
+            model = load_model(args.model)
+            if args.format == "json":
+                write_json(args.output, model)
+            else:
+                args.output.write_bytes(compact(model).encode("utf-8"))
         else:
             text, warnings = merge(load_model(args.model), json.loads(read_text(args.decisions)),
                                    args.default, allow_custom=args.allow_custom,

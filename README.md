@@ -6,20 +6,18 @@ Install runtime dependencies with `python -m pip install -r requirements.txt`.
 
 ## Use
 
-Use `-o` for compact text and `--json` for JSON. Reconstruction reads JSON at this checkpoint.
+Use `-o` for compact text and `--json` for JSON. Both formats support exact reconstruction.
 
 ```sh
 python pycomerge.py compare A.txt B.txt -o comparison.txt --json comparison.json
 python pycomerge.py reconstruct comparison.json A -o recovered-A.txt
 python pycomerge.py merge comparison.json decisions.json -o merged.txt
+python pycomerge.py convert comparison.txt --format json -o converted.json
 ```
 
 Decisions are JSON arrays of records containing the change ID, source letter,
 and exact selected reading. Use IDs and readings from the current comparison.
 An empty decisions array with `--default A` selects source A.
-
-This checkpoint saves the reversible model as JSON and can write an optional
-compact view. Reconstruction and merge take JSON here.
 
 See the [format and behavior reference](FORMAT.md).
 
@@ -72,3 +70,4 @@ combinations remains to be verified.
 - [FORMAT.md](FORMAT.md) — Comparison formats, decision rules, and viewer details for this version.
 - [CHANGELOG.md](CHANGELOG.md) — User-visible changes and format compatibility by release.
 - [examples/SOURCES.md](examples/SOURCES.md) — Example input provenance, attribution, and reuse terms.
+- [examples/PROMPT_EXAMPLE.md](examples/PROMPT_EXAMPLE.md) — A sample prompt for obtaining editorial decisions.
