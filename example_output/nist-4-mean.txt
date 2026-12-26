@@ -1,0 +1,211 @@
+pycomerge 3
+META {"schema":3,"canonical_side":"A","sources":{"A":"1f3aa2abaa16f552fe93738a69dd44b8b2860cd9a8ccbed2f3f07a04caccd52a","B":"47c6b8d2f3de841c26d6aac44bf247ec6a5f84d5df75cf05a8dd2917aa8323d1","C":"b197e1ab9f1e5d9202c522fe9f4139dc793be2aeff57c8b0875acbe295dd425f","D":"2a4971c08fa2768fca72a8ec15ac56df5897748317c3a49abc9ecb24d30aff54"},"settings":{"min_similarity":0.75,"min_weight":0.0,"max_group":3,"group_penalty":4.0,"ambiguity_margin":0.05,"review_similarity":0.85,"presentation_order":"auto","group_repeated":false,"cluster_similarity_mode":"mean"},"presentation_side":"A","presentation_scores":{"A":0.0,"B":0.0,"C":0.0,"D":0.0},"source_names":{"A":"nist-gemma.txt","B":"nist-granite.txt","C":"nist-ornith.txt","D":"nist-quark.txt"}}
+ORDER A: P001 P002 P003 P004 P005 P008 P009 P010 P011 P012 P013 P014 P015 P016 P017 P018 P019 P020 P021 P022 P023 P024 P025 P029 P031 P032 P034 P035 P037 P038 P039 P040 P041 P042 P043 P044 P045 P046 P047 P048
+ORDER B: P001 P002 P003 P004 P005 P008 P009 P010 P011 P012 P013 P014 P015 P016 P017 P018 P019 P020 P021 P022 P023 P024 P025 P026 P029 P031 P050 P051 P052 P053 P054 P055 P056 P057 P058 P059 P060 P061 P038 P039 P040 P041 P042 P043 P044 P045 P046 P047 P048
+ORDER C: P001 P002 P003 P004 P005 P008 P009 P010 P011 P012 P013 P014 P015 P016 P017 P018 P049 P025 P029 P030 P031 P033 P034 P035 P037 P038 P039 P040 P041 P042 P043 P044 P045 P046 P047 P048
+ORDER D: P001 P002 P003 P004 P005 P006 P007 P008 P009 P010 P011 P012 P013 P014 P015 P016 P017 P018 P019 P020 P021 P022 P023 P024 P025 P027 P028 P029 P030 P031 P035 P036 P037 P038 P039 P040 P041 P042 P043 P044 P045 P046 P047 P048
+BACKBONE: P001 P002 P003 P004 P005 P008 P009 P010 P011 P012 P013 P014 P015 P016 P017 P018 P019 P020 P021 P022 P023 P024 P025 P029 P030 P031 P034 P035 P037 P038 P039 P040 P041 P042 P043 P044 P045 P046 P047 P048
+PREFIX	
+P001 A:1 B:1 C:1 D:1 1:1:1:1 1.0 1056.0
+Source: Ambler Thompson and Barry N. Taylor, Guide for the Use of the International System of Units (SI), NIST SP 811 (2008), pp. v–vi. https://doi.org/10.6028/NIST.SP.811e2008\n
+
+P002 A:2 B:2 C:2 D:2 1:1:1:1 1.0 450.0
+Republished courtesy of the National Institute of Standards and Technology.\n
+
+P003 A:3 B:3 C:3 D:3 1:1:1:1 1.0 492.0
+Reuse: NIST Technical Series Publications terms, https://www.nist.gov/open/license\n
+
+P004 A:4 B:4 C:4 D:4 1:1:1:1 1.0 1002.0
+Changes: excerpt as transcribed by OCR and a language model (see SOURCES.md for details). An attribution header was added; the archived reading is otherwise unchanged.\n
+
+P005 A:5-6 B:5-6 C:5-6 D:5-6 1:1:1:1 1.0 606.0
+The transcription includes errors for demonstrative purposes and is not an official NIST publication.\n\n
+
+P006 A:- B:- C:- D:7-8 0:0:0:1 null null
+{1:""|""|""|"<think>\n\n"}
+
+P007 A:- B:- C:- D:9-10 0:0:0:1 null null
+{2:""|""|""|"</think>\n\n"}
+
+P008 A:7-8 B:7-8 C:7-8 D:11-12 1:1:1:1 1.0 366.0
+# Guide for the Use of the International System of Units (SI)\n\n
+
+REVIEW P008 ["Pair A/C: Alternative C physical lines 32-33: similarity 1.000, weight 61.00","Pair A/C: Alternative A physical lines 38-39: similarity 1.000, weight 61.00","Pair A/B: Alternative B physical lines 39-40: similarity 1.000, weight 61.00","Pair A/B: Alternative A physical lines 38-39: similarity 1.000, weight 61.00","Pair A/D: Alternative D physical lines 45-46: similarity 1.000, weight 61.00","Pair A/D: Alternative A physical lines 38-39: similarity 1.000, weight 61.00","Pair C/B: Alternative B physical lines 39-40: similarity 1.000, weight 61.00","Pair C/B: Alternative C physical lines 32-33: similarity 1.000, weight 61.00","Pair C/D: Alternative D physical lines 45-46: similarity 1.000, weight 61.00","Pair C/D: Alternative C physical lines 32-33: similarity 1.000, weight 61.00","Pair B/D: Alternative D physical lines 45-46: similarity 1.000, weight 61.00","Pair B/D: Alternative B physical lines 39-40: similarity 1.000, weight 61.00"]
+P009 A:9-10 B:9-10 C:9-10 D:13-14 1:1:1:1 0.933333 204.88
+{3:""|"##"|""|""}## {4:""|"**"|""|""}Check List for Reviewing Manuscripts{5:""|"**"|""|""}\n\n
+
+P010 A:11-12 B:11-12 C:11-12 D:15-16 1:1:1:1 1.0 1674.0
+The following check list is intended to help NIST authors review the conformity of their manuscripts with proper SI usage and the basic principles concerning quantities and units. (The chapter or section numbers in parentheses indicate where additional information may be found.)\n\n
+
+P011 A:13-14 B:13-14 C:13-14 D:17-18 1:1:1:1 0.989286 1644.386
+{6:""|"- "|"- "|"- "}(1){7:" ☐"|""|""|""} Only SI units and those units recognized for use with the SI are used to express the values of quantities. Equivalent values in other units are given in parentheses following values in acceptable units {8:"*"|"_"|"_"|"_"}only{9:"*"|"_"|"_"|"_"} when deemed necessary for the intended audience. (See Chapter 2.)\n\n
+
+P012 A:15-16 B:15-16 C:15-16 D:19-20 1:1:1:1 0.992481 1572.18
+{10:""|"- "|"- "|"- "}(2){11:" ☐"|""|""|""} Abbreviations such as sec (for either s or second), cc (for either cm³ or cubic centimeter), or mps (for either m/s or meter per second), are avoided and only standard unit symbols, SI prefix symbols, unit names, and SI prefix names are used. (See Sec. 6.1.8.)\n\n
+
+P013 A:17-18 B:17-18 C:17-18 D:21-22 1:1:1:1 0.933437 2313.681
+{12:""|"- "|"- "|"- "}(3){13:" ☐"|""|""|""} The combinations of letters “ppm,” “ppb,” and “ppt,” and the terms part per million, part per billion, and part per trillion, and the like, are not used to express the values of quantities. The following forms, for example, are used instead: 2.0 µL/L or 2.0 × 10{14:"⁻⁶"|"<sup>–6</sup>"|"⁻⁶"|"⁻⁶"} {15:"*"|"_"|"_"|"_"}V{16:"*"|"_"|"_"|"_"}{17:""|" "|" "|""}, 4.3 nm/m or 4.3 × 10{18:"⁻⁹"|"<sup>–9</sup>"|"⁻⁹"|"⁻⁹"} {19:"*"|"_"|"_"|"_"}l{20:"*"|"_"|"_"|"_"}{21:""|" "|" "|""}, 7 ps/s or 7 × 10{22:"⁻¹²"|"<sup>−12</sup>"|"⁻¹²"|"⁻¹²"} {23:"*"|"_"|"_"|"_"}t{24:"*"|"_"|"_"|"_"}{25:""|" "|" "|""}, where {26:"*"|"_"|"_"|"_"}V{27:"*"|"_"|"_"|"_"}{28:""|" "|" "|""}, {29:"*"|"_"|"_"|"_"}l{30:"*"|"_"|"_"|"_"}{31:""|" "|" "|""}, and {32:"*"|"_"|"_"|"_"}t{33:"*"|"_"|"_"|"_"} are, respectively, the quantity symbols for volume, length, and time. {34:""|""|" "|""}(See Sec. 7.10.3.)\n\n
+
+P014 A:19-20 B:19-20 C:19-20 D:23-24 1:1:1:1 0.988764 1044.27
+{35:""|"- "|"- "|"- "}(4){36:" ☐"|""|""|""} Unit symbols (or names) are not modified by the addition of subscripts or other information. The following forms, for example, are used instead. {37:""|""|" "|""}(See Secs. 7.4 and 7.10.2.)\n\n
+
+P015 A:21-23 B:21-22 C:21-22 D:25-26 2:1:1:1 0.883155 539.963
+{38:""|"  "|""|""}{39:"*"|"_"|"_"|"_"}V{40:"*ₘₐₓ"|"_ max"|"_ max"|"_ max"} = 1000 V {41:"*"|"_"|"_"|"_"}but not{42:"*"|"_ "|"_ "|"_ "}: {43:"*"|"_"|"_"|"_"}V{44:"*"|"_"|"_"|"_"} = 1000 {45:"*"|""|""|""}V{46:"*ₘₐₓ\n"|"max "|"max "|"max "}a mass fraction of 10 % {47:"*"|"_"|"_"|"_"}but not{48:"*"|"_ "|"_ "|"_ "}: {49:""|""|"  "|""}10 % ({50:""|" "|" "|""}{51:"*"|"_"|"_"|"_"}m{52:"*"|"_ "|"_ "|"_ "}/{53:"*"|" _"|" _"|" _"}m{54:"*"|"_"|"_"|"_"}{55:""|" "|" "|""}) or 10 % (by weight)\n\n
+
+REVIEW P015 ["Pair A/C: similarity 0.773 below review threshold 0.850","Pair A/B: similarity 0.773 below review threshold 0.850","Pair A/D: similarity 0.786 below review threshold 0.850"]
+P016 A:24-25 B:23-24 C:23-24 D:27-28 1:1:1:1 0.93232 1729.563
+{56:""|"- "|"- "|"- "}(5){57:" ☐"|""|""|""} Statements such as “the length {58:"*"|"_"|"_"|"_"}l{59:"*₁"|"_ 1"|"_ 1"|"_ 1"} exceeds the length {60:"*"|"_"|"_"|"_"}l{61:"*₂"|"_ 2"|"_ 2"|"_ 2"} by 0.2 %” are avoided because it is recognized that the symbol % represents simply the number 0.01. Instead, forms such as **“{62:"**"|"**"|""|""} {63:"*"|"_"|"_"|"_"}l{64:"*₁"|"_ 1"|"_ 1"|"_ 1"} = {65:"*"|"_"|"_"|"_"}l{66:"*₂"|"_ 2"|"_ 2"|"_ 2"} (1 + 0.2 %)”{67:""|""|""|"**"} or “{68:""|" _"|" _"|" _"}Δ{69:""|"_"|"_"|"_"} = 0.2 %” are used, where {70:""|"_"|"_"|"_"}Δ{71:""|"_"|"_"|"_"} is defined by the relation {72:""|"_"|"_"|"_"}Δ{73:""|"_"|"_"|"_"} = ({74:"*"|" _"|" _"|" _"}l{75:"*₁"|"_ 1"|"_ 1"|"_ 1"} − {76:"*"|"_"|"_"|"_"}l{77:"*₂"|"_ 2"|"_ 2"|"_ 2"})/{78:"*"|" _"|" _"|" _"}l{79:"*₂"|"_ 2"|"_ 2"|"_ 2"}. {80:""|""|" "|""}(See Sec. 7.10.2.)\n\n
+
+P017 A:26-27 B:25-26 C:25-26 D:29-30 1:1:1:1 0.986486 1080.405
+{81:""|"- "|"- "|"- "}(6){82:" ☐"|""|""|""} Information is not mixed with unit symbols (or names). For example, the form “the water content is 20 mL/kg” is used and not “20 mL H{83:"₂"|"2"|"2"|"2"}O/kg” or “20 mL of water/kg.” (See Sec. 7.5.)\n\n
+
+P018 A:28-29 B:27-28 C:27-28 D:31-32 1:1:1:1 0.989691 1140.247
+{84:""|"- "|"- "|"- "}(7){85:" ☐"|""|""|""} It is clear to which unit symbol a numerical value belongs and which mathematical operation applies to the value of a quantity because forms such as the following are used. (See Sec. 7.7.)\n\n
+
+PRESENCE P019	{86:"present"|"present"|"absent"|"present"}
+P019 A:30 B:29 C:- D:33 1:1:0:1 0.944444 94.819
+{87:""|"  "|null|""}35 cm × 48 cm {88:"*"|"_"|null|"_"}but not{89:"*"|"_ "|null|"_ "}: 35 × 48 cm{90:""|"  "|null|"  "}\n
+
+PRESENCE P020	{91:"present"|"present"|"absent"|"present"}
+P020 A:31 B:30 C:- D:34 1:1:0:1 0.972973 208.402
+{92:""|"  "|null|""}1 MHz to 10 MHz or (1 to 10) MHz {93:"*"|"_"|null|"_"}but not{94:"*"|"_ "|null|"_ "}: 1 MHz – 10 MHz or 1 to 10 MHz{95:""|"  "|null|"  "}\n
+
+PRESENCE P021	{96:"present"|"present"|"absent"|"present"}
+P021 A:32 B:31 C:- D:35 1:1:0:1 0.916667 180.066
+{97:""|"  "|null|""}20 {98:"°"|"°"|null|"º"}C to 30 {99:"°"|"°"|null|"º"}C or (20 to 30) {100:"°"|"°"|null|"º"}C {101:"*"|"_"|null|"_"}but not{102:"*"|"_ "|null|"_ "}: 20 {103:"°"|"°"|null|"º"}C – 30 {104:"°"|"°"|null|"º"}C or 20 to 30 {105:"°"|"°"|null|"º"}C{106:""|"  "|null|"  "}\n
+
+PRESENCE P022	{107:"present"|"present"|"absent"|"present"}
+P022 A:33 B:32 C:- D:36 1:1:0:1 0.958333 130.617
+{108:""|"  "|null|""}123 g ± 2 g or (123 ± 2) g {109:"*"|"_"|null|"_"}but not{110:"*"|"_ "|null|"_ "}: 123 ± 2 g{111:""|"  "|null|"  "}\n
+
+PRESENCE P023	{112:"present"|"present"|"absent"|"present"}
+P023 A:34 B:33 C:- D:37 1:1:0:1 0.955556 121.658
+{113:""|"  "|null|""}70 % ± 5 % or (70 ± 5) % {114:"*"|"_"|null|"_"}but not{115:"*"|"_ "|null|"_ "}: 70 ± 5 %{116:""|"  "|null|"  "}\n
+
+PRESENCE P024	{117:"present"|"present"|"absent"|"present"}
+P024 A:35-36 B:34-35 C:- D:38-39 1:1:0:1 0.973333 211.397
+{118:""|"  "|null|""}240 × (1 ± 10 %) V {119:"*"|"_"|null|"_"}but not{120:"*"|"_ "|null|"_ "}: 240 V ± 10 % (one cannot add 240 V and 10 %)\n\n
+
+P025 A:37 B:36-37 C:31 D:40 1:1:1:1 0.932425 1756.026
+{121:""|"- "|"- "|"- "}(8){122:" ☐"|""|""|""} Unit symbols and unit names are not mixed and mathematical operations are not applied to unit names. For example, only forms such as kg/m³{123:""|" "|" "|""}, kg · m{124:"⁻³"|"<sup>−3</sup>"|"⁻³"|"⁻³"}{125:""|" "|" "|""}, or kilogram per cubic meter are used and {126:"*"|"_"|"_"|"_"}not{127:"*"|"_"|"_"|"_"} forms such as kilogram/m³{128:""|" "|" "|""}, kg/cubic meter, kilogram/cubic meter, kg per m{129:"³"|"<sup>3</sup>"|"³"|"³"}{130:""|" "|" "|""}, or kilogram per meter{131:"³"|"<sup>3</sup>"|"³"|"³"}{132:""|" "|" "|""}. (See Secs. 6.1.7, 9.5, and 9.8.)\n{133:""|"\n"|""|""}
+
+P026 A:- B:38 C:- D:- 0:1:0:0 null null
+{134:""|"v\n"|""|""}
+
+P027 A:- B:- C:- D:41-42 0:0:0:1 null null
+{135:""|""|""|"<think>\n\n"}
+
+P028 A:- B:- C:- D:43-44 0:0:0:1 null null
+{136:""|""|""|"</think>\n\n"}
+
+P029 A:38-39 B:39-40 C:32-33 D:45-46 1:1:1:1 1.0 366.0
+# Guide for the Use of the International System of Units (SI)\n\n
+
+REVIEW P029 ["Pair A/C: Alternative C physical lines 7-8: similarity 1.000, weight 61.00","Pair A/C: Alternative A physical lines 7-8: similarity 1.000, weight 61.00","Pair A/B: Alternative B physical lines 7-8: similarity 1.000, weight 61.00","Pair A/B: Alternative A physical lines 7-8: similarity 1.000, weight 61.00","Pair A/D: Alternative D physical lines 11-12: similarity 1.000, weight 61.00","Pair A/D: Alternative A physical lines 7-8: similarity 1.000, weight 61.00","Pair C/B: Alternative B physical lines 7-8: similarity 1.000, weight 61.00","Pair C/B: Alternative C physical lines 7-8: similarity 1.000, weight 61.00","Pair C/D: Alternative D physical lines 11-12: similarity 1.000, weight 61.00","Pair C/D: Alternative C physical lines 7-8: similarity 1.000, weight 61.00","Pair B/D: Alternative D physical lines 11-12: similarity 1.000, weight 61.00","Pair B/D: Alternative B physical lines 7-8: similarity 1.000, weight 61.00"]
+PRESENCE P030	{137:"absent"|"absent"|"present"|"present"}
+P030 A:- B:- C:34-35 D:47-48 0:0:1:1 1.0 63.0
+**Guide for the Use of the International System of Units (SI)**\n\n
+
+P031 A:40-41 B:41-42 C:36-37 D:49-50 1:1:1:1 0.981912 740.526
+{138:""|"- "|""|"- "}(9){139:" □"|""|""|""} Values of quantities are expressed in acceptable units using Arabic numerals and the symbols for the units. (See Sec. 7.6.)\n\n
+
+P032 A:42 B:- C:- D:- 1:0:0:0 null null
+{140:"| | | |\n"|""|""|""}
+
+P033 A:- B:- C:38 D:- 0:0:1:0 null null
+{141:""|""|"| | but not: | |\n"|""}
+
+PRESENCE P034	{142:"present"|"absent"|"present"|"absent"}
+P034 A:43 B:- C:39 D:- 1:0:1:0 1.0 13.0
+|---|---|---|\n
+
+PRESENCE P035	{143:"present"|"absent"|"present"|"present"}
+P035 A:44 B:- C:40 D:51 1:0:1:1 0.853107 119.787
+| m = 5 kg{144:" | but not:"|null|""|" | but not:"} | m = five kilograms or m = five kg |{145:""|null|" |"|""}\n
+
+REVIEW P035 ["Pair A/C: similarity 0.780 below review threshold 0.850","Pair C/D: similarity 0.780 below review threshold 0.850"]
+P036 A:- B:- C:- D:52 0:0:0:1 null null
+{146:""|""|""|"| :--- | :--- | :--- |\n"}
+
+PRESENCE P037	{147:"present"|"absent"|"present"|"present"}
+P037 A:45-46 B:- C:41-42 D:53-54 1:0:1:1 0.866667 136.68
+| the current was 15 A{148:" | but not:"|null|""|" | but not:"} | the current was 15 amperes. |{149:""|null|" |"|""}\n\n
+
+REVIEW P037 ["Pair A/C: similarity 0.800 below review threshold 0.850","Pair C/D: similarity 0.800 below review threshold 0.850"]
+P038 A:47-51 B:56-57 C:43-47 D:55-56 3:1:3:1 0.963983 1515.028
+{150:""|"- "|""|"- "}(10){151:" □"|""|""|""} There is a space between the numerical value and unit symbol, even when the value is used as an adjective, except in the case of superscript units for plane angle. (See Sec. 7.2.){152:"\n\n"|" "|"\n\n"|" "}a 25 kg sphere {153:"*"|"_"|"_"|"_"}but not{154:"*"|"_ "|"_ "|"_ "}: a 25-kg sphere{155:"\nan angle of 2°3'4\" *but not*:"|""|""|""}{156:" "|" "|"\n"|" "}an angle of 2{157:" °"|" º 3'4\" _but not:_ an angle of 2 º "|"°3'4\" _but not:_ an angle of 2°"|" º 3'4\" _but not:_ an angle of 2 º "}3{158:" "|" "|""|" "}'4{159:" "|" "|""|" "}"\n\n
+
+P039 A:52-53 B:58-59 C:48-49 D:57-58 1:1:1:1 0.985748 810.452
+{160:""|""|""|"    - "}If the spelled-out name of a unit is used, the normal rules of English are applied: {161:"“"|"“"|"\""|"“"}a roll of 35-millimeter film.{162:"”"|"”"|"\""|"”"} (See Sec. 7.6, note 3.){163:""|""|""|" "}\n\n
+
+P040 A:54-55 B:60-61 C:50-51 D:59-60 1:1:1:1 0.993659 2174.185
+{164:""|"- "|""|"- "}(11){165:" □"|""|""|""} The digits of numerical values having more than four digits on either side of the decimal marker are separated into groups of three using a thin, fixed space counting from both the left and right of the decimal marker. For example, 15 739.012 53 is highly preferred to 15739.01253. Commas are not used to separate digits into groups of three. (See Sec. 10.5.3.){166:""|""|""|" "}\n\n
+
+P041 A:56-57 B:62-63 C:52-53 D:61-62 1:1:1:1 0.993427 2096.191
+{167:""|"- "|""|"- "}(12){168:" □"|""|""|""} Equations between quantities are used in preference to equations between numerical values, and symbols representing numerical values are different from symbols representing the corresponding quantities. When a numerical-value equation is used, it is properly written and the corresponding quantity equation is given where possible. (See Sec. 7.11.){169:""|""|""|" "}\n\n
+
+P042 A:58-59 B:64-65 C:54-55 D:63-64 1:1:1:1 0.95422 3302.255
+{170:""|"- "|""|"- "}(13){171:" □"|""|""|""} Standardized quantity symbols such as those given in Refs. [4] and [5] are used, for example, {172:"*"|"_"|"_"|"_"}R{173:"*"|"_"|"_"|"_"} for resistance and {174:"*"|"_"|"_"|"_"}A{175:"*ᵣ"|"_ r"|"_r"|"_ r"} for relative atomic mass, and not words, acronyms, or ad hoc groups of letters. Similarly, standardized mathematical signs and symbols such as are given in Ref. [4: ISO 31-11] are used, for example, {176:"“"|"“"|"\""|"“"}tan {177:"*"|"_"|"_"|"_"}x{178:"*”"|"_ ”"|"_\""|"_ ”"} and not {179:"“"|"“"|"\""|"“"}tg {180:"*"|"_"|"_"|"_"}x{181:"*"|"_ "|"_"|"_ "}.{182:"”"|"”"|"\""|"”"} More specifically, the base of {183:"“"|"“"|"\""|"“"}log{184:"”"|"”"|"\""|"”"} in equations is specified when required by writing log{185:"ₐ*"|" _a "|" _a "|" _a "}x{186:"*"|"_"|"_"|"_"} (meaning log to the base {187:"*"|"_"|"_"|"_"}a{188:"*"|"_"|"_"|"_"} of {189:"*"|"_"|"_"|"_"}x{190:"*"|"_ "|"_"|"_ "}), lb{191:"*"|" _"|" _"|" _"}x{192:"*"|"_"|"_"|"_"} (meaning log₂{193:"*"|" _"|" _"|" _"}x{194:"*"|"_ "|"_"|"_ "}), ln{195:"*"|" _"|" _"|" _"}x{196:"*"|"_"|"_"|"_"} (meaning logₑ{197:"*"|" _"|" _"|" _"}x{198:"*"|"_ "|"_"|"_ "}), or lg{199:"*"|" _"|" _"|" _"}x{200:"*"|"_"|"_"|"_"} (meaning log₁₀{201:"*"|" _"|" _"|" _"}x{202:"*"|"_ "|"_"|"_ "}). (See Secs. 10.1.1 and 10.1.2.){203:""|""|""|" "}\n\n
+
+P043 A:60-61 B:66-67 C:56-57 D:65-66 1:1:1:1 0.988034 1136.348
+{204:""|"- "|""|"- "}(14){205:" □"|""|""|""} Unit symbols are in roman type, and quantity symbols are in italic type with superscripts and subscripts in roman or italic type as appropriate. (See Sec. 10.2 and Secs. 10.2.1 to 10.2.4.){206:""|""|""|" "}\n\n
+
+P044 A:62-63 B:68-69 C:58-59 D:67-68 1:1:1:1 0.987966 1616.461
+{207:""|"- "|""|"- "}(15){208:" □"|""|""|""} When the word {209:"“"|"“"|"\""|"“"}weight{210:"”"|"”"|"\""|"”"} is used, the intended meaning is clear. (In science and technology, weight is a force, for which the SI unit is the newton; in commerce and everyday use, weight is usually a synonym for mass, for which the SI unit is the kilogram.) (See Sec. 8.3.){211:""|""|""|" "}\n\n
+
+P045 A:64-65 B:70-71 C:60-61 D:69-70 1:1:1:1 0.969697 801.472
+{212:""|"- "|""|"- "}(16){213:" □"|""|""|""} A quotient quantity, for example, mass density, is written {214:"“"|"“"|"\""|"“"}mass divided by volume{215:"”"|"”"|"\""|"”"} rather than {216:"“"|"“"|"\""|"“"}mass per unit volume.{217:"”"|"”"|"\""|"”"} (See Sec. 7.12.){218:""|""|""|" "}\n\n
+
+P046 A:66-67 B:72-73 C:62-63 D:71-72 1:1:1:1 0.95216 1171.606
+{219:""|"- "|""|"- "}(17){220:" □"|""|""|""} An object and any quantity describing the object are distinguished. (Note the difference between {221:"“"|"“"|"\""|"“"}surface{222:"”"|"”"|"\""|"”"} and {223:"“"|"“"|"\""|"“"}area,{224:"”"|"”"|"\""|"”"} {225:"“"|"“"|"\""|"“"}body{226:"”"|"”"|"\""|"”"} and {227:"“"|"“"|"\""|"“"}mass,{228:"”"|"”"|"\""|"”"} {229:"“"|"“"|"\""|"“"}resistor{230:"”"|"”"|"\""|"”"} and {231:"“"|"“"|"\""|"“"}resistance,{232:"”"|"”"|"\""|"”"} {233:"“"|"“"|"\""|"“"}coil{234:"”"|"”"|"\""|"”"} and {235:"“"|"“"|"\""|"“"}inductance.{236:"”"|"”"|"\""|"”"}) (See Sec. 7.13.){237:""|""|""|" "}\n\n
+
+P047 A:68-69 B:74-75 C:64-65 D:73-74 1:1:1:1 0.973684 3018.468
+{238:""|"- "|""|"- "}(18){239:" □"|""|""|""} The obsolete term normality and the symbol {240:"*"|"_"|"_"|"_"}N{241:"*"|"_ "|"_"|"_ "}, and the obsolete term molarity and the symbol {242:"*"|""|""|""}M{243:"*"|""|""|""}, are not used, but the quantity amount-of-substance concentration of B (more commonly called concentration of B), and its symbol {244:"*"|"_"|"_"|"_"}c{245:"*ᵦ"|"_ B"|"_B"|"_ B"}{246:""|""|"_"|""} and SI unit mol/m³ (or a related acceptable unit), are used instead. Similarly, the obsolete term molal and the symbol {247:"*"|""|""|""}m{248:"*"|""|""|""} are not used, but the quantity molality of solute B, and its symbol {249:"*"|"_"|"_"|"_"}b{250:"*ᵦ"|"_ B"|"_B"|"_ B"}{251:""|""|"_"|""} or {252:"*"|"_"|"_"|"_"}m{253:"*ᵦ"|"_ B"|"_B"|"_ B"}{254:""|""|"_"|""} and SI unit mol/kg (or a related SI unit), are used instead. (See Secs. 8.6.5 and 8.6.8.){255:""|""|""|" "}\n\n
+
+P048 A:70 B:76 C:66 D:75 1:1:1:1 1.0 12.0
+vi\n
+
+P049 A:- B:- C:29-30 D:- 0:0:1:0 null null
+{256:""|""|"35 cm × 48 cm _but not_ :  35 × 48 cm 1MHz to 10 MHz or (1 to 10) MHz _but not:_ 1 MHz – 10 MHz or 1 to 10 MHz 20 ºC to 30 ºC or (20 to 30) ºC _but not_ :   20 ºC – 30 ºC or 20 to 30 ºC 123 g ± 2 g or (123 ± 2) g _but not:_ 123 ± 2 g 70 % ± 5 % or (70 ± 5) % _but not_ :  70 ± 5 % 240 × (1 ± 10 %) V _but not_ :  240 V ± 10 % (one cannot add 240 V and 10 %)\n\n"|""}
+
+P050 A:- B:43 C:- D:- 0:1:0:0 null null
+{257:""|"<table>\n"|""|""}
+
+P051 A:- B:44 C:- D:- 0:1:0:0 null null
+{258:""|"<tr>\n"|""|""}
+
+P052 A:- B:45 C:- D:- 0:1:0:0 null null
+{259:""|"<th>m = 5 kg</th>\n"|""|""}
+
+P053 A:- B:46 C:- D:- 0:1:0:0 null null
+{260:""|"<th>but not:</th>\n"|""|""}
+
+P054 A:- B:47 C:- D:- 0:1:0:0 null null
+{261:""|"<th>m = five kilograms or m = five kg</th>\n"|""|""}
+
+P055 A:- B:48 C:- D:- 0:1:0:0 null null
+{262:""|"</tr>\n"|""|""}
+
+P056 A:- B:49 C:- D:- 0:1:0:0 null null
+{263:""|"<tr>\n"|""|""}
+
+P057 A:- B:50 C:- D:- 0:1:0:0 null null
+{264:""|"<td>the current was 15 A</td>\n"|""|""}
+
+P058 A:- B:51 C:- D:- 0:1:0:0 null null
+{265:""|"<th>but not:</th>\n"|""|""}
+
+P059 A:- B:52 C:- D:- 0:1:0:0 null null
+{266:""|"<td>the current was 15 amperes.</td>\n"|""|""}
+
+P060 A:- B:53 C:- D:- 0:1:0:0 null null
+{267:""|"</tr>\n"|""|""}
+
+P061 A:- B:54-55 C:- D:- 0:1:0:0 null null
+{268:""|"</table>\n\n"|""|""}
+
+RELATED P009 4 5
+RELATED P016 70 71
+RELATED P016 72 73
+RELATED P047 242 243
+RELATED P047 247 248

@@ -1,0 +1,608 @@
+pycomerge 3
+META {"schema":3,"canonical_side":"A","sources":{"A":"03c84fb074f9ffaf2981d69cfd5490687d35495980a587f5049b431abfc5a9bb","B":"1faa3a4c8e6bd6b7dd06bfb910e72c9d98a056758c48d066d43de808190ff557"},"settings":{"min_similarity":0.75,"min_weight":0.0,"max_group":3,"group_penalty":4.0,"ambiguity_margin":0.05,"review_similarity":0.85,"presentation_order":"auto","group_repeated":false,"cluster_similarity_mode":"min"},"presentation_side":"A","presentation_scores":{"A":0.0,"B":0.0},"source_names":{"A":"frankenstein-1818.txt","B":"frankenstein-1831.txt"}}
+ORDER A: P001 P002 P003 P004 P005 P006 P007 P008 P009 P010 P011 P012 P017 P018 P019 P020 P021 P022 P023 P024 P025 P026 P027 P028 P029 P030 P031 P032 P033 P034 P035 P036 P037 P038 P039 P040 P041 P042 P043 P044 P045 P046 P047 P048 P049 P050 P051 P052 P053 P054 P055 P056 P057 P058 P059 P060 P061 P062 P063 P064 P065 P066 P067 P068 P069 P070 P071 P072 P073 P074 P076 P077 P078 P079 P080 P081 P082 P083 P084 P085 P086 P087 P088 P089 P090 P091 P092 P093 P094 P095 P096 P097 P098 P099 P106 P107 P108 P109 P110 P111 P112 P113 P114 P115 P116 P117 P118 P119 P120 P121 P122 P123 P124 P125 P126 P127 P128 P129 P130 P131 P132 P133 P134 P135 P136 P137 P138 P139 P140 P141 P142 P143 P144 P145 P146 P147 P148 P149 P150 P151 P152 P153 P154 P155 P156 P157 P158 P159 P160 P161 P162 P163 P164 P165 P166 P167 P168 P169 P170 P171 P172 P173 P174 P175 P176 P177 P178 P179 P180 P181 P182 P183 P184 P185 P186 P187 P188 P189 P190 P191 P192 P193 P194 P195 P196 P197 P198
+ORDER B: P001 P002 P003 P004 P005 P006 P007 P008 P009 P010 P011 P012 P013 P014 P015 P016 P017 P018 P019 P020 P021 P022 P023 P024 P025 P026 P027 P028 P029 P030 P031 P032 P033 P034 P035 P036 P037 P038 P039 P040 P041 P042 P043 P044 P045 P046 P047 P048 P049 P050 P051 P052 P053 P054 P055 P056 P057 P058 P059 P060 P061 P062 P063 P064 P065 P066 P067 P068 P069 P070 P071 P072 P073 P074 P075 P076 P077 P078 P079 P080 P081 P082 P083 P084 P085 P086 P087 P088 P089 P090 P091 P092 P093 P100 P101 P102 P103 P104 P105 P106 P107 P108 P109 P110 P111 P112 P113 P114 P115 P116 P117 P118 P119 P120 P121 P122 P123 P124 P125 P126 P127 P128 P129 P130 P131 P132 P133 P134 P135 P136 P137 P138 P139 P140 P141 P142 P143 P144 P145 P146 P147 P148 P149 P150 P151 P152 P153 P154 P155 P156 P157 P158 P159 P160 P161 P162 P163 P164 P165 P166 P167 P168 P169 P170 P171 P172 P173 P174 P175 P176 P177 P178 P179 P180 P181 P182 P183 P184 P185 P186 P187 P188 P189 P190 P191 P192 P193 P194 P195 P196 P197 P198
+BACKBONE: P001 P002 P003 P004 P005 P006 P007 P008 P009 P010 P011 P012 P017 P018 P019 P020 P021 P022 P023 P024 P025 P026 P027 P028 P029 P030 P031 P032 P033 P034 P035 P036 P037 P038 P039 P040 P041 P042 P043 P044 P045 P046 P047 P048 P049 P050 P051 P052 P053 P054 P055 P056 P057 P058 P059 P060 P061 P062 P063 P064 P065 P066 P067 P068 P069 P070 P071 P072 P073 P074 P076 P077 P078 P079 P080 P081 P082 P083 P084 P085 P086 P087 P088 P089 P090 P091 P092 P093 P106 P107 P108 P109 P110 P111 P112 P113 P114 P115 P116 P117 P118 P119 P120 P121 P122 P123 P124 P125 P126 P127 P128 P129 P130 P131 P132 P133 P134 P135 P136 P137 P138 P139 P140 P141 P142 P143 P144 P145 P146 P147 P148 P149 P150 P151 P152 P153 P154 P155 P156 P157 P158 P159 P160 P161 P162 P163 P164 P165 P166 P167 P168 P169 P170 P171 P172 P173 P174 P175 P176 P177 P178 P179 P180 P181 P182 P183 P184 P185 P186 P187 P188 P189 P190 P191 P192 P193 P194 P195 P196 P197 P198
+PREFIX	
+P001 A:1 B:1 1:1 0.972222 68.056
+Source: Mary Wollstonecraft Shelley, Frankenstein, {1:"1818"|"1831"} English edition.\r\n
+
+P002 A:2 B:2 1:1 0.965812 109.137
+Text transcription: https://www.gutenberg.org/ebooks/{2:"41445"|"42324"}. Historical text is public domain in the U.S. and Germany.\r\n
+
+P003 A:3-4 B:3-4 1:1 0.78 23.728
+Selection: complete chapter, {3:"volume I, "|""}chapter {4:"I"|""}V.\r\n\r\n
+
+REVIEW P003 ["Pair A/B: similarity 0.780 below review threshold 0.850"]
+P004 A:5-7 B:5-7 1:1 0.909091 8.264
+CHAPTER {5:"I"|""}V.\r\n\r\n\r\n
+
+P005 A:8 B:8 1:1 1.0 70.0
+It was on a dreary night of November, that I beheld the accomplishment\r\n
+
+P006 A:9 B:9 1:1 1.0 71.0
+of my toils. With an anxiety that almost amounted to agony, I collected\r\n
+
+P007 A:10 B:10 1:1 1.0 71.0
+the instruments of life around me, that I might infuse a spark of being\r\n
+
+P008 A:11 B:11 1:1 1.0 70.0
+into the lifeless thing that lay at my feet. It was already one in the\r\n
+
+P009 A:12 B:12 1:1 1.0 72.0
+morning; the rain pattered dismally against the panes, and my candle was\r\n
+
+P010 A:13 B:13 1:1 1.0 72.0
+nearly burnt out, when, by the glimmer of the half-extinguished light, I\r\n
+
+P011 A:14 B:14 1:1 1.0 69.0
+saw the dull yellow eye of the creature open; it breathed hard, and a\r\n
+
+P012 A:15-16 B:15-16 1:1 1.0 37.0
+convulsive motion agitated its limbs.\r\n\r\n
+
+P013 A:- B:17 0:1 null null
+{6:""|"[Illustration: \"_By the glimmer of the half-extinguished light, I saw\r\n"}
+
+P014 A:- B:18 0:1 null null
+{7:""|"the dull, yellow eye of the creature open; it breathed hard, and a\r\n"}
+
+P015 A:- B:19 0:1 null null
+{8:""|"convulsive motion agitated its limbs, ... I rushed out of the\r\n"}
+
+P016 A:- B:20-21 0:1 null null
+{9:""|"room._\"]\r\n\r\n"}
+
+P017 A:17 B:22 1:1 1.0 72.0
+How can I describe my emotions at this catastrophe, or how delineate the\r\n
+
+P018 A:18 B:23 1:1 1.0 72.0
+wretch whom with such infinite pains and care I had endeavoured to form?\r\n
+
+P019 A:19 B:24 1:1 1.0 64.0
+His limbs were in proportion, and I had selected his features as\r\n
+
+P020 A:20 B:25 1:1 0.971429 65.113
+beautiful. Beautiful!{10:"—"|"--"}Great God! His yellow skin scarcely covered the\r\n
+
+P021 A:21 B:26 1:1 1.0 71.0
+work of muscles and arteries beneath; his hair was of a lustrous black,\r\n
+
+P022 A:22 B:27 1:1 1.0 72.0
+and flowing; his teeth of a pearly whiteness; but these luxuriances only\r\n
+
+P023 A:23 B:28 1:1 1.0 70.0
+formed a more horrid contrast with his watery eyes, that seemed almost\r\n
+
+P024 A:24 B:29 1:1 1.0 71.0
+of the same colour as the dun white sockets in which they were set, his\r\n
+
+P025 A:25-26 B:30-31 1:1 0.978723 44.063
+shrivelled complexion{11:","|""} and straight black lips.\r\n\r\n
+
+P026 A:27 B:32 1:1 1.0 72.0
+The different accidents of life are not so changeable as the feelings of\r\n
+
+P027 A:28 B:33 1:1 1.0 66.0
+human nature. I had worked hard for nearly two years, for the sole\r\n
+
+P028 A:29 B:34 1:1 1.0 72.0
+purpose of infusing life into an inanimate body. For this I had deprived\r\n
+
+P029 A:30 B:35 1:1 1.0 67.0
+myself of rest and health. I had desired it with an ardour that far\r\n
+
+P030 A:31 B:36 1:1 1.0 67.0
+exceeded moderation; but now that I had finished, the beauty of the\r\n
+
+P031 A:32 B:37 1:1 1.0 66.0
+dream vanished, and breathless horror and disgust filled my heart.\r\n
+
+P032 A:33 B:38 1:1 1.0 71.0
+Unable to endure the aspect of the being I had created, I rushed out of\r\n
+
+P033 A:34-35 B:39-40 2:2 0.93007 108.779
+the room, and continued a long time traversing my bed{12:"-"|""}chamber, unable{13:""|" to"}\r\n{14:"to "|""}compose my mind to sleep. At length lassitude succeeded to the{15:""|" tumult I"}\r\n
+
+P034 A:36-37 B:41-42 2:2 0.868613 95.365
+{16:"tumult I "|""}had before endured; and I threw myself on the bed in my{17:"\r\n"|" "}clothes,{18:" "|"\r\n"}endeavouring to seek a few moments of forgetfulness. But it was{19:""|" in vain:"}\r\n
+
+P035 A:38-39 B:43-44 2:2 0.907801 104.078
+{20:"in vain: "|""}I slept{21:""|","} indeed, but I was disturbed by the wildest dreams. I{22:"\r\n"|" "}thought I{23:" "|"\r\n"}saw Elizabeth, in the bloom of health, walking in the streets{24:""|" of"}\r\n
+
+P036 A:40-41 B:45-46 2:2 0.902778 102.841
+{25:"of "|""}Ingolstadt. Delighted and surprised, I embraced her; but as I{26:"\r\n"|" "}imprinted{27:" "|"\r\n"}the first kiss on her lips, they became livid with the hue of{28:""|" death; her"}\r\n
+
+P037 A:42-43 B:47-48 2:2 0.865248 95.314
+{29:"death; her "|""}features appeared to change, and I thought that I held the{30:"\r\n"|" "}corpse of my{31:" "|"\r\n"}dead mother in my arms; a shroud enveloped her form, and I{32:""|" saw the"}\r\n
+
+P038 A:44 B:49 1:1 0.847222 48.092
+{33:"saw the "|""}grave-worms crawling in the folds of the flannel. I started from{34:""|" my"}\r\n
+
+REVIEW P038 ["Pair A/B: similarity 0.847 below review threshold 0.850"]
+P039 A:45-46 B:50-51 2:2 0.907143 102.27
+{35:"my "|""}sleep with horror; a cold dew covered my forehead, my teeth{36:"\r\n"|" "}chattered,{37:" "|"\r\n"}and every limb became convulsed{38:";"|":"} when, by the dim and yellow{39:""|" light of"}\r\n
+
+P040 A:47-48 B:52-53 2:2 0.834483 90.187
+{40:"light of "|""}the moon, as it forced its way through the window{41:"-"|" "}shutters, I{42:"\r\n"|" "}beheld the{43:" "|"\r\n"}wretch{44:"—"|"--"}the miserable monster whom I had created. He held up{45:""|" the curtain"}\r\n
+
+REVIEW P040 ["Pair A/B: similarity 0.834 below review threshold 0.850"]
+P041 A:49-50 B:54-55 2:2 0.825175 88.69
+{46:"the curtain "|""}of the bed; and his eyes, if eyes they may be called, were{47:"\r\n"|" "}fixed on me.{48:" "|"\r\n"}His jaws opened, and he muttered some inarticulate sounds,{49:""|" while a grin"}\r\n
+
+REVIEW P041 ["Pair A/B: similarity 0.825 below review threshold 0.850"]
+P042 A:51-52 B:56-57 2:2 0.830986 88.675
+{50:"while a grin "|""}wrinkled his cheeks. He might have spoken, but I did not{51:"\r\n"|" "}hear; one hand{52:" "|"\r\n"}was stretched out, seemingly to detain me, but I escaped,{53:""|" and rushed"}\r\n
+
+REVIEW P042 ["Pair A/B: similarity 0.831 below review threshold 0.850"]
+P043 A:53-54 B:58-59 2:2 0.840278 92.968
+{54:"and rushed "|""}down stairs. I took refuge in the court{55:"-"|""}yard belonging to the{56:"\r\n"|" "}house which{57:" "|"\r\n"}I inhabited; where I remained during the rest of the night,{58:""|" walking up"}\r\n
+
+REVIEW P043 ["Pair A/B: similarity 0.840 below review threshold 0.850"]
+P044 A:55-56 B:60-61 2:2 0.871429 95.277
+{59:"walking up "|""}and down in the greatest agitation, listening attentively,{60:"\r\n"|" "}catching and{61:" "|"\r\n"}fearing each sound as if it were to announce the approach{62:""|" of the"}\r\n
+
+P045 A:57-58 B:62-63 1:1 0.890625 45.213
+{63:"of the "|""}demoniacal corpse to which I had so miserably given life.\r\n\r\n
+
+P046 A:59 B:64 1:1 1.0 67.0
+Oh! no mortal could support the horror of that countenance. A mummy\r\n
+
+P047 A:60 B:65 1:1 1.0 69.0
+again endued with animation could not be so hideous as that wretch. I\r\n
+
+P048 A:61 B:66 1:1 1.0 67.0
+had gazed on him while unfinished; he was ugly then; but when those\r\n
+
+P049 A:62 B:67 1:1 1.0 69.0
+muscles and joints were rendered capable of motion, it became a thing\r\n
+
+P050 A:63-64 B:68-69 1:1 1.0 44.0
+such as even Dante could not have conceived.\r\n\r\n
+
+P051 A:65 B:70 1:1 1.0 69.0
+I passed the night wretchedly. Sometimes my pulse beat so quickly and\r\n
+
+P052 A:66 B:71 1:1 1.0 72.0
+hardly, that I felt the palpitation of every artery; at others, I nearly\r\n
+
+P053 A:67 B:72 1:1 1.0 69.0
+sank to the ground through languor and extreme weakness. Mingled with\r\n
+
+P054 A:68 B:73 1:1 0.985507 67.014
+this horror, I felt the bitterness of disappointment{64:":"|";"} dreams that had\r\n
+
+P055 A:69 B:74 1:1 0.985507 66.043
+been my food and pleasant rest for so long a space{65:","|""} were now become a\r\n
+
+P056 A:70-71 B:75-76 1:1 1.0 67.0
+hell to me; and the change was so rapid, the overthrow so complete!\r\n\r\n
+
+P057 A:72 B:77 1:1 1.0 63.0
+Morning, dismal and wet, at length dawned, and discovered to my\r\n
+
+P058 A:73 B:78 1:1 1.0 69.0
+sleepless and aching eyes the church of Ingolstadt, its white steeple\r\n
+
+P059 A:74 B:79 1:1 1.0 70.0
+and clock, which indicated the sixth hour. The porter opened the gates\r\n
+
+P060 A:75 B:80 1:1 1.0 72.0
+of the court, which had that night been my asylum, and I issued into the\r\n
+
+P061 A:76 B:81 1:1 1.0 66.0
+streets, pacing them with quick steps, as if I sought to avoid the\r\n
+
+P062 A:77 B:82 1:1 1.0 68.0
+wretch whom I feared every turning of the street would present to my\r\n
+
+P063 A:78 B:83 1:1 1.0 72.0
+view. I did not dare return to the apartment which I inhabited, but felt\r\n
+
+P064 A:79 B:84 1:1 0.915493 58.669
+impelled to hurry on, although {66:"w"|"dr"}e{67:"tt"|"nch"}ed by the rain{68:","|""} which poured from a\r\n
+
+P065 A:80-81 B:85-86 1:1 1.0 26.0
+black and comfortless sky.\r\n\r\n
+
+P066 A:82 B:87 1:1 1.0 66.0
+I continued walking in this manner for some time, endeavouring, by\r\n
+
+P067 A:83-84 B:88-89 2:2 0.923611 105.457
+bodily exercise, to ease the load that weighed upon my mind. I{69:"\r\n"|" "}traversed{70:" "|"\r\n"}the streets, without any clear conception of where I was, or{71:""|" what I was"}\r\n
+
+P068 A:85-87 B:90-92 2:2 0.9 90.01
+{72:"what I was "|""}doing. My heart palpitated in the sickness of fear; and I{73:"\r\n"|" "}hurried on{74:" "|"\r\n"}with irregular steps, not daring to look about me:{75:""|"--"}\r\n\r\n
+
+P069 A:88 B:93 1:1 0.96875 29.093
+    {76:""|"\""}Like one who, on a lonely road,\r\n
+
+P070 A:89 B:94 1:1 1.0 28.0
+      Doth walk in fear and dread,\r\n
+
+P071 A:90 B:95 1:1 0.975 38.025
+    And, having once turn{77:"’"|"e"}d round, walks on,\r\n
+
+P072 A:91 B:96 1:1 1.0 27.0
+      And turns no more his head;\r\n
+
+P073 A:92 B:97 1:1 1.0 34.0
+    Because he knows a frightful fiend\r\n
+
+P074 A:93-94 B:98-99 1:1 0.875 21.438
+      Doth close behind him tread.{78:""|"\"[1]"}\r\n\r\n
+
+P075 A:- B:100-101 0:1 null null
+{79:""|"[Footnote 1: Coleridge's \"Ancient Mariner.\"]\r\n\r\n"}
+
+P076 A:95 B:102 1:1 1.0 66.0
+Continuing thus, I came at length opposite to the inn at which the\r\n
+
+P077 A:96 B:103 1:1 1.0 71.0
+various diligences and carriages usually stopped. Here I paused, I knew\r\n
+
+P078 A:97 B:104 1:1 1.0 71.0
+not why; but I remained some minutes with my eyes fixed on a coach that\r\n
+
+P079 A:98 B:105 1:1 1.0 66.0
+was coming towards me from the other end of the street. As it drew\r\n
+
+P080 A:99 B:106 1:1 1.0 67.0
+nearer, I observed that it was the Swiss diligence: it stopped just\r\n
+
+P081 A:100 B:107 1:1 1.0 70.0
+where I was standing; and, on the door being opened, I perceived Henry\r\n
+
+P082 A:101 B:108 1:1 0.982759 56.017
+Clerval, who, on seeing me, instantly sprung out. {80:"“"|"\""}My dear\r\n
+
+P083 A:102 B:109 1:1 0.971014 65.058
+Frankenstein,{81:"”"|"\""} exclaimed he, {82:"“"|"\""}how glad I am to see you! how fortunate\r\n
+
+P084 A:103-104 B:110-111 1:1 0.983333 58.017
+that you should be here at the very moment of my alighting!{83:"”"|"\""}\r\n\r\n
+
+P085 A:105 B:112 1:1 1.0 70.0
+Nothing could equal my delight on seeing Clerval; his presence brought\r\n
+
+P086 A:106 B:113 1:1 1.0 70.0
+back to my thoughts my father, Elizabeth, and all those scenes of home\r\n
+
+P087 A:107 B:114 1:1 1.0 70.0
+so dear to my recollection. I grasped his hand, and in a moment forgot\r\n
+
+P088 A:108 B:115 1:1 1.0 72.0
+my horror and misfortune; I felt suddenly, and for the first time during\r\n
+
+P089 A:109 B:116 1:1 1.0 69.0
+many months, calm and serene joy. I welcomed my friend, therefore, in\r\n
+
+P090 A:110 B:117 1:1 1.0 66.0
+the most cordial manner, and we walked towards my college. Clerval\r\n
+
+P091 A:111 B:118 1:1 1.0 69.0
+continued talking for some time about our mutual friends, and his own\r\n
+
+P092 A:112 B:119 1:1 0.985714 68.014
+good fortune in being permitted to come to Ingolstadt. {84:"“"|"\""}You may easily\r\n
+
+P093 A:113 B:120 1:1 0.971429 66.057
+believe,{85:"”"|"\""} said he, {86:"“"|"\""}how great was the difficulty to persuade my father\r\n
+
+P094 A:114 B:- 1:0 null null
+{87:"that it was not absolutely necessary for a merchant not to understand\r\n"|""}
+
+P095 A:115 B:- 1:0 null null
+{88:"any thing except book-keeping; and, indeed, I believe I left him\r\n"|""}
+
+P096 A:116 B:- 1:0 null null
+{89:"incredulous to the last, for his constant answer to my unwearied\r\n"|""}
+
+P097 A:117 B:- 1:0 null null
+{90:"entreaties was the same as that of the Dutch schoolmaster in the Vicar\r\n"|""}
+
+P098 A:118 B:- 1:0 null null
+{91:"of Wakefield: ‘I have ten thousand florins a year without Greek, I eat\r\n"|""}
+
+P099 A:119 B:- 1:0 null null
+{92:"heartily without Greek.’ But his affection for me at length overcame his\r\n"|""}
+
+P100 A:- B:121 0:1 null null
+{93:""|"that all necessary knowledge was not comprised in the noble art of\r\n"}
+
+P101 A:- B:122 0:1 null null
+{94:""|"book-keeping; and, indeed, I believe I left him incredulous to the last,\r\n"}
+
+P102 A:- B:123 0:1 null null
+{95:""|"for his constant answer to my unwearied entreaties was the same as that\r\n"}
+
+P103 A:- B:124 0:1 null null
+{96:""|"of the Dutch schoolmaster in the Vicar of Wakefield:--'I have ten\r\n"}
+
+P104 A:- B:125 0:1 null null
+{97:""|"thousand florins a year without Greek, I eat heartily without Greek.'\r\n"}
+
+P105 A:- B:126 0:1 null null
+{98:""|"But his affection for me at length overcame his dislike of learning, and\r\n"}
+
+P106 A:120-122 B:127-129 2:2 0.754717 38.137
+{99:"dislike of learning, and "|""}he has permitted me to undertake a voyage of{100:"\r\n"|" "}discovery to the land of{101:" "|"\r\n"}knowledge.{102:"”"|"\""}\r\n\r\n
+
+REVIEW P106 ["Pair A/B: similarity 0.755 below review threshold 0.850"]
+P107 A:123 B:130 1:1 0.985714 68.014
+{103:"“"|"\""}It gives me the greatest delight to see you; but tell me how you left\r\n
+
+P108 A:124-125 B:131-132 1:1 0.972222 34.028
+my father, brothers, and Elizabeth.{104:"”"|"\""}\r\n\r\n
+
+P109 A:126 B:133 1:1 0.986111 70.014
+{105:"“"|"\""}Very well, and very happy, only a little uneasy that they hear from you\r\n
+
+P110 A:127 B:134 1:1 0.986111 69.041
+so seldom. By the by{106:"e"|""}, I mean to lecture you a little upon their account\r\n
+
+P111 A:128 B:135 1:1 0.957143 63.212
+myself.{107:"—"|"--"}But, my dear Frankenstein,{108:"”"|"\""} continued he, stopping short, and\r\n
+
+P112 A:129 B:136 1:1 0.984615 63.015
+gazing full in my face, {109:"“"|"\""}I did not before remark how very ill you\r\n
+
+P113 A:130 B:137 1:1 1.0 66.0
+appear; so thin and pale; you look as if you had been watching for\r\n
+
+P114 A:131-132 B:138-139 1:1 0.9375 14.062
+several nights.{110:"”"|"\""}\r\n\r\n
+
+P115 A:133 B:140 1:1 0.985294 66.015
+{111:"“"|"\""}You have guessed right; I have lately been so deeply engaged in one\r\n
+
+P116 A:134 B:141 1:1 1.0 71.0
+occupation, that I have not allowed myself sufficient rest, as you see:\r\n
+
+P117 A:135 B:142 1:1 1.0 70.0
+but I hope, I sincerely hope, that all these employments are now at an\r\n
+
+P118 A:136-137 B:143-144 1:1 0.971429 33.029
+end, and that I am at length free.{112:"”"|"\""}\r\n\r\n
+
+P119 A:138 B:145 1:1 1.0 71.0
+I trembled excessively; I could not endure to think of, and far less to\r\n
+
+P120 A:139 B:146 1:1 0.986111 69.041
+allude to{113:""|","} the occurrences of the preceding night. I walked with a quick\r\n
+
+P121 A:140 B:147 1:1 1.0 66.0
+pace, and we soon arrived at my college. I then reflected, and the\r\n
+
+P122 A:141 B:148 1:1 1.0 63.0
+thought made me shiver, that the creature whom I had left in my\r\n
+
+P123 A:142 B:149 1:1 1.0 70.0
+apartment might still be there, alive, and walking about. I dreaded to\r\n
+
+P124 A:143 B:150 1:1 1.0 71.0
+behold this monster; but I feared still more that Henry should see him.\r\n
+
+P125 A:144 B:151 1:1 0.971831 65.167
+Entreating him{114:""|","} therefore{115:""|","} to remain a few minutes at the bottom of the\r\n
+
+P126 A:145 B:152 1:1 1.0 72.0
+stairs, I darted up towards my own room. My hand was already on the lock\r\n
+
+P127 A:146 B:153 1:1 1.0 66.0
+of the door before I recollected myself. I then paused; and a cold\r\n
+
+P128 A:147 B:154 1:1 1.0 71.0
+shivering came over me. I threw the door forcibly open, as children are\r\n
+
+P129 A:148 B:155 1:1 1.0 72.0
+accustomed to do when they expect a spectre to stand in waiting for them\r\n
+
+P130 A:149 B:156 1:1 1.0 68.0
+on the other side; but nothing appeared. I stepped fearfully in: the\r\n
+
+P131 A:150 B:157 1:1 0.985294 65.044
+apartment was empty; and my bed{116:""|"-"}room was also freed from its hideous\r\n
+
+P132 A:151 B:158 1:1 0.985507 67.014
+guest. I could hardly believe that so great a good{117:"-"|" "}fortune could have\r\n
+
+P133 A:152 B:159 1:1 1.0 71.0
+befallen me; but when I became assured that my enemy had indeed fled, I\r\n
+
+P134 A:153-154 B:160-161 1:1 1.0 50.0
+clapped my hands for joy, and ran down to Clerval.\r\n\r\n
+
+P135 A:155 B:162 1:1 1.0 70.0
+We ascended into my room, and the servant presently brought breakfast;\r\n
+
+P136 A:156 B:163 1:1 1.0 70.0
+but I was unable to contain myself. It was not joy only that possessed\r\n
+
+P137 A:157 B:164 1:1 1.0 69.0
+me; I felt my flesh tingle with excess of sensitiveness, and my pulse\r\n
+
+P138 A:158 B:165 1:1 1.0 69.0
+beat rapidly. I was unable to remain for a single instant in the same\r\n
+
+P139 A:159 B:166 1:1 1.0 69.0
+place; I jumped over the chairs, clapped my hands, and laughed aloud.\r\n
+
+P140 A:160 B:167 1:1 1.0 69.0
+Clerval at first attributed my unusual spirits to joy on his arrival;\r\n
+
+P141 A:161 B:168 1:1 1.0 70.0
+but when he observed me more attentively, he saw a wildness in my eyes\r\n
+
+P142 A:162 B:169 1:1 1.0 68.0
+for which he could not account; and my loud, unrestrained, heartless\r\n
+
+P143 A:163-164 B:170-171 1:1 1.0 40.0
+laughter, frightened and astonished him.\r\n\r\n
+
+P144 A:165 B:172 1:1 0.944444 64.222
+{118:"“"|"\""}My dear Victor,{119:"”"|"\""} cried he, {120:"“"|"\""}what, for God{121:"’"|"'"}s sake, is the matter? Do not\r\n
+
+P145 A:166-167 B:173-174 1:1 0.985714 68.014
+laugh in that manner. How ill you are! What is the cause of all this?{122:"”"|"\""}\r\n\r\n
+
+P146 A:168 B:175 1:1 0.972222 68.056
+{123:"“"|"\""}Do not ask me,{124:"”"|"\""} cried I, putting my hands before my eyes, for I thought\r\n
+
+P147 A:169 B:176 1:1 0.958333 65.207
+I saw the dreaded spectre glide into the room; {125:"“"|"\""}_he_ can tell.{126:"—"|"--"}Oh, save\r\n
+
+P148 A:170 B:177 1:1 0.984375 62.016
+me! save me!{127:"”"|"\""} I imagined that the monster seized me; I struggled\r\n
+
+P149 A:171-172 B:178-179 1:1 1.0 34.0
+furiously, and fell down in a fit.\r\n\r\n
+
+P150 A:173 B:180 1:1 1.0 67.0
+Poor Clerval! what must have been his feelings? A meeting, which he\r\n
+
+P151 A:174 B:181 1:1 1.0 71.0
+anticipated with such joy, so strangely turned to bitterness. But I was\r\n
+
+P152 A:175 B:182 1:1 1.0 72.0
+not the witness of his grief; for I was lifeless, and did not recover my\r\n
+
+P153 A:176-177 B:183-184 1:1 1.0 29.0
+senses for a long, long time.\r\n\r\n
+
+P154 A:178 B:185 1:1 1.0 67.0
+This was the commencement of a nervous fever, which confined me for\r\n
+
+P155 A:179 B:186 1:1 1.0 63.0
+several months. During all that time Henry was my only nurse. I\r\n
+
+P156 A:180 B:187 1:1 0.986111 70.014
+afterwards learned that, knowing my father{128:"’"|"'"}s advanced age, and unfitness\r\n
+
+P157 A:181 B:188 1:1 1.0 62.0
+for so long a journey, and how wretched my sickness would make\r\n
+
+P158 A:182 B:189 1:1 1.0 67.0
+Elizabeth, he spared them this grief by concealing the extent of my\r\n
+
+P159 A:183 B:190 1:1 1.0 71.0
+disorder. He knew that I could not have a more kind and attentive nurse\r\n
+
+P160 A:184 B:191 1:1 1.0 70.0
+than himself; and, firm in the hope he felt of my recovery, he did not\r\n
+
+P161 A:185 B:192 1:1 1.0 71.0
+doubt that, instead of doing harm, he performed the kindest action that\r\n
+
+P162 A:186-187 B:193-194 1:1 1.0 22.0
+he could towards them.\r\n\r\n
+
+P163 A:188 B:195 1:1 1.0 71.0
+But I was in reality very ill; and surely nothing but the unbounded and\r\n
+
+P164 A:189 B:196 1:1 1.0 71.0
+unremitting attentions of my friend could have restored me to life. The\r\n
+
+P165 A:190 B:197 1:1 1.0 72.0
+form of the monster on whom I had bestowed existence was for ever before\r\n
+
+P166 A:191 B:198 1:1 1.0 67.0
+my eyes, and I raved incessantly concerning him. Doubtless my words\r\n
+
+P167 A:192 B:199 1:1 1.0 69.0
+surprised Henry: he at first believed them to be the wanderings of my\r\n
+
+P168 A:193 B:200 1:1 1.0 67.0
+disturbed imagination; but the pertinacity with which I continually\r\n
+
+P169 A:194 B:201 1:1 0.986111 69.041
+recurred to the same subject{129:""|","} persuaded him that my disorder indeed owed\r\n
+
+P170 A:195-196 B:202-203 1:1 1.0 47.0
+its origin to some uncommon and terrible event.\r\n\r\n
+
+P171 A:197 B:204 1:1 1.0 66.0
+By very slow degrees, and with frequent relapses, that alarmed and\r\n
+
+P172 A:198 B:205 1:1 1.0 66.0
+grieved my friend, I recovered. I remember the first time I became\r\n
+
+P173 A:199 B:206 1:1 1.0 65.0
+capable of observing outward objects with any kind of pleasure, I\r\n
+
+P174 A:200 B:207 1:1 1.0 68.0
+perceived that the fallen leaves had disappeared, and that the young\r\n
+
+P175 A:201 B:208 1:1 1.0 71.0
+buds were shooting forth from the trees that shaded my window. It was a\r\n
+
+P176 A:202 B:209 1:1 1.0 72.0
+divine spring; and the season contributed greatly to my convalescence. I\r\n
+
+P177 A:203 B:210 1:1 1.0 70.0
+felt also sentiments of joy and affection revive in my bosom; my gloom\r\n
+
+P178 A:204 B:211 1:1 1.0 69.0
+disappeared, and in a short time I became as cheerful as before I was\r\n
+
+P179 A:205-206 B:212-213 1:1 1.0 30.0
+attacked by the fatal passion.\r\n\r\n
+
+P180 A:207 B:214 1:1 0.957746 65.127
+{130:"“"|"\""}Dearest Clerval,{131:"”"|"\""} exclaimed I, {132:"“"|"\""}how kind, how very good you are to me.\r\n
+
+P181 A:208 B:215 1:1 1.0 67.0
+This whole winter, instead of being spent in study, as you promised\r\n
+
+P182 A:209-210 B:216-217 2:2 0.965278 121.515
+yourself, has been consumed in my sick room. How shall I ever repay{133:"\r\n"|" "}you?{134:" "|"\r\n"}I feel the greatest remorse for the disappointment of which I have{135:""|" been"}\r\n
+
+P183 A:211-212 B:218-219 1:1 0.863636 29.089
+{136:"been "|""}the occasion; but you will forgive me.{137:"”"|"\""}\r\n\r\n
+
+P184 A:213 B:220 1:1 0.985915 69.014
+{138:"“"|"\""}You will repay me entirely, if you do not discompose yourself, but get\r\n
+
+P185 A:214 B:221 1:1 1.0 69.0
+well as fast as you can; and since you appear in such good spirits, I\r\n
+
+P186 A:215-216 B:222-223 1:1 0.977273 42.023
+may speak to you on one subject, may I not?{139:"”"|"\""}\r\n\r\n
+
+P187 A:217 B:224 1:1 1.0 71.0
+I trembled. One subject! what could it be? Could he allude to an object\r\n
+
+P188 A:218-219 B:225-226 1:1 1.0 31.0
+on whom I dared not even think?\r\n\r\n
+
+P189 A:220 B:227 1:1 0.957143 64.129
+{140:"“"|"\""}Compose yourself,{141:"”"|"\""} said Clerval, who observed my change of colour, {142:"“"|"\""}I\r\n
+
+P190 A:221 B:228 1:1 1.0 67.0
+will not mention it, if it agitates you; but your father and cousin\r\n
+
+P191 A:222 B:229 1:1 1.0 66.0
+would be very happy if they received a letter from you in your own\r\n
+
+P192 A:223 B:230 1:1 0.985915 68.042
+hand{143:"-"|""}writing. They hardly know how ill you have been, and are uneasy at\r\n
+
+P193 A:224-225 B:231-232 1:1 0.947368 17.053
+your long silence.{144:"”"|"\""}\r\n\r\n
+
+P194 A:226 B:233 1:1 0.847222 45.938
+{145:"“"|"\""}Is that all{146:"?"|","} my dear Henry{147:"."|"?"} How could you suppose that my first{148:" thought"|""}\r\n
+
+REVIEW P194 ["Pair A/B: similarity 0.847 below review threshold 0.850"]
+P195 A:227-229 B:234-236 2:2 0.914286 73.084
+{149:""|"thought "}would not fly towards those dear, dear friends whom I love, and{150:" "|"\r\n"}who are{151:"\r\n"|" "}so deserving of my love.{152:"”"|"\""}\r\n\r\n
+
+P196 A:230 B:237 1:1 0.985915 69.014
+{153:"“"|"\""}If this is your present temper, my friend, you will perhaps be glad to\r\n
+
+P197 A:231 B:238 1:1 1.0 72.0
+see a letter that has been lying here some days for you: it is from your\r\n
+
+P198 A:232 B:239 1:1 0.947368 17.053
+cousin, I believe.{154:"”"|"\""}\r\n
+

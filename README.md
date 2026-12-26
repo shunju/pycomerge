@@ -20,14 +20,17 @@ schema 2.
 
 ## Examples
 
-Open the [three-reading Jin viewer](example_output/Jin2023-3.html),
-the [static viewer](example_output/Jin2023-3-static.html), or the
-[four-reading viewer](example_output/Jin2023-4.html). The same cases
-are available as compact text and JSON. For four readings,
-[minimum](example_output/Jin2023-4.txt) and
-[mean](example_output/Jin2023-4-mean.txt) comparisons are available.
-A [fingerprint-bound decisions file](example_output/Jin2023-3-source-C-decisions.json)
-illustrates selecting one source throughout. It has no scientific endorsement.
+The [Jin example](example_output/Jin2023-4.html) and the [NIST example](example_output/nist-4.html)
+show independent OCR and model readings of scientific and technical material.
+The [Frankenstein example](example_output/frankenstein.html) compares the 1818
+and 1831 editions across the full creation chapter, volume I, chapter IV
+and chapter V respectively. Original line breaks are preserved. Around the
+bookkeeping passage, a revision shifts the line wrapping and the matcher
+misses some passages with nearly identical wording.
+
+The compact views are [Jin](example_output/Jin2023-4.txt),
+[NIST](example_output/nist-4.txt), and [Frankenstein](example_output/frankenstein.txt).
+Editors can inspect the examples without installing Python.
 
 The input files include provenance in the text, and source reuse terms
 are documented alongside them.
@@ -54,12 +57,22 @@ python generate_examples.py
 python benchmark.py
 ```
 
+### Full-book benchmark
+
+The benchmark suite includes an experimental full-book benchmark, which is
+computationally costly with the current algorithm. Run
+`python benchmark.py --full-books` to compare the complete historical editions.
+Candidate generation compares line groups across both sources and the
+optimizer can consume substantial CPU time and memory. Routine tests use
+the chapter inputs.
+
 ### Tested dependency versions
 
-Verification used Python 3.12.14 on Linux x86-64, NumPy 2.3.5, SciPy 1.17.0,
-RapidFuzz 4.0.1, and pytest 9.2.0. The requirements files list minimum
-versions for installation. Byte-for-byte output across other dependency
-combinations remains to be verified.
+The checked-in examples and tests were verified on Linux x86-64 with Python
+3.12.14, NumPy 2.3.5, SciPy 1.17.0, RapidFuzz 4.0.1, and pytest 9.2.0.
+These versions describe the verification environment. The requirements files
+list minimum versions for installation. Byte-for-byte output across other
+dependency combinations remains to be verified.
 
 ### Documentation files
 

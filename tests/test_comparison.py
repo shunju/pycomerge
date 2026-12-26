@@ -45,6 +45,33 @@ def test_settings_are_not_mutated():
     assert vars(settings)==original
 
 
+def test_nist_reverse_permutation():
+    paths=sorted(EXAMPLES.glob("nist-*.txt"))
+    texts=[read_text(p) for p in paths]
+    a=roundtrip(*texts,group_repeated=True)
+    b=roundtrip(*texts[::-1],group_repeated=True)
+    relabel=dict(zip("ABCD","DCBA"))
+    assert a["order"]=={relabel[s]:order for s,order in b["order"].items()}
+    assert a["backbone"]==b["backbone"]
+    assert a["presentation_side"]==relabel[b["presentation_side"]]
+    assert {i:{s:v[s] for s in a["sources"]} for i,v in changes(a).items()}=={
+        i:{relabel[s]:v[s] for s in b["sources"]} for i,v in changes(b).items()}
+
+
+@pytest.mark.parametrize("n", [2, 3, 4])
+@pytest.mark.parametrize("mode", ["min", "mean"])
+def test_nist_readings(n, mode):
+    paths = sorted(EXAMPLES.glob("nist-*.txt"))
+    texts = [read_text(p) for p in paths[:n]]
+    model = roundtrip(*texts, cluster_similarity_mode=mode)
+    assert len(model["sources"]) == n
+    assert any(
+        all(span and "Only SI units" in "".join(text.splitlines(keepends=True)[span[0]-1:span[1]])
+            for span, text in zip((p["lines"][side] for side in model["sources"]), texts))
+        for p in model["passages"]
+    )
+
+
 def test_four_source_joint_move():
     intro = "Archive inventory.\n"
     moved = "Cedar voucher.\nCopper tally.\nParcel stamp.\n"
@@ -71,6 +98,25 @@ def test_table_row_reconciliation_modes():
     assert len(conservative["passages"]) == 2
     assert len(flexible["passages"]) == 1
     assert any("Mean accepted weak pair" in note for p in flexible["passages"] for note in p["review"])
+
+def test_edition_chapters_align_story_lines():
+    a, b = [read_text(path) for path in sorted(EXAMPLES.glob("frankenstein-*.txt"))]
+    assert all(10_000 <= len(text.encode("utf-8")) <= 50_000 for text in (a, b))
+    model = roundtrip(a, b)
+    body = {
+        side: text.splitlines(keepends=True)
+        for side, text in zip("AB", (a, b))
+    }
+    paired = [
+        p for p in model["passages"]
+        if all(span and span[0] > 4 for span in p["lines"].values())
+    ]
+    assert len(paired) >= 40
+    assert any(
+        all("Morning, dismal and wet" in "".join(body[side][span[0]-1:span[1]])
+            for side, span in p["lines"].items())
+        for p in paired
+    )
 
 
 @pytest.mark.parametrize("count", (2, 3, 4))

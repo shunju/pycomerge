@@ -1,0 +1,5987 @@
+{
+  "schema": 3,
+  "canonical_side": "A",
+  "sources": {
+    "A": "03c84fb074f9ffaf2981d69cfd5490687d35495980a587f5049b431abfc5a9bb",
+    "B": "1faa3a4c8e6bd6b7dd06bfb910e72c9d98a056758c48d066d43de808190ff557"
+  },
+  "settings": {
+    "min_similarity": 0.75,
+    "min_weight": 0.0,
+    "max_group": 3,
+    "group_penalty": 4.0,
+    "ambiguity_margin": 0.05,
+    "review_similarity": 0.85,
+    "presentation_order": "auto",
+    "group_repeated": false,
+    "cluster_similarity_mode": "min"
+  },
+  "prefix": [],
+  "passages": [
+    {
+      "pid": "P001",
+      "lines": {
+        "A": [
+          1,
+          1
+        ],
+        "B": [
+          1,
+          1
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.972222,
+      "weight": 68.056,
+      "review": [],
+      "parts": [
+        "Source: Mary Wollstonecraft Shelley, Frankenstein, ",
+        {
+          "id": "1",
+          "A": "1818",
+          "B": "1831"
+        },
+        " English edition.\r\n"
+      ]
+    },
+    {
+      "pid": "P002",
+      "lines": {
+        "A": [
+          2,
+          2
+        ],
+        "B": [
+          2,
+          2
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.965812,
+      "weight": 109.137,
+      "review": [],
+      "parts": [
+        "Text transcription: https://www.gutenberg.org/ebooks/",
+        {
+          "id": "2",
+          "A": "41445",
+          "B": "42324"
+        },
+        ". Historical text is public domain in the U.S. and Germany.\r\n"
+      ]
+    },
+    {
+      "pid": "P003",
+      "lines": {
+        "A": [
+          3,
+          4
+        ],
+        "B": [
+          3,
+          4
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.78,
+      "weight": 23.728,
+      "review": [
+        "Pair A/B: similarity 0.780 below review threshold 0.850"
+      ],
+      "parts": [
+        "Selection: complete chapter, ",
+        {
+          "id": "3",
+          "A": "volume I, ",
+          "B": ""
+        },
+        "chapter ",
+        {
+          "id": "4",
+          "A": "I",
+          "B": ""
+        },
+        "V.\r\n\r\n"
+      ]
+    },
+    {
+      "pid": "P004",
+      "lines": {
+        "A": [
+          5,
+          7
+        ],
+        "B": [
+          5,
+          7
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.909091,
+      "weight": 8.264,
+      "review": [],
+      "parts": [
+        "CHAPTER ",
+        {
+          "id": "5",
+          "A": "I",
+          "B": ""
+        },
+        "V.\r\n\r\n\r\n"
+      ]
+    },
+    {
+      "pid": "P005",
+      "lines": {
+        "A": [
+          8,
+          8
+        ],
+        "B": [
+          8,
+          8
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 70.0,
+      "review": [],
+      "parts": [
+        "It was on a dreary night of November, that I beheld the accomplishment\r\n"
+      ]
+    },
+    {
+      "pid": "P006",
+      "lines": {
+        "A": [
+          9,
+          9
+        ],
+        "B": [
+          9,
+          9
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 71.0,
+      "review": [],
+      "parts": [
+        "of my toils. With an anxiety that almost amounted to agony, I collected\r\n"
+      ]
+    },
+    {
+      "pid": "P007",
+      "lines": {
+        "A": [
+          10,
+          10
+        ],
+        "B": [
+          10,
+          10
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 71.0,
+      "review": [],
+      "parts": [
+        "the instruments of life around me, that I might infuse a spark of being\r\n"
+      ]
+    },
+    {
+      "pid": "P008",
+      "lines": {
+        "A": [
+          11,
+          11
+        ],
+        "B": [
+          11,
+          11
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 70.0,
+      "review": [],
+      "parts": [
+        "into the lifeless thing that lay at my feet. It was already one in the\r\n"
+      ]
+    },
+    {
+      "pid": "P009",
+      "lines": {
+        "A": [
+          12,
+          12
+        ],
+        "B": [
+          12,
+          12
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 72.0,
+      "review": [],
+      "parts": [
+        "morning; the rain pattered dismally against the panes, and my candle was\r\n"
+      ]
+    },
+    {
+      "pid": "P010",
+      "lines": {
+        "A": [
+          13,
+          13
+        ],
+        "B": [
+          13,
+          13
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 72.0,
+      "review": [],
+      "parts": [
+        "nearly burnt out, when, by the glimmer of the half-extinguished light, I\r\n"
+      ]
+    },
+    {
+      "pid": "P011",
+      "lines": {
+        "A": [
+          14,
+          14
+        ],
+        "B": [
+          14,
+          14
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 69.0,
+      "review": [],
+      "parts": [
+        "saw the dull yellow eye of the creature open; it breathed hard, and a\r\n"
+      ]
+    },
+    {
+      "pid": "P012",
+      "lines": {
+        "A": [
+          15,
+          16
+        ],
+        "B": [
+          15,
+          16
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 37.0,
+      "review": [],
+      "parts": [
+        "convulsive motion agitated its limbs.\r\n\r\n"
+      ]
+    },
+    {
+      "pid": "P013",
+      "lines": {
+        "A": null,
+        "B": [
+          17,
+          17
+        ]
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 1
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "6",
+          "A": "",
+          "B": "[Illustration: \"_By the glimmer of the half-extinguished light, I saw\r\n"
+        }
+      ]
+    },
+    {
+      "pid": "P014",
+      "lines": {
+        "A": null,
+        "B": [
+          18,
+          18
+        ]
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 1
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "7",
+          "A": "",
+          "B": "the dull, yellow eye of the creature open; it breathed hard, and a\r\n"
+        }
+      ]
+    },
+    {
+      "pid": "P015",
+      "lines": {
+        "A": null,
+        "B": [
+          19,
+          19
+        ]
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 1
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "8",
+          "A": "",
+          "B": "convulsive motion agitated its limbs, ... I rushed out of the\r\n"
+        }
+      ]
+    },
+    {
+      "pid": "P016",
+      "lines": {
+        "A": null,
+        "B": [
+          20,
+          21
+        ]
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 1
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "9",
+          "A": "",
+          "B": "room._\"]\r\n\r\n"
+        }
+      ]
+    },
+    {
+      "pid": "P017",
+      "lines": {
+        "A": [
+          17,
+          17
+        ],
+        "B": [
+          22,
+          22
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 72.0,
+      "review": [],
+      "parts": [
+        "How can I describe my emotions at this catastrophe, or how delineate the\r\n"
+      ]
+    },
+    {
+      "pid": "P018",
+      "lines": {
+        "A": [
+          18,
+          18
+        ],
+        "B": [
+          23,
+          23
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 72.0,
+      "review": [],
+      "parts": [
+        "wretch whom with such infinite pains and care I had endeavoured to form?\r\n"
+      ]
+    },
+    {
+      "pid": "P019",
+      "lines": {
+        "A": [
+          19,
+          19
+        ],
+        "B": [
+          24,
+          24
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 64.0,
+      "review": [],
+      "parts": [
+        "His limbs were in proportion, and I had selected his features as\r\n"
+      ]
+    },
+    {
+      "pid": "P020",
+      "lines": {
+        "A": [
+          20,
+          20
+        ],
+        "B": [
+          25,
+          25
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.971429,
+      "weight": 65.113,
+      "review": [],
+      "parts": [
+        "beautiful. Beautiful!",
+        {
+          "id": "10",
+          "A": "—",
+          "B": "--"
+        },
+        "Great God! His yellow skin scarcely covered the\r\n"
+      ]
+    },
+    {
+      "pid": "P021",
+      "lines": {
+        "A": [
+          21,
+          21
+        ],
+        "B": [
+          26,
+          26
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 71.0,
+      "review": [],
+      "parts": [
+        "work of muscles and arteries beneath; his hair was of a lustrous black,\r\n"
+      ]
+    },
+    {
+      "pid": "P022",
+      "lines": {
+        "A": [
+          22,
+          22
+        ],
+        "B": [
+          27,
+          27
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 72.0,
+      "review": [],
+      "parts": [
+        "and flowing; his teeth of a pearly whiteness; but these luxuriances only\r\n"
+      ]
+    },
+    {
+      "pid": "P023",
+      "lines": {
+        "A": [
+          23,
+          23
+        ],
+        "B": [
+          28,
+          28
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 70.0,
+      "review": [],
+      "parts": [
+        "formed a more horrid contrast with his watery eyes, that seemed almost\r\n"
+      ]
+    },
+    {
+      "pid": "P024",
+      "lines": {
+        "A": [
+          24,
+          24
+        ],
+        "B": [
+          29,
+          29
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 71.0,
+      "review": [],
+      "parts": [
+        "of the same colour as the dun white sockets in which they were set, his\r\n"
+      ]
+    },
+    {
+      "pid": "P025",
+      "lines": {
+        "A": [
+          25,
+          26
+        ],
+        "B": [
+          30,
+          31
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.978723,
+      "weight": 44.063,
+      "review": [],
+      "parts": [
+        "shrivelled complexion",
+        {
+          "id": "11",
+          "A": ",",
+          "B": ""
+        },
+        " and straight black lips.\r\n\r\n"
+      ]
+    },
+    {
+      "pid": "P026",
+      "lines": {
+        "A": [
+          27,
+          27
+        ],
+        "B": [
+          32,
+          32
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 72.0,
+      "review": [],
+      "parts": [
+        "The different accidents of life are not so changeable as the feelings of\r\n"
+      ]
+    },
+    {
+      "pid": "P027",
+      "lines": {
+        "A": [
+          28,
+          28
+        ],
+        "B": [
+          33,
+          33
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 66.0,
+      "review": [],
+      "parts": [
+        "human nature. I had worked hard for nearly two years, for the sole\r\n"
+      ]
+    },
+    {
+      "pid": "P028",
+      "lines": {
+        "A": [
+          29,
+          29
+        ],
+        "B": [
+          34,
+          34
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 72.0,
+      "review": [],
+      "parts": [
+        "purpose of infusing life into an inanimate body. For this I had deprived\r\n"
+      ]
+    },
+    {
+      "pid": "P029",
+      "lines": {
+        "A": [
+          30,
+          30
+        ],
+        "B": [
+          35,
+          35
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 67.0,
+      "review": [],
+      "parts": [
+        "myself of rest and health. I had desired it with an ardour that far\r\n"
+      ]
+    },
+    {
+      "pid": "P030",
+      "lines": {
+        "A": [
+          31,
+          31
+        ],
+        "B": [
+          36,
+          36
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 67.0,
+      "review": [],
+      "parts": [
+        "exceeded moderation; but now that I had finished, the beauty of the\r\n"
+      ]
+    },
+    {
+      "pid": "P031",
+      "lines": {
+        "A": [
+          32,
+          32
+        ],
+        "B": [
+          37,
+          37
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 66.0,
+      "review": [],
+      "parts": [
+        "dream vanished, and breathless horror and disgust filled my heart.\r\n"
+      ]
+    },
+    {
+      "pid": "P032",
+      "lines": {
+        "A": [
+          33,
+          33
+        ],
+        "B": [
+          38,
+          38
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 71.0,
+      "review": [],
+      "parts": [
+        "Unable to endure the aspect of the being I had created, I rushed out of\r\n"
+      ]
+    },
+    {
+      "pid": "P033",
+      "lines": {
+        "A": [
+          34,
+          35
+        ],
+        "B": [
+          39,
+          40
+        ]
+      },
+      "line_counts": {
+        "A": 2,
+        "B": 2
+      },
+      "similarity": 0.93007,
+      "weight": 108.779,
+      "review": [],
+      "parts": [
+        "the room, and continued a long time traversing my bed",
+        {
+          "id": "12",
+          "A": "-",
+          "B": ""
+        },
+        "chamber, unable",
+        {
+          "id": "13",
+          "A": "",
+          "B": " to"
+        },
+        "\r\n",
+        {
+          "id": "14",
+          "A": "to ",
+          "B": ""
+        },
+        "compose my mind to sleep. At length lassitude succeeded to the",
+        {
+          "id": "15",
+          "A": "",
+          "B": " tumult I"
+        },
+        "\r\n"
+      ]
+    },
+    {
+      "pid": "P034",
+      "lines": {
+        "A": [
+          36,
+          37
+        ],
+        "B": [
+          41,
+          42
+        ]
+      },
+      "line_counts": {
+        "A": 2,
+        "B": 2
+      },
+      "similarity": 0.868613,
+      "weight": 95.365,
+      "review": [],
+      "parts": [
+        {
+          "id": "16",
+          "A": "tumult I ",
+          "B": ""
+        },
+        "had before endured; and I threw myself on the bed in my",
+        {
+          "id": "17",
+          "A": "\r\n",
+          "B": " "
+        },
+        "clothes,",
+        {
+          "id": "18",
+          "A": " ",
+          "B": "\r\n"
+        },
+        "endeavouring to seek a few moments of forgetfulness. But it was",
+        {
+          "id": "19",
+          "A": "",
+          "B": " in vain:"
+        },
+        "\r\n"
+      ]
+    },
+    {
+      "pid": "P035",
+      "lines": {
+        "A": [
+          38,
+          39
+        ],
+        "B": [
+          43,
+          44
+        ]
+      },
+      "line_counts": {
+        "A": 2,
+        "B": 2
+      },
+      "similarity": 0.907801,
+      "weight": 104.078,
+      "review": [],
+      "parts": [
+        {
+          "id": "20",
+          "A": "in vain: ",
+          "B": ""
+        },
+        "I slept",
+        {
+          "id": "21",
+          "A": "",
+          "B": ","
+        },
+        " indeed, but I was disturbed by the wildest dreams. I",
+        {
+          "id": "22",
+          "A": "\r\n",
+          "B": " "
+        },
+        "thought I",
+        {
+          "id": "23",
+          "A": " ",
+          "B": "\r\n"
+        },
+        "saw Elizabeth, in the bloom of health, walking in the streets",
+        {
+          "id": "24",
+          "A": "",
+          "B": " of"
+        },
+        "\r\n"
+      ]
+    },
+    {
+      "pid": "P036",
+      "lines": {
+        "A": [
+          40,
+          41
+        ],
+        "B": [
+          45,
+          46
+        ]
+      },
+      "line_counts": {
+        "A": 2,
+        "B": 2
+      },
+      "similarity": 0.902778,
+      "weight": 102.841,
+      "review": [],
+      "parts": [
+        {
+          "id": "25",
+          "A": "of ",
+          "B": ""
+        },
+        "Ingolstadt. Delighted and surprised, I embraced her; but as I",
+        {
+          "id": "26",
+          "A": "\r\n",
+          "B": " "
+        },
+        "imprinted",
+        {
+          "id": "27",
+          "A": " ",
+          "B": "\r\n"
+        },
+        "the first kiss on her lips, they became livid with the hue of",
+        {
+          "id": "28",
+          "A": "",
+          "B": " death; her"
+        },
+        "\r\n"
+      ]
+    },
+    {
+      "pid": "P037",
+      "lines": {
+        "A": [
+          42,
+          43
+        ],
+        "B": [
+          47,
+          48
+        ]
+      },
+      "line_counts": {
+        "A": 2,
+        "B": 2
+      },
+      "similarity": 0.865248,
+      "weight": 95.314,
+      "review": [],
+      "parts": [
+        {
+          "id": "29",
+          "A": "death; her ",
+          "B": ""
+        },
+        "features appeared to change, and I thought that I held the",
+        {
+          "id": "30",
+          "A": "\r\n",
+          "B": " "
+        },
+        "corpse of my",
+        {
+          "id": "31",
+          "A": " ",
+          "B": "\r\n"
+        },
+        "dead mother in my arms; a shroud enveloped her form, and I",
+        {
+          "id": "32",
+          "A": "",
+          "B": " saw the"
+        },
+        "\r\n"
+      ]
+    },
+    {
+      "pid": "P038",
+      "lines": {
+        "A": [
+          44,
+          44
+        ],
+        "B": [
+          49,
+          49
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.847222,
+      "weight": 48.092,
+      "review": [
+        "Pair A/B: similarity 0.847 below review threshold 0.850"
+      ],
+      "parts": [
+        {
+          "id": "33",
+          "A": "saw the ",
+          "B": ""
+        },
+        "grave-worms crawling in the folds of the flannel. I started from",
+        {
+          "id": "34",
+          "A": "",
+          "B": " my"
+        },
+        "\r\n"
+      ]
+    },
+    {
+      "pid": "P039",
+      "lines": {
+        "A": [
+          45,
+          46
+        ],
+        "B": [
+          50,
+          51
+        ]
+      },
+      "line_counts": {
+        "A": 2,
+        "B": 2
+      },
+      "similarity": 0.907143,
+      "weight": 102.27,
+      "review": [],
+      "parts": [
+        {
+          "id": "35",
+          "A": "my ",
+          "B": ""
+        },
+        "sleep with horror; a cold dew covered my forehead, my teeth",
+        {
+          "id": "36",
+          "A": "\r\n",
+          "B": " "
+        },
+        "chattered,",
+        {
+          "id": "37",
+          "A": " ",
+          "B": "\r\n"
+        },
+        "and every limb became convulsed",
+        {
+          "id": "38",
+          "A": ";",
+          "B": ":"
+        },
+        " when, by the dim and yellow",
+        {
+          "id": "39",
+          "A": "",
+          "B": " light of"
+        },
+        "\r\n"
+      ]
+    },
+    {
+      "pid": "P040",
+      "lines": {
+        "A": [
+          47,
+          48
+        ],
+        "B": [
+          52,
+          53
+        ]
+      },
+      "line_counts": {
+        "A": 2,
+        "B": 2
+      },
+      "similarity": 0.834483,
+      "weight": 90.187,
+      "review": [
+        "Pair A/B: similarity 0.834 below review threshold 0.850"
+      ],
+      "parts": [
+        {
+          "id": "40",
+          "A": "light of ",
+          "B": ""
+        },
+        "the moon, as it forced its way through the window",
+        {
+          "id": "41",
+          "A": "-",
+          "B": " "
+        },
+        "shutters, I",
+        {
+          "id": "42",
+          "A": "\r\n",
+          "B": " "
+        },
+        "beheld the",
+        {
+          "id": "43",
+          "A": " ",
+          "B": "\r\n"
+        },
+        "wretch",
+        {
+          "id": "44",
+          "A": "—",
+          "B": "--"
+        },
+        "the miserable monster whom I had created. He held up",
+        {
+          "id": "45",
+          "A": "",
+          "B": " the curtain"
+        },
+        "\r\n"
+      ]
+    },
+    {
+      "pid": "P041",
+      "lines": {
+        "A": [
+          49,
+          50
+        ],
+        "B": [
+          54,
+          55
+        ]
+      },
+      "line_counts": {
+        "A": 2,
+        "B": 2
+      },
+      "similarity": 0.825175,
+      "weight": 88.69,
+      "review": [
+        "Pair A/B: similarity 0.825 below review threshold 0.850"
+      ],
+      "parts": [
+        {
+          "id": "46",
+          "A": "the curtain ",
+          "B": ""
+        },
+        "of the bed; and his eyes, if eyes they may be called, were",
+        {
+          "id": "47",
+          "A": "\r\n",
+          "B": " "
+        },
+        "fixed on me.",
+        {
+          "id": "48",
+          "A": " ",
+          "B": "\r\n"
+        },
+        "His jaws opened, and he muttered some inarticulate sounds,",
+        {
+          "id": "49",
+          "A": "",
+          "B": " while a grin"
+        },
+        "\r\n"
+      ]
+    },
+    {
+      "pid": "P042",
+      "lines": {
+        "A": [
+          51,
+          52
+        ],
+        "B": [
+          56,
+          57
+        ]
+      },
+      "line_counts": {
+        "A": 2,
+        "B": 2
+      },
+      "similarity": 0.830986,
+      "weight": 88.675,
+      "review": [
+        "Pair A/B: similarity 0.831 below review threshold 0.850"
+      ],
+      "parts": [
+        {
+          "id": "50",
+          "A": "while a grin ",
+          "B": ""
+        },
+        "wrinkled his cheeks. He might have spoken, but I did not",
+        {
+          "id": "51",
+          "A": "\r\n",
+          "B": " "
+        },
+        "hear; one hand",
+        {
+          "id": "52",
+          "A": " ",
+          "B": "\r\n"
+        },
+        "was stretched out, seemingly to detain me, but I escaped,",
+        {
+          "id": "53",
+          "A": "",
+          "B": " and rushed"
+        },
+        "\r\n"
+      ]
+    },
+    {
+      "pid": "P043",
+      "lines": {
+        "A": [
+          53,
+          54
+        ],
+        "B": [
+          58,
+          59
+        ]
+      },
+      "line_counts": {
+        "A": 2,
+        "B": 2
+      },
+      "similarity": 0.840278,
+      "weight": 92.968,
+      "review": [
+        "Pair A/B: similarity 0.840 below review threshold 0.850"
+      ],
+      "parts": [
+        {
+          "id": "54",
+          "A": "and rushed ",
+          "B": ""
+        },
+        "down stairs. I took refuge in the court",
+        {
+          "id": "55",
+          "A": "-",
+          "B": ""
+        },
+        "yard belonging to the",
+        {
+          "id": "56",
+          "A": "\r\n",
+          "B": " "
+        },
+        "house which",
+        {
+          "id": "57",
+          "A": " ",
+          "B": "\r\n"
+        },
+        "I inhabited; where I remained during the rest of the night,",
+        {
+          "id": "58",
+          "A": "",
+          "B": " walking up"
+        },
+        "\r\n"
+      ]
+    },
+    {
+      "pid": "P044",
+      "lines": {
+        "A": [
+          55,
+          56
+        ],
+        "B": [
+          60,
+          61
+        ]
+      },
+      "line_counts": {
+        "A": 2,
+        "B": 2
+      },
+      "similarity": 0.871429,
+      "weight": 95.277,
+      "review": [],
+      "parts": [
+        {
+          "id": "59",
+          "A": "walking up ",
+          "B": ""
+        },
+        "and down in the greatest agitation, listening attentively,",
+        {
+          "id": "60",
+          "A": "\r\n",
+          "B": " "
+        },
+        "catching and",
+        {
+          "id": "61",
+          "A": " ",
+          "B": "\r\n"
+        },
+        "fearing each sound as if it were to announce the approach",
+        {
+          "id": "62",
+          "A": "",
+          "B": " of the"
+        },
+        "\r\n"
+      ]
+    },
+    {
+      "pid": "P045",
+      "lines": {
+        "A": [
+          57,
+          58
+        ],
+        "B": [
+          62,
+          63
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.890625,
+      "weight": 45.213,
+      "review": [],
+      "parts": [
+        {
+          "id": "63",
+          "A": "of the ",
+          "B": ""
+        },
+        "demoniacal corpse to which I had so miserably given life.\r\n\r\n"
+      ]
+    },
+    {
+      "pid": "P046",
+      "lines": {
+        "A": [
+          59,
+          59
+        ],
+        "B": [
+          64,
+          64
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 67.0,
+      "review": [],
+      "parts": [
+        "Oh! no mortal could support the horror of that countenance. A mummy\r\n"
+      ]
+    },
+    {
+      "pid": "P047",
+      "lines": {
+        "A": [
+          60,
+          60
+        ],
+        "B": [
+          65,
+          65
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 69.0,
+      "review": [],
+      "parts": [
+        "again endued with animation could not be so hideous as that wretch. I\r\n"
+      ]
+    },
+    {
+      "pid": "P048",
+      "lines": {
+        "A": [
+          61,
+          61
+        ],
+        "B": [
+          66,
+          66
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 67.0,
+      "review": [],
+      "parts": [
+        "had gazed on him while unfinished; he was ugly then; but when those\r\n"
+      ]
+    },
+    {
+      "pid": "P049",
+      "lines": {
+        "A": [
+          62,
+          62
+        ],
+        "B": [
+          67,
+          67
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 69.0,
+      "review": [],
+      "parts": [
+        "muscles and joints were rendered capable of motion, it became a thing\r\n"
+      ]
+    },
+    {
+      "pid": "P050",
+      "lines": {
+        "A": [
+          63,
+          64
+        ],
+        "B": [
+          68,
+          69
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 44.0,
+      "review": [],
+      "parts": [
+        "such as even Dante could not have conceived.\r\n\r\n"
+      ]
+    },
+    {
+      "pid": "P051",
+      "lines": {
+        "A": [
+          65,
+          65
+        ],
+        "B": [
+          70,
+          70
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 69.0,
+      "review": [],
+      "parts": [
+        "I passed the night wretchedly. Sometimes my pulse beat so quickly and\r\n"
+      ]
+    },
+    {
+      "pid": "P052",
+      "lines": {
+        "A": [
+          66,
+          66
+        ],
+        "B": [
+          71,
+          71
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 72.0,
+      "review": [],
+      "parts": [
+        "hardly, that I felt the palpitation of every artery; at others, I nearly\r\n"
+      ]
+    },
+    {
+      "pid": "P053",
+      "lines": {
+        "A": [
+          67,
+          67
+        ],
+        "B": [
+          72,
+          72
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 69.0,
+      "review": [],
+      "parts": [
+        "sank to the ground through languor and extreme weakness. Mingled with\r\n"
+      ]
+    },
+    {
+      "pid": "P054",
+      "lines": {
+        "A": [
+          68,
+          68
+        ],
+        "B": [
+          73,
+          73
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.985507,
+      "weight": 67.014,
+      "review": [],
+      "parts": [
+        "this horror, I felt the bitterness of disappointment",
+        {
+          "id": "64",
+          "A": ":",
+          "B": ";"
+        },
+        " dreams that had\r\n"
+      ]
+    },
+    {
+      "pid": "P055",
+      "lines": {
+        "A": [
+          69,
+          69
+        ],
+        "B": [
+          74,
+          74
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.985507,
+      "weight": 66.043,
+      "review": [],
+      "parts": [
+        "been my food and pleasant rest for so long a space",
+        {
+          "id": "65",
+          "A": ",",
+          "B": ""
+        },
+        " were now become a\r\n"
+      ]
+    },
+    {
+      "pid": "P056",
+      "lines": {
+        "A": [
+          70,
+          71
+        ],
+        "B": [
+          75,
+          76
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 67.0,
+      "review": [],
+      "parts": [
+        "hell to me; and the change was so rapid, the overthrow so complete!\r\n\r\n"
+      ]
+    },
+    {
+      "pid": "P057",
+      "lines": {
+        "A": [
+          72,
+          72
+        ],
+        "B": [
+          77,
+          77
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 63.0,
+      "review": [],
+      "parts": [
+        "Morning, dismal and wet, at length dawned, and discovered to my\r\n"
+      ]
+    },
+    {
+      "pid": "P058",
+      "lines": {
+        "A": [
+          73,
+          73
+        ],
+        "B": [
+          78,
+          78
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 69.0,
+      "review": [],
+      "parts": [
+        "sleepless and aching eyes the church of Ingolstadt, its white steeple\r\n"
+      ]
+    },
+    {
+      "pid": "P059",
+      "lines": {
+        "A": [
+          74,
+          74
+        ],
+        "B": [
+          79,
+          79
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 70.0,
+      "review": [],
+      "parts": [
+        "and clock, which indicated the sixth hour. The porter opened the gates\r\n"
+      ]
+    },
+    {
+      "pid": "P060",
+      "lines": {
+        "A": [
+          75,
+          75
+        ],
+        "B": [
+          80,
+          80
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 72.0,
+      "review": [],
+      "parts": [
+        "of the court, which had that night been my asylum, and I issued into the\r\n"
+      ]
+    },
+    {
+      "pid": "P061",
+      "lines": {
+        "A": [
+          76,
+          76
+        ],
+        "B": [
+          81,
+          81
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 66.0,
+      "review": [],
+      "parts": [
+        "streets, pacing them with quick steps, as if I sought to avoid the\r\n"
+      ]
+    },
+    {
+      "pid": "P062",
+      "lines": {
+        "A": [
+          77,
+          77
+        ],
+        "B": [
+          82,
+          82
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 68.0,
+      "review": [],
+      "parts": [
+        "wretch whom I feared every turning of the street would present to my\r\n"
+      ]
+    },
+    {
+      "pid": "P063",
+      "lines": {
+        "A": [
+          78,
+          78
+        ],
+        "B": [
+          83,
+          83
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 72.0,
+      "review": [],
+      "parts": [
+        "view. I did not dare return to the apartment which I inhabited, but felt\r\n"
+      ]
+    },
+    {
+      "pid": "P064",
+      "lines": {
+        "A": [
+          79,
+          79
+        ],
+        "B": [
+          84,
+          84
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.915493,
+      "weight": 58.669,
+      "review": [],
+      "parts": [
+        "impelled to hurry on, although ",
+        {
+          "id": "66",
+          "A": "w",
+          "B": "dr"
+        },
+        "e",
+        {
+          "id": "67",
+          "A": "tt",
+          "B": "nch"
+        },
+        "ed by the rain",
+        {
+          "id": "68",
+          "A": ",",
+          "B": ""
+        },
+        " which poured from a\r\n"
+      ]
+    },
+    {
+      "pid": "P065",
+      "lines": {
+        "A": [
+          80,
+          81
+        ],
+        "B": [
+          85,
+          86
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 26.0,
+      "review": [],
+      "parts": [
+        "black and comfortless sky.\r\n\r\n"
+      ]
+    },
+    {
+      "pid": "P066",
+      "lines": {
+        "A": [
+          82,
+          82
+        ],
+        "B": [
+          87,
+          87
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 66.0,
+      "review": [],
+      "parts": [
+        "I continued walking in this manner for some time, endeavouring, by\r\n"
+      ]
+    },
+    {
+      "pid": "P067",
+      "lines": {
+        "A": [
+          83,
+          84
+        ],
+        "B": [
+          88,
+          89
+        ]
+      },
+      "line_counts": {
+        "A": 2,
+        "B": 2
+      },
+      "similarity": 0.923611,
+      "weight": 105.457,
+      "review": [],
+      "parts": [
+        "bodily exercise, to ease the load that weighed upon my mind. I",
+        {
+          "id": "69",
+          "A": "\r\n",
+          "B": " "
+        },
+        "traversed",
+        {
+          "id": "70",
+          "A": " ",
+          "B": "\r\n"
+        },
+        "the streets, without any clear conception of where I was, or",
+        {
+          "id": "71",
+          "A": "",
+          "B": " what I was"
+        },
+        "\r\n"
+      ]
+    },
+    {
+      "pid": "P068",
+      "lines": {
+        "A": [
+          85,
+          87
+        ],
+        "B": [
+          90,
+          92
+        ]
+      },
+      "line_counts": {
+        "A": 2,
+        "B": 2
+      },
+      "similarity": 0.9,
+      "weight": 90.01,
+      "review": [],
+      "parts": [
+        {
+          "id": "72",
+          "A": "what I was ",
+          "B": ""
+        },
+        "doing. My heart palpitated in the sickness of fear; and I",
+        {
+          "id": "73",
+          "A": "\r\n",
+          "B": " "
+        },
+        "hurried on",
+        {
+          "id": "74",
+          "A": " ",
+          "B": "\r\n"
+        },
+        "with irregular steps, not daring to look about me:",
+        {
+          "id": "75",
+          "A": "",
+          "B": "--"
+        },
+        "\r\n\r\n"
+      ]
+    },
+    {
+      "pid": "P069",
+      "lines": {
+        "A": [
+          88,
+          88
+        ],
+        "B": [
+          93,
+          93
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.96875,
+      "weight": 29.093,
+      "review": [],
+      "parts": [
+        "    ",
+        {
+          "id": "76",
+          "A": "",
+          "B": "\""
+        },
+        "Like one who, on a lonely road,\r\n"
+      ]
+    },
+    {
+      "pid": "P070",
+      "lines": {
+        "A": [
+          89,
+          89
+        ],
+        "B": [
+          94,
+          94
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 28.0,
+      "review": [],
+      "parts": [
+        "      Doth walk in fear and dread,\r\n"
+      ]
+    },
+    {
+      "pid": "P071",
+      "lines": {
+        "A": [
+          90,
+          90
+        ],
+        "B": [
+          95,
+          95
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.975,
+      "weight": 38.025,
+      "review": [],
+      "parts": [
+        "    And, having once turn",
+        {
+          "id": "77",
+          "A": "’",
+          "B": "e"
+        },
+        "d round, walks on,\r\n"
+      ]
+    },
+    {
+      "pid": "P072",
+      "lines": {
+        "A": [
+          91,
+          91
+        ],
+        "B": [
+          96,
+          96
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 27.0,
+      "review": [],
+      "parts": [
+        "      And turns no more his head;\r\n"
+      ]
+    },
+    {
+      "pid": "P073",
+      "lines": {
+        "A": [
+          92,
+          92
+        ],
+        "B": [
+          97,
+          97
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 34.0,
+      "review": [],
+      "parts": [
+        "    Because he knows a frightful fiend\r\n"
+      ]
+    },
+    {
+      "pid": "P074",
+      "lines": {
+        "A": [
+          93,
+          94
+        ],
+        "B": [
+          98,
+          99
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.875,
+      "weight": 21.438,
+      "review": [],
+      "parts": [
+        "      Doth close behind him tread.",
+        {
+          "id": "78",
+          "A": "",
+          "B": "\"[1]"
+        },
+        "\r\n\r\n"
+      ]
+    },
+    {
+      "pid": "P075",
+      "lines": {
+        "A": null,
+        "B": [
+          100,
+          101
+        ]
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 1
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "79",
+          "A": "",
+          "B": "[Footnote 1: Coleridge's \"Ancient Mariner.\"]\r\n\r\n"
+        }
+      ]
+    },
+    {
+      "pid": "P076",
+      "lines": {
+        "A": [
+          95,
+          95
+        ],
+        "B": [
+          102,
+          102
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 66.0,
+      "review": [],
+      "parts": [
+        "Continuing thus, I came at length opposite to the inn at which the\r\n"
+      ]
+    },
+    {
+      "pid": "P077",
+      "lines": {
+        "A": [
+          96,
+          96
+        ],
+        "B": [
+          103,
+          103
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 71.0,
+      "review": [],
+      "parts": [
+        "various diligences and carriages usually stopped. Here I paused, I knew\r\n"
+      ]
+    },
+    {
+      "pid": "P078",
+      "lines": {
+        "A": [
+          97,
+          97
+        ],
+        "B": [
+          104,
+          104
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 71.0,
+      "review": [],
+      "parts": [
+        "not why; but I remained some minutes with my eyes fixed on a coach that\r\n"
+      ]
+    },
+    {
+      "pid": "P079",
+      "lines": {
+        "A": [
+          98,
+          98
+        ],
+        "B": [
+          105,
+          105
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 66.0,
+      "review": [],
+      "parts": [
+        "was coming towards me from the other end of the street. As it drew\r\n"
+      ]
+    },
+    {
+      "pid": "P080",
+      "lines": {
+        "A": [
+          99,
+          99
+        ],
+        "B": [
+          106,
+          106
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 67.0,
+      "review": [],
+      "parts": [
+        "nearer, I observed that it was the Swiss diligence: it stopped just\r\n"
+      ]
+    },
+    {
+      "pid": "P081",
+      "lines": {
+        "A": [
+          100,
+          100
+        ],
+        "B": [
+          107,
+          107
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 70.0,
+      "review": [],
+      "parts": [
+        "where I was standing; and, on the door being opened, I perceived Henry\r\n"
+      ]
+    },
+    {
+      "pid": "P082",
+      "lines": {
+        "A": [
+          101,
+          101
+        ],
+        "B": [
+          108,
+          108
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.982759,
+      "weight": 56.017,
+      "review": [],
+      "parts": [
+        "Clerval, who, on seeing me, instantly sprung out. ",
+        {
+          "id": "80",
+          "A": "“",
+          "B": "\""
+        },
+        "My dear\r\n"
+      ]
+    },
+    {
+      "pid": "P083",
+      "lines": {
+        "A": [
+          102,
+          102
+        ],
+        "B": [
+          109,
+          109
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.971014,
+      "weight": 65.058,
+      "review": [],
+      "parts": [
+        "Frankenstein,",
+        {
+          "id": "81",
+          "A": "”",
+          "B": "\""
+        },
+        " exclaimed he, ",
+        {
+          "id": "82",
+          "A": "“",
+          "B": "\""
+        },
+        "how glad I am to see you! how fortunate\r\n"
+      ]
+    },
+    {
+      "pid": "P084",
+      "lines": {
+        "A": [
+          103,
+          104
+        ],
+        "B": [
+          110,
+          111
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.983333,
+      "weight": 58.017,
+      "review": [],
+      "parts": [
+        "that you should be here at the very moment of my alighting!",
+        {
+          "id": "83",
+          "A": "”",
+          "B": "\""
+        },
+        "\r\n\r\n"
+      ]
+    },
+    {
+      "pid": "P085",
+      "lines": {
+        "A": [
+          105,
+          105
+        ],
+        "B": [
+          112,
+          112
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 70.0,
+      "review": [],
+      "parts": [
+        "Nothing could equal my delight on seeing Clerval; his presence brought\r\n"
+      ]
+    },
+    {
+      "pid": "P086",
+      "lines": {
+        "A": [
+          106,
+          106
+        ],
+        "B": [
+          113,
+          113
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 70.0,
+      "review": [],
+      "parts": [
+        "back to my thoughts my father, Elizabeth, and all those scenes of home\r\n"
+      ]
+    },
+    {
+      "pid": "P087",
+      "lines": {
+        "A": [
+          107,
+          107
+        ],
+        "B": [
+          114,
+          114
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 70.0,
+      "review": [],
+      "parts": [
+        "so dear to my recollection. I grasped his hand, and in a moment forgot\r\n"
+      ]
+    },
+    {
+      "pid": "P088",
+      "lines": {
+        "A": [
+          108,
+          108
+        ],
+        "B": [
+          115,
+          115
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 72.0,
+      "review": [],
+      "parts": [
+        "my horror and misfortune; I felt suddenly, and for the first time during\r\n"
+      ]
+    },
+    {
+      "pid": "P089",
+      "lines": {
+        "A": [
+          109,
+          109
+        ],
+        "B": [
+          116,
+          116
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 69.0,
+      "review": [],
+      "parts": [
+        "many months, calm and serene joy. I welcomed my friend, therefore, in\r\n"
+      ]
+    },
+    {
+      "pid": "P090",
+      "lines": {
+        "A": [
+          110,
+          110
+        ],
+        "B": [
+          117,
+          117
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 66.0,
+      "review": [],
+      "parts": [
+        "the most cordial manner, and we walked towards my college. Clerval\r\n"
+      ]
+    },
+    {
+      "pid": "P091",
+      "lines": {
+        "A": [
+          111,
+          111
+        ],
+        "B": [
+          118,
+          118
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 69.0,
+      "review": [],
+      "parts": [
+        "continued talking for some time about our mutual friends, and his own\r\n"
+      ]
+    },
+    {
+      "pid": "P092",
+      "lines": {
+        "A": [
+          112,
+          112
+        ],
+        "B": [
+          119,
+          119
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.985714,
+      "weight": 68.014,
+      "review": [],
+      "parts": [
+        "good fortune in being permitted to come to Ingolstadt. ",
+        {
+          "id": "84",
+          "A": "“",
+          "B": "\""
+        },
+        "You may easily\r\n"
+      ]
+    },
+    {
+      "pid": "P093",
+      "lines": {
+        "A": [
+          113,
+          113
+        ],
+        "B": [
+          120,
+          120
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.971429,
+      "weight": 66.057,
+      "review": [],
+      "parts": [
+        "believe,",
+        {
+          "id": "85",
+          "A": "”",
+          "B": "\""
+        },
+        " said he, ",
+        {
+          "id": "86",
+          "A": "“",
+          "B": "\""
+        },
+        "how great was the difficulty to persuade my father\r\n"
+      ]
+    },
+    {
+      "pid": "P094",
+      "lines": {
+        "A": [
+          114,
+          114
+        ],
+        "B": null
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 0
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "87",
+          "A": "that it was not absolutely necessary for a merchant not to understand\r\n",
+          "B": ""
+        }
+      ]
+    },
+    {
+      "pid": "P095",
+      "lines": {
+        "A": [
+          115,
+          115
+        ],
+        "B": null
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 0
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "88",
+          "A": "any thing except book-keeping; and, indeed, I believe I left him\r\n",
+          "B": ""
+        }
+      ]
+    },
+    {
+      "pid": "P096",
+      "lines": {
+        "A": [
+          116,
+          116
+        ],
+        "B": null
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 0
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "89",
+          "A": "incredulous to the last, for his constant answer to my unwearied\r\n",
+          "B": ""
+        }
+      ]
+    },
+    {
+      "pid": "P097",
+      "lines": {
+        "A": [
+          117,
+          117
+        ],
+        "B": null
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 0
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "90",
+          "A": "entreaties was the same as that of the Dutch schoolmaster in the Vicar\r\n",
+          "B": ""
+        }
+      ]
+    },
+    {
+      "pid": "P098",
+      "lines": {
+        "A": [
+          118,
+          118
+        ],
+        "B": null
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 0
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "91",
+          "A": "of Wakefield: ‘I have ten thousand florins a year without Greek, I eat\r\n",
+          "B": ""
+        }
+      ]
+    },
+    {
+      "pid": "P099",
+      "lines": {
+        "A": [
+          119,
+          119
+        ],
+        "B": null
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 0
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "92",
+          "A": "heartily without Greek.’ But his affection for me at length overcame his\r\n",
+          "B": ""
+        }
+      ]
+    },
+    {
+      "pid": "P100",
+      "lines": {
+        "A": null,
+        "B": [
+          121,
+          121
+        ]
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 1
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "93",
+          "A": "",
+          "B": "that all necessary knowledge was not comprised in the noble art of\r\n"
+        }
+      ]
+    },
+    {
+      "pid": "P101",
+      "lines": {
+        "A": null,
+        "B": [
+          122,
+          122
+        ]
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 1
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "94",
+          "A": "",
+          "B": "book-keeping; and, indeed, I believe I left him incredulous to the last,\r\n"
+        }
+      ]
+    },
+    {
+      "pid": "P102",
+      "lines": {
+        "A": null,
+        "B": [
+          123,
+          123
+        ]
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 1
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "95",
+          "A": "",
+          "B": "for his constant answer to my unwearied entreaties was the same as that\r\n"
+        }
+      ]
+    },
+    {
+      "pid": "P103",
+      "lines": {
+        "A": null,
+        "B": [
+          124,
+          124
+        ]
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 1
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "96",
+          "A": "",
+          "B": "of the Dutch schoolmaster in the Vicar of Wakefield:--'I have ten\r\n"
+        }
+      ]
+    },
+    {
+      "pid": "P104",
+      "lines": {
+        "A": null,
+        "B": [
+          125,
+          125
+        ]
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 1
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "97",
+          "A": "",
+          "B": "thousand florins a year without Greek, I eat heartily without Greek.'\r\n"
+        }
+      ]
+    },
+    {
+      "pid": "P105",
+      "lines": {
+        "A": null,
+        "B": [
+          126,
+          126
+        ]
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 1
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "98",
+          "A": "",
+          "B": "But his affection for me at length overcame his dislike of learning, and\r\n"
+        }
+      ]
+    },
+    {
+      "pid": "P106",
+      "lines": {
+        "A": [
+          120,
+          122
+        ],
+        "B": [
+          127,
+          129
+        ]
+      },
+      "line_counts": {
+        "A": 2,
+        "B": 2
+      },
+      "similarity": 0.754717,
+      "weight": 38.137,
+      "review": [
+        "Pair A/B: similarity 0.755 below review threshold 0.850"
+      ],
+      "parts": [
+        {
+          "id": "99",
+          "A": "dislike of learning, and ",
+          "B": ""
+        },
+        "he has permitted me to undertake a voyage of",
+        {
+          "id": "100",
+          "A": "\r\n",
+          "B": " "
+        },
+        "discovery to the land of",
+        {
+          "id": "101",
+          "A": " ",
+          "B": "\r\n"
+        },
+        "knowledge.",
+        {
+          "id": "102",
+          "A": "”",
+          "B": "\""
+        },
+        "\r\n\r\n"
+      ]
+    },
+    {
+      "pid": "P107",
+      "lines": {
+        "A": [
+          123,
+          123
+        ],
+        "B": [
+          130,
+          130
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.985714,
+      "weight": 68.014,
+      "review": [],
+      "parts": [
+        {
+          "id": "103",
+          "A": "“",
+          "B": "\""
+        },
+        "It gives me the greatest delight to see you; but tell me how you left\r\n"
+      ]
+    },
+    {
+      "pid": "P108",
+      "lines": {
+        "A": [
+          124,
+          125
+        ],
+        "B": [
+          131,
+          132
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.972222,
+      "weight": 34.028,
+      "review": [],
+      "parts": [
+        "my father, brothers, and Elizabeth.",
+        {
+          "id": "104",
+          "A": "”",
+          "B": "\""
+        },
+        "\r\n\r\n"
+      ]
+    },
+    {
+      "pid": "P109",
+      "lines": {
+        "A": [
+          126,
+          126
+        ],
+        "B": [
+          133,
+          133
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.986111,
+      "weight": 70.014,
+      "review": [],
+      "parts": [
+        {
+          "id": "105",
+          "A": "“",
+          "B": "\""
+        },
+        "Very well, and very happy, only a little uneasy that they hear from you\r\n"
+      ]
+    },
+    {
+      "pid": "P110",
+      "lines": {
+        "A": [
+          127,
+          127
+        ],
+        "B": [
+          134,
+          134
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.986111,
+      "weight": 69.041,
+      "review": [],
+      "parts": [
+        "so seldom. By the by",
+        {
+          "id": "106",
+          "A": "e",
+          "B": ""
+        },
+        ", I mean to lecture you a little upon their account\r\n"
+      ]
+    },
+    {
+      "pid": "P111",
+      "lines": {
+        "A": [
+          128,
+          128
+        ],
+        "B": [
+          135,
+          135
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.957143,
+      "weight": 63.212,
+      "review": [],
+      "parts": [
+        "myself.",
+        {
+          "id": "107",
+          "A": "—",
+          "B": "--"
+        },
+        "But, my dear Frankenstein,",
+        {
+          "id": "108",
+          "A": "”",
+          "B": "\""
+        },
+        " continued he, stopping short, and\r\n"
+      ]
+    },
+    {
+      "pid": "P112",
+      "lines": {
+        "A": [
+          129,
+          129
+        ],
+        "B": [
+          136,
+          136
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.984615,
+      "weight": 63.015,
+      "review": [],
+      "parts": [
+        "gazing full in my face, ",
+        {
+          "id": "109",
+          "A": "“",
+          "B": "\""
+        },
+        "I did not before remark how very ill you\r\n"
+      ]
+    },
+    {
+      "pid": "P113",
+      "lines": {
+        "A": [
+          130,
+          130
+        ],
+        "B": [
+          137,
+          137
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 66.0,
+      "review": [],
+      "parts": [
+        "appear; so thin and pale; you look as if you had been watching for\r\n"
+      ]
+    },
+    {
+      "pid": "P114",
+      "lines": {
+        "A": [
+          131,
+          132
+        ],
+        "B": [
+          138,
+          139
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.9375,
+      "weight": 14.062,
+      "review": [],
+      "parts": [
+        "several nights.",
+        {
+          "id": "110",
+          "A": "”",
+          "B": "\""
+        },
+        "\r\n\r\n"
+      ]
+    },
+    {
+      "pid": "P115",
+      "lines": {
+        "A": [
+          133,
+          133
+        ],
+        "B": [
+          140,
+          140
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.985294,
+      "weight": 66.015,
+      "review": [],
+      "parts": [
+        {
+          "id": "111",
+          "A": "“",
+          "B": "\""
+        },
+        "You have guessed right; I have lately been so deeply engaged in one\r\n"
+      ]
+    },
+    {
+      "pid": "P116",
+      "lines": {
+        "A": [
+          134,
+          134
+        ],
+        "B": [
+          141,
+          141
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 71.0,
+      "review": [],
+      "parts": [
+        "occupation, that I have not allowed myself sufficient rest, as you see:\r\n"
+      ]
+    },
+    {
+      "pid": "P117",
+      "lines": {
+        "A": [
+          135,
+          135
+        ],
+        "B": [
+          142,
+          142
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 70.0,
+      "review": [],
+      "parts": [
+        "but I hope, I sincerely hope, that all these employments are now at an\r\n"
+      ]
+    },
+    {
+      "pid": "P118",
+      "lines": {
+        "A": [
+          136,
+          137
+        ],
+        "B": [
+          143,
+          144
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.971429,
+      "weight": 33.029,
+      "review": [],
+      "parts": [
+        "end, and that I am at length free.",
+        {
+          "id": "112",
+          "A": "”",
+          "B": "\""
+        },
+        "\r\n\r\n"
+      ]
+    },
+    {
+      "pid": "P119",
+      "lines": {
+        "A": [
+          138,
+          138
+        ],
+        "B": [
+          145,
+          145
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 71.0,
+      "review": [],
+      "parts": [
+        "I trembled excessively; I could not endure to think of, and far less to\r\n"
+      ]
+    },
+    {
+      "pid": "P120",
+      "lines": {
+        "A": [
+          139,
+          139
+        ],
+        "B": [
+          146,
+          146
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.986111,
+      "weight": 69.041,
+      "review": [],
+      "parts": [
+        "allude to",
+        {
+          "id": "113",
+          "A": "",
+          "B": ","
+        },
+        " the occurrences of the preceding night. I walked with a quick\r\n"
+      ]
+    },
+    {
+      "pid": "P121",
+      "lines": {
+        "A": [
+          140,
+          140
+        ],
+        "B": [
+          147,
+          147
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 66.0,
+      "review": [],
+      "parts": [
+        "pace, and we soon arrived at my college. I then reflected, and the\r\n"
+      ]
+    },
+    {
+      "pid": "P122",
+      "lines": {
+        "A": [
+          141,
+          141
+        ],
+        "B": [
+          148,
+          148
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 63.0,
+      "review": [],
+      "parts": [
+        "thought made me shiver, that the creature whom I had left in my\r\n"
+      ]
+    },
+    {
+      "pid": "P123",
+      "lines": {
+        "A": [
+          142,
+          142
+        ],
+        "B": [
+          149,
+          149
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 70.0,
+      "review": [],
+      "parts": [
+        "apartment might still be there, alive, and walking about. I dreaded to\r\n"
+      ]
+    },
+    {
+      "pid": "P124",
+      "lines": {
+        "A": [
+          143,
+          143
+        ],
+        "B": [
+          150,
+          150
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 71.0,
+      "review": [],
+      "parts": [
+        "behold this monster; but I feared still more that Henry should see him.\r\n"
+      ]
+    },
+    {
+      "pid": "P125",
+      "lines": {
+        "A": [
+          144,
+          144
+        ],
+        "B": [
+          151,
+          151
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.971831,
+      "weight": 65.167,
+      "review": [],
+      "parts": [
+        "Entreating him",
+        {
+          "id": "114",
+          "A": "",
+          "B": ","
+        },
+        " therefore",
+        {
+          "id": "115",
+          "A": "",
+          "B": ","
+        },
+        " to remain a few minutes at the bottom of the\r\n"
+      ]
+    },
+    {
+      "pid": "P126",
+      "lines": {
+        "A": [
+          145,
+          145
+        ],
+        "B": [
+          152,
+          152
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 72.0,
+      "review": [],
+      "parts": [
+        "stairs, I darted up towards my own room. My hand was already on the lock\r\n"
+      ]
+    },
+    {
+      "pid": "P127",
+      "lines": {
+        "A": [
+          146,
+          146
+        ],
+        "B": [
+          153,
+          153
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 66.0,
+      "review": [],
+      "parts": [
+        "of the door before I recollected myself. I then paused; and a cold\r\n"
+      ]
+    },
+    {
+      "pid": "P128",
+      "lines": {
+        "A": [
+          147,
+          147
+        ],
+        "B": [
+          154,
+          154
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 71.0,
+      "review": [],
+      "parts": [
+        "shivering came over me. I threw the door forcibly open, as children are\r\n"
+      ]
+    },
+    {
+      "pid": "P129",
+      "lines": {
+        "A": [
+          148,
+          148
+        ],
+        "B": [
+          155,
+          155
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 72.0,
+      "review": [],
+      "parts": [
+        "accustomed to do when they expect a spectre to stand in waiting for them\r\n"
+      ]
+    },
+    {
+      "pid": "P130",
+      "lines": {
+        "A": [
+          149,
+          149
+        ],
+        "B": [
+          156,
+          156
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 68.0,
+      "review": [],
+      "parts": [
+        "on the other side; but nothing appeared. I stepped fearfully in: the\r\n"
+      ]
+    },
+    {
+      "pid": "P131",
+      "lines": {
+        "A": [
+          150,
+          150
+        ],
+        "B": [
+          157,
+          157
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.985294,
+      "weight": 65.044,
+      "review": [],
+      "parts": [
+        "apartment was empty; and my bed",
+        {
+          "id": "116",
+          "A": "",
+          "B": "-"
+        },
+        "room was also freed from its hideous\r\n"
+      ]
+    },
+    {
+      "pid": "P132",
+      "lines": {
+        "A": [
+          151,
+          151
+        ],
+        "B": [
+          158,
+          158
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.985507,
+      "weight": 67.014,
+      "review": [],
+      "parts": [
+        "guest. I could hardly believe that so great a good",
+        {
+          "id": "117",
+          "A": "-",
+          "B": " "
+        },
+        "fortune could have\r\n"
+      ]
+    },
+    {
+      "pid": "P133",
+      "lines": {
+        "A": [
+          152,
+          152
+        ],
+        "B": [
+          159,
+          159
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 71.0,
+      "review": [],
+      "parts": [
+        "befallen me; but when I became assured that my enemy had indeed fled, I\r\n"
+      ]
+    },
+    {
+      "pid": "P134",
+      "lines": {
+        "A": [
+          153,
+          154
+        ],
+        "B": [
+          160,
+          161
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 50.0,
+      "review": [],
+      "parts": [
+        "clapped my hands for joy, and ran down to Clerval.\r\n\r\n"
+      ]
+    },
+    {
+      "pid": "P135",
+      "lines": {
+        "A": [
+          155,
+          155
+        ],
+        "B": [
+          162,
+          162
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 70.0,
+      "review": [],
+      "parts": [
+        "We ascended into my room, and the servant presently brought breakfast;\r\n"
+      ]
+    },
+    {
+      "pid": "P136",
+      "lines": {
+        "A": [
+          156,
+          156
+        ],
+        "B": [
+          163,
+          163
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 70.0,
+      "review": [],
+      "parts": [
+        "but I was unable to contain myself. It was not joy only that possessed\r\n"
+      ]
+    },
+    {
+      "pid": "P137",
+      "lines": {
+        "A": [
+          157,
+          157
+        ],
+        "B": [
+          164,
+          164
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 69.0,
+      "review": [],
+      "parts": [
+        "me; I felt my flesh tingle with excess of sensitiveness, and my pulse\r\n"
+      ]
+    },
+    {
+      "pid": "P138",
+      "lines": {
+        "A": [
+          158,
+          158
+        ],
+        "B": [
+          165,
+          165
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 69.0,
+      "review": [],
+      "parts": [
+        "beat rapidly. I was unable to remain for a single instant in the same\r\n"
+      ]
+    },
+    {
+      "pid": "P139",
+      "lines": {
+        "A": [
+          159,
+          159
+        ],
+        "B": [
+          166,
+          166
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 69.0,
+      "review": [],
+      "parts": [
+        "place; I jumped over the chairs, clapped my hands, and laughed aloud.\r\n"
+      ]
+    },
+    {
+      "pid": "P140",
+      "lines": {
+        "A": [
+          160,
+          160
+        ],
+        "B": [
+          167,
+          167
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 69.0,
+      "review": [],
+      "parts": [
+        "Clerval at first attributed my unusual spirits to joy on his arrival;\r\n"
+      ]
+    },
+    {
+      "pid": "P141",
+      "lines": {
+        "A": [
+          161,
+          161
+        ],
+        "B": [
+          168,
+          168
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 70.0,
+      "review": [],
+      "parts": [
+        "but when he observed me more attentively, he saw a wildness in my eyes\r\n"
+      ]
+    },
+    {
+      "pid": "P142",
+      "lines": {
+        "A": [
+          162,
+          162
+        ],
+        "B": [
+          169,
+          169
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 68.0,
+      "review": [],
+      "parts": [
+        "for which he could not account; and my loud, unrestrained, heartless\r\n"
+      ]
+    },
+    {
+      "pid": "P143",
+      "lines": {
+        "A": [
+          163,
+          164
+        ],
+        "B": [
+          170,
+          171
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 40.0,
+      "review": [],
+      "parts": [
+        "laughter, frightened and astonished him.\r\n\r\n"
+      ]
+    },
+    {
+      "pid": "P144",
+      "lines": {
+        "A": [
+          165,
+          165
+        ],
+        "B": [
+          172,
+          172
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.944444,
+      "weight": 64.222,
+      "review": [],
+      "parts": [
+        {
+          "id": "118",
+          "A": "“",
+          "B": "\""
+        },
+        "My dear Victor,",
+        {
+          "id": "119",
+          "A": "”",
+          "B": "\""
+        },
+        " cried he, ",
+        {
+          "id": "120",
+          "A": "“",
+          "B": "\""
+        },
+        "what, for God",
+        {
+          "id": "121",
+          "A": "’",
+          "B": "'"
+        },
+        "s sake, is the matter? Do not\r\n"
+      ]
+    },
+    {
+      "pid": "P145",
+      "lines": {
+        "A": [
+          166,
+          167
+        ],
+        "B": [
+          173,
+          174
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.985714,
+      "weight": 68.014,
+      "review": [],
+      "parts": [
+        "laugh in that manner. How ill you are! What is the cause of all this?",
+        {
+          "id": "122",
+          "A": "”",
+          "B": "\""
+        },
+        "\r\n\r\n"
+      ]
+    },
+    {
+      "pid": "P146",
+      "lines": {
+        "A": [
+          168,
+          168
+        ],
+        "B": [
+          175,
+          175
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.972222,
+      "weight": 68.056,
+      "review": [],
+      "parts": [
+        {
+          "id": "123",
+          "A": "“",
+          "B": "\""
+        },
+        "Do not ask me,",
+        {
+          "id": "124",
+          "A": "”",
+          "B": "\""
+        },
+        " cried I, putting my hands before my eyes, for I thought\r\n"
+      ]
+    },
+    {
+      "pid": "P147",
+      "lines": {
+        "A": [
+          169,
+          169
+        ],
+        "B": [
+          176,
+          176
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.958333,
+      "weight": 65.207,
+      "review": [],
+      "parts": [
+        "I saw the dreaded spectre glide into the room; ",
+        {
+          "id": "125",
+          "A": "“",
+          "B": "\""
+        },
+        "_he_ can tell.",
+        {
+          "id": "126",
+          "A": "—",
+          "B": "--"
+        },
+        "Oh, save\r\n"
+      ]
+    },
+    {
+      "pid": "P148",
+      "lines": {
+        "A": [
+          170,
+          170
+        ],
+        "B": [
+          177,
+          177
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.984375,
+      "weight": 62.016,
+      "review": [],
+      "parts": [
+        "me! save me!",
+        {
+          "id": "127",
+          "A": "”",
+          "B": "\""
+        },
+        " I imagined that the monster seized me; I struggled\r\n"
+      ]
+    },
+    {
+      "pid": "P149",
+      "lines": {
+        "A": [
+          171,
+          172
+        ],
+        "B": [
+          178,
+          179
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 34.0,
+      "review": [],
+      "parts": [
+        "furiously, and fell down in a fit.\r\n\r\n"
+      ]
+    },
+    {
+      "pid": "P150",
+      "lines": {
+        "A": [
+          173,
+          173
+        ],
+        "B": [
+          180,
+          180
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 67.0,
+      "review": [],
+      "parts": [
+        "Poor Clerval! what must have been his feelings? A meeting, which he\r\n"
+      ]
+    },
+    {
+      "pid": "P151",
+      "lines": {
+        "A": [
+          174,
+          174
+        ],
+        "B": [
+          181,
+          181
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 71.0,
+      "review": [],
+      "parts": [
+        "anticipated with such joy, so strangely turned to bitterness. But I was\r\n"
+      ]
+    },
+    {
+      "pid": "P152",
+      "lines": {
+        "A": [
+          175,
+          175
+        ],
+        "B": [
+          182,
+          182
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 72.0,
+      "review": [],
+      "parts": [
+        "not the witness of his grief; for I was lifeless, and did not recover my\r\n"
+      ]
+    },
+    {
+      "pid": "P153",
+      "lines": {
+        "A": [
+          176,
+          177
+        ],
+        "B": [
+          183,
+          184
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 29.0,
+      "review": [],
+      "parts": [
+        "senses for a long, long time.\r\n\r\n"
+      ]
+    },
+    {
+      "pid": "P154",
+      "lines": {
+        "A": [
+          178,
+          178
+        ],
+        "B": [
+          185,
+          185
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 67.0,
+      "review": [],
+      "parts": [
+        "This was the commencement of a nervous fever, which confined me for\r\n"
+      ]
+    },
+    {
+      "pid": "P155",
+      "lines": {
+        "A": [
+          179,
+          179
+        ],
+        "B": [
+          186,
+          186
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 63.0,
+      "review": [],
+      "parts": [
+        "several months. During all that time Henry was my only nurse. I\r\n"
+      ]
+    },
+    {
+      "pid": "P156",
+      "lines": {
+        "A": [
+          180,
+          180
+        ],
+        "B": [
+          187,
+          187
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.986111,
+      "weight": 70.014,
+      "review": [],
+      "parts": [
+        "afterwards learned that, knowing my father",
+        {
+          "id": "128",
+          "A": "’",
+          "B": "'"
+        },
+        "s advanced age, and unfitness\r\n"
+      ]
+    },
+    {
+      "pid": "P157",
+      "lines": {
+        "A": [
+          181,
+          181
+        ],
+        "B": [
+          188,
+          188
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 62.0,
+      "review": [],
+      "parts": [
+        "for so long a journey, and how wretched my sickness would make\r\n"
+      ]
+    },
+    {
+      "pid": "P158",
+      "lines": {
+        "A": [
+          182,
+          182
+        ],
+        "B": [
+          189,
+          189
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 67.0,
+      "review": [],
+      "parts": [
+        "Elizabeth, he spared them this grief by concealing the extent of my\r\n"
+      ]
+    },
+    {
+      "pid": "P159",
+      "lines": {
+        "A": [
+          183,
+          183
+        ],
+        "B": [
+          190,
+          190
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 71.0,
+      "review": [],
+      "parts": [
+        "disorder. He knew that I could not have a more kind and attentive nurse\r\n"
+      ]
+    },
+    {
+      "pid": "P160",
+      "lines": {
+        "A": [
+          184,
+          184
+        ],
+        "B": [
+          191,
+          191
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 70.0,
+      "review": [],
+      "parts": [
+        "than himself; and, firm in the hope he felt of my recovery, he did not\r\n"
+      ]
+    },
+    {
+      "pid": "P161",
+      "lines": {
+        "A": [
+          185,
+          185
+        ],
+        "B": [
+          192,
+          192
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 71.0,
+      "review": [],
+      "parts": [
+        "doubt that, instead of doing harm, he performed the kindest action that\r\n"
+      ]
+    },
+    {
+      "pid": "P162",
+      "lines": {
+        "A": [
+          186,
+          187
+        ],
+        "B": [
+          193,
+          194
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 22.0,
+      "review": [],
+      "parts": [
+        "he could towards them.\r\n\r\n"
+      ]
+    },
+    {
+      "pid": "P163",
+      "lines": {
+        "A": [
+          188,
+          188
+        ],
+        "B": [
+          195,
+          195
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 71.0,
+      "review": [],
+      "parts": [
+        "But I was in reality very ill; and surely nothing but the unbounded and\r\n"
+      ]
+    },
+    {
+      "pid": "P164",
+      "lines": {
+        "A": [
+          189,
+          189
+        ],
+        "B": [
+          196,
+          196
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 71.0,
+      "review": [],
+      "parts": [
+        "unremitting attentions of my friend could have restored me to life. The\r\n"
+      ]
+    },
+    {
+      "pid": "P165",
+      "lines": {
+        "A": [
+          190,
+          190
+        ],
+        "B": [
+          197,
+          197
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 72.0,
+      "review": [],
+      "parts": [
+        "form of the monster on whom I had bestowed existence was for ever before\r\n"
+      ]
+    },
+    {
+      "pid": "P166",
+      "lines": {
+        "A": [
+          191,
+          191
+        ],
+        "B": [
+          198,
+          198
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 67.0,
+      "review": [],
+      "parts": [
+        "my eyes, and I raved incessantly concerning him. Doubtless my words\r\n"
+      ]
+    },
+    {
+      "pid": "P167",
+      "lines": {
+        "A": [
+          192,
+          192
+        ],
+        "B": [
+          199,
+          199
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 69.0,
+      "review": [],
+      "parts": [
+        "surprised Henry: he at first believed them to be the wanderings of my\r\n"
+      ]
+    },
+    {
+      "pid": "P168",
+      "lines": {
+        "A": [
+          193,
+          193
+        ],
+        "B": [
+          200,
+          200
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 67.0,
+      "review": [],
+      "parts": [
+        "disturbed imagination; but the pertinacity with which I continually\r\n"
+      ]
+    },
+    {
+      "pid": "P169",
+      "lines": {
+        "A": [
+          194,
+          194
+        ],
+        "B": [
+          201,
+          201
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.986111,
+      "weight": 69.041,
+      "review": [],
+      "parts": [
+        "recurred to the same subject",
+        {
+          "id": "129",
+          "A": "",
+          "B": ","
+        },
+        " persuaded him that my disorder indeed owed\r\n"
+      ]
+    },
+    {
+      "pid": "P170",
+      "lines": {
+        "A": [
+          195,
+          196
+        ],
+        "B": [
+          202,
+          203
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 47.0,
+      "review": [],
+      "parts": [
+        "its origin to some uncommon and terrible event.\r\n\r\n"
+      ]
+    },
+    {
+      "pid": "P171",
+      "lines": {
+        "A": [
+          197,
+          197
+        ],
+        "B": [
+          204,
+          204
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 66.0,
+      "review": [],
+      "parts": [
+        "By very slow degrees, and with frequent relapses, that alarmed and\r\n"
+      ]
+    },
+    {
+      "pid": "P172",
+      "lines": {
+        "A": [
+          198,
+          198
+        ],
+        "B": [
+          205,
+          205
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 66.0,
+      "review": [],
+      "parts": [
+        "grieved my friend, I recovered. I remember the first time I became\r\n"
+      ]
+    },
+    {
+      "pid": "P173",
+      "lines": {
+        "A": [
+          199,
+          199
+        ],
+        "B": [
+          206,
+          206
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 65.0,
+      "review": [],
+      "parts": [
+        "capable of observing outward objects with any kind of pleasure, I\r\n"
+      ]
+    },
+    {
+      "pid": "P174",
+      "lines": {
+        "A": [
+          200,
+          200
+        ],
+        "B": [
+          207,
+          207
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 68.0,
+      "review": [],
+      "parts": [
+        "perceived that the fallen leaves had disappeared, and that the young\r\n"
+      ]
+    },
+    {
+      "pid": "P175",
+      "lines": {
+        "A": [
+          201,
+          201
+        ],
+        "B": [
+          208,
+          208
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 71.0,
+      "review": [],
+      "parts": [
+        "buds were shooting forth from the trees that shaded my window. It was a\r\n"
+      ]
+    },
+    {
+      "pid": "P176",
+      "lines": {
+        "A": [
+          202,
+          202
+        ],
+        "B": [
+          209,
+          209
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 72.0,
+      "review": [],
+      "parts": [
+        "divine spring; and the season contributed greatly to my convalescence. I\r\n"
+      ]
+    },
+    {
+      "pid": "P177",
+      "lines": {
+        "A": [
+          203,
+          203
+        ],
+        "B": [
+          210,
+          210
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 70.0,
+      "review": [],
+      "parts": [
+        "felt also sentiments of joy and affection revive in my bosom; my gloom\r\n"
+      ]
+    },
+    {
+      "pid": "P178",
+      "lines": {
+        "A": [
+          204,
+          204
+        ],
+        "B": [
+          211,
+          211
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 69.0,
+      "review": [],
+      "parts": [
+        "disappeared, and in a short time I became as cheerful as before I was\r\n"
+      ]
+    },
+    {
+      "pid": "P179",
+      "lines": {
+        "A": [
+          205,
+          206
+        ],
+        "B": [
+          212,
+          213
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 30.0,
+      "review": [],
+      "parts": [
+        "attacked by the fatal passion.\r\n\r\n"
+      ]
+    },
+    {
+      "pid": "P180",
+      "lines": {
+        "A": [
+          207,
+          207
+        ],
+        "B": [
+          214,
+          214
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.957746,
+      "weight": 65.127,
+      "review": [],
+      "parts": [
+        {
+          "id": "130",
+          "A": "“",
+          "B": "\""
+        },
+        "Dearest Clerval,",
+        {
+          "id": "131",
+          "A": "”",
+          "B": "\""
+        },
+        " exclaimed I, ",
+        {
+          "id": "132",
+          "A": "“",
+          "B": "\""
+        },
+        "how kind, how very good you are to me.\r\n"
+      ]
+    },
+    {
+      "pid": "P181",
+      "lines": {
+        "A": [
+          208,
+          208
+        ],
+        "B": [
+          215,
+          215
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 67.0,
+      "review": [],
+      "parts": [
+        "This whole winter, instead of being spent in study, as you promised\r\n"
+      ]
+    },
+    {
+      "pid": "P182",
+      "lines": {
+        "A": [
+          209,
+          210
+        ],
+        "B": [
+          216,
+          217
+        ]
+      },
+      "line_counts": {
+        "A": 2,
+        "B": 2
+      },
+      "similarity": 0.965278,
+      "weight": 121.515,
+      "review": [],
+      "parts": [
+        "yourself, has been consumed in my sick room. How shall I ever repay",
+        {
+          "id": "133",
+          "A": "\r\n",
+          "B": " "
+        },
+        "you?",
+        {
+          "id": "134",
+          "A": " ",
+          "B": "\r\n"
+        },
+        "I feel the greatest remorse for the disappointment of which I have",
+        {
+          "id": "135",
+          "A": "",
+          "B": " been"
+        },
+        "\r\n"
+      ]
+    },
+    {
+      "pid": "P183",
+      "lines": {
+        "A": [
+          211,
+          212
+        ],
+        "B": [
+          218,
+          219
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.863636,
+      "weight": 29.089,
+      "review": [],
+      "parts": [
+        {
+          "id": "136",
+          "A": "been ",
+          "B": ""
+        },
+        "the occasion; but you will forgive me.",
+        {
+          "id": "137",
+          "A": "”",
+          "B": "\""
+        },
+        "\r\n\r\n"
+      ]
+    },
+    {
+      "pid": "P184",
+      "lines": {
+        "A": [
+          213,
+          213
+        ],
+        "B": [
+          220,
+          220
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.985915,
+      "weight": 69.014,
+      "review": [],
+      "parts": [
+        {
+          "id": "138",
+          "A": "“",
+          "B": "\""
+        },
+        "You will repay me entirely, if you do not discompose yourself, but get\r\n"
+      ]
+    },
+    {
+      "pid": "P185",
+      "lines": {
+        "A": [
+          214,
+          214
+        ],
+        "B": [
+          221,
+          221
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 69.0,
+      "review": [],
+      "parts": [
+        "well as fast as you can; and since you appear in such good spirits, I\r\n"
+      ]
+    },
+    {
+      "pid": "P186",
+      "lines": {
+        "A": [
+          215,
+          216
+        ],
+        "B": [
+          222,
+          223
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.977273,
+      "weight": 42.023,
+      "review": [],
+      "parts": [
+        "may speak to you on one subject, may I not?",
+        {
+          "id": "139",
+          "A": "”",
+          "B": "\""
+        },
+        "\r\n\r\n"
+      ]
+    },
+    {
+      "pid": "P187",
+      "lines": {
+        "A": [
+          217,
+          217
+        ],
+        "B": [
+          224,
+          224
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 71.0,
+      "review": [],
+      "parts": [
+        "I trembled. One subject! what could it be? Could he allude to an object\r\n"
+      ]
+    },
+    {
+      "pid": "P188",
+      "lines": {
+        "A": [
+          218,
+          219
+        ],
+        "B": [
+          225,
+          226
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 31.0,
+      "review": [],
+      "parts": [
+        "on whom I dared not even think?\r\n\r\n"
+      ]
+    },
+    {
+      "pid": "P189",
+      "lines": {
+        "A": [
+          220,
+          220
+        ],
+        "B": [
+          227,
+          227
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.957143,
+      "weight": 64.129,
+      "review": [],
+      "parts": [
+        {
+          "id": "140",
+          "A": "“",
+          "B": "\""
+        },
+        "Compose yourself,",
+        {
+          "id": "141",
+          "A": "”",
+          "B": "\""
+        },
+        " said Clerval, who observed my change of colour, ",
+        {
+          "id": "142",
+          "A": "“",
+          "B": "\""
+        },
+        "I\r\n"
+      ]
+    },
+    {
+      "pid": "P190",
+      "lines": {
+        "A": [
+          221,
+          221
+        ],
+        "B": [
+          228,
+          228
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 67.0,
+      "review": [],
+      "parts": [
+        "will not mention it, if it agitates you; but your father and cousin\r\n"
+      ]
+    },
+    {
+      "pid": "P191",
+      "lines": {
+        "A": [
+          222,
+          222
+        ],
+        "B": [
+          229,
+          229
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 66.0,
+      "review": [],
+      "parts": [
+        "would be very happy if they received a letter from you in your own\r\n"
+      ]
+    },
+    {
+      "pid": "P192",
+      "lines": {
+        "A": [
+          223,
+          223
+        ],
+        "B": [
+          230,
+          230
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.985915,
+      "weight": 68.042,
+      "review": [],
+      "parts": [
+        "hand",
+        {
+          "id": "143",
+          "A": "-",
+          "B": ""
+        },
+        "writing. They hardly know how ill you have been, and are uneasy at\r\n"
+      ]
+    },
+    {
+      "pid": "P193",
+      "lines": {
+        "A": [
+          224,
+          225
+        ],
+        "B": [
+          231,
+          232
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.947368,
+      "weight": 17.053,
+      "review": [],
+      "parts": [
+        "your long silence.",
+        {
+          "id": "144",
+          "A": "”",
+          "B": "\""
+        },
+        "\r\n\r\n"
+      ]
+    },
+    {
+      "pid": "P194",
+      "lines": {
+        "A": [
+          226,
+          226
+        ],
+        "B": [
+          233,
+          233
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.847222,
+      "weight": 45.938,
+      "review": [
+        "Pair A/B: similarity 0.847 below review threshold 0.850"
+      ],
+      "parts": [
+        {
+          "id": "145",
+          "A": "“",
+          "B": "\""
+        },
+        "Is that all",
+        {
+          "id": "146",
+          "A": "?",
+          "B": ","
+        },
+        " my dear Henry",
+        {
+          "id": "147",
+          "A": ".",
+          "B": "?"
+        },
+        " How could you suppose that my first",
+        {
+          "id": "148",
+          "A": " thought",
+          "B": ""
+        },
+        "\r\n"
+      ]
+    },
+    {
+      "pid": "P195",
+      "lines": {
+        "A": [
+          227,
+          229
+        ],
+        "B": [
+          234,
+          236
+        ]
+      },
+      "line_counts": {
+        "A": 2,
+        "B": 2
+      },
+      "similarity": 0.914286,
+      "weight": 73.084,
+      "review": [],
+      "parts": [
+        {
+          "id": "149",
+          "A": "",
+          "B": "thought "
+        },
+        "would not fly towards those dear, dear friends whom I love, and",
+        {
+          "id": "150",
+          "A": " ",
+          "B": "\r\n"
+        },
+        "who are",
+        {
+          "id": "151",
+          "A": "\r\n",
+          "B": " "
+        },
+        "so deserving of my love.",
+        {
+          "id": "152",
+          "A": "”",
+          "B": "\""
+        },
+        "\r\n\r\n"
+      ]
+    },
+    {
+      "pid": "P196",
+      "lines": {
+        "A": [
+          230,
+          230
+        ],
+        "B": [
+          237,
+          237
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.985915,
+      "weight": 69.014,
+      "review": [],
+      "parts": [
+        {
+          "id": "153",
+          "A": "“",
+          "B": "\""
+        },
+        "If this is your present temper, my friend, you will perhaps be glad to\r\n"
+      ]
+    },
+    {
+      "pid": "P197",
+      "lines": {
+        "A": [
+          231,
+          231
+        ],
+        "B": [
+          238,
+          238
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 1.0,
+      "weight": 72.0,
+      "review": [],
+      "parts": [
+        "see a letter that has been lying here some days for you: it is from your\r\n"
+      ]
+    },
+    {
+      "pid": "P198",
+      "lines": {
+        "A": [
+          232,
+          232
+        ],
+        "B": [
+          239,
+          239
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "similarity": 0.947368,
+      "weight": 17.053,
+      "review": [],
+      "parts": [
+        "cousin, I believe.",
+        {
+          "id": "154",
+          "A": "”",
+          "B": "\""
+        },
+        "\r\n"
+      ]
+    }
+  ],
+  "order": {
+    "A": [
+      "P001",
+      "P002",
+      "P003",
+      "P004",
+      "P005",
+      "P006",
+      "P007",
+      "P008",
+      "P009",
+      "P010",
+      "P011",
+      "P012",
+      "P017",
+      "P018",
+      "P019",
+      "P020",
+      "P021",
+      "P022",
+      "P023",
+      "P024",
+      "P025",
+      "P026",
+      "P027",
+      "P028",
+      "P029",
+      "P030",
+      "P031",
+      "P032",
+      "P033",
+      "P034",
+      "P035",
+      "P036",
+      "P037",
+      "P038",
+      "P039",
+      "P040",
+      "P041",
+      "P042",
+      "P043",
+      "P044",
+      "P045",
+      "P046",
+      "P047",
+      "P048",
+      "P049",
+      "P050",
+      "P051",
+      "P052",
+      "P053",
+      "P054",
+      "P055",
+      "P056",
+      "P057",
+      "P058",
+      "P059",
+      "P060",
+      "P061",
+      "P062",
+      "P063",
+      "P064",
+      "P065",
+      "P066",
+      "P067",
+      "P068",
+      "P069",
+      "P070",
+      "P071",
+      "P072",
+      "P073",
+      "P074",
+      "P076",
+      "P077",
+      "P078",
+      "P079",
+      "P080",
+      "P081",
+      "P082",
+      "P083",
+      "P084",
+      "P085",
+      "P086",
+      "P087",
+      "P088",
+      "P089",
+      "P090",
+      "P091",
+      "P092",
+      "P093",
+      "P094",
+      "P095",
+      "P096",
+      "P097",
+      "P098",
+      "P099",
+      "P106",
+      "P107",
+      "P108",
+      "P109",
+      "P110",
+      "P111",
+      "P112",
+      "P113",
+      "P114",
+      "P115",
+      "P116",
+      "P117",
+      "P118",
+      "P119",
+      "P120",
+      "P121",
+      "P122",
+      "P123",
+      "P124",
+      "P125",
+      "P126",
+      "P127",
+      "P128",
+      "P129",
+      "P130",
+      "P131",
+      "P132",
+      "P133",
+      "P134",
+      "P135",
+      "P136",
+      "P137",
+      "P138",
+      "P139",
+      "P140",
+      "P141",
+      "P142",
+      "P143",
+      "P144",
+      "P145",
+      "P146",
+      "P147",
+      "P148",
+      "P149",
+      "P150",
+      "P151",
+      "P152",
+      "P153",
+      "P154",
+      "P155",
+      "P156",
+      "P157",
+      "P158",
+      "P159",
+      "P160",
+      "P161",
+      "P162",
+      "P163",
+      "P164",
+      "P165",
+      "P166",
+      "P167",
+      "P168",
+      "P169",
+      "P170",
+      "P171",
+      "P172",
+      "P173",
+      "P174",
+      "P175",
+      "P176",
+      "P177",
+      "P178",
+      "P179",
+      "P180",
+      "P181",
+      "P182",
+      "P183",
+      "P184",
+      "P185",
+      "P186",
+      "P187",
+      "P188",
+      "P189",
+      "P190",
+      "P191",
+      "P192",
+      "P193",
+      "P194",
+      "P195",
+      "P196",
+      "P197",
+      "P198"
+    ],
+    "B": [
+      "P001",
+      "P002",
+      "P003",
+      "P004",
+      "P005",
+      "P006",
+      "P007",
+      "P008",
+      "P009",
+      "P010",
+      "P011",
+      "P012",
+      "P013",
+      "P014",
+      "P015",
+      "P016",
+      "P017",
+      "P018",
+      "P019",
+      "P020",
+      "P021",
+      "P022",
+      "P023",
+      "P024",
+      "P025",
+      "P026",
+      "P027",
+      "P028",
+      "P029",
+      "P030",
+      "P031",
+      "P032",
+      "P033",
+      "P034",
+      "P035",
+      "P036",
+      "P037",
+      "P038",
+      "P039",
+      "P040",
+      "P041",
+      "P042",
+      "P043",
+      "P044",
+      "P045",
+      "P046",
+      "P047",
+      "P048",
+      "P049",
+      "P050",
+      "P051",
+      "P052",
+      "P053",
+      "P054",
+      "P055",
+      "P056",
+      "P057",
+      "P058",
+      "P059",
+      "P060",
+      "P061",
+      "P062",
+      "P063",
+      "P064",
+      "P065",
+      "P066",
+      "P067",
+      "P068",
+      "P069",
+      "P070",
+      "P071",
+      "P072",
+      "P073",
+      "P074",
+      "P075",
+      "P076",
+      "P077",
+      "P078",
+      "P079",
+      "P080",
+      "P081",
+      "P082",
+      "P083",
+      "P084",
+      "P085",
+      "P086",
+      "P087",
+      "P088",
+      "P089",
+      "P090",
+      "P091",
+      "P092",
+      "P093",
+      "P100",
+      "P101",
+      "P102",
+      "P103",
+      "P104",
+      "P105",
+      "P106",
+      "P107",
+      "P108",
+      "P109",
+      "P110",
+      "P111",
+      "P112",
+      "P113",
+      "P114",
+      "P115",
+      "P116",
+      "P117",
+      "P118",
+      "P119",
+      "P120",
+      "P121",
+      "P122",
+      "P123",
+      "P124",
+      "P125",
+      "P126",
+      "P127",
+      "P128",
+      "P129",
+      "P130",
+      "P131",
+      "P132",
+      "P133",
+      "P134",
+      "P135",
+      "P136",
+      "P137",
+      "P138",
+      "P139",
+      "P140",
+      "P141",
+      "P142",
+      "P143",
+      "P144",
+      "P145",
+      "P146",
+      "P147",
+      "P148",
+      "P149",
+      "P150",
+      "P151",
+      "P152",
+      "P153",
+      "P154",
+      "P155",
+      "P156",
+      "P157",
+      "P158",
+      "P159",
+      "P160",
+      "P161",
+      "P162",
+      "P163",
+      "P164",
+      "P165",
+      "P166",
+      "P167",
+      "P168",
+      "P169",
+      "P170",
+      "P171",
+      "P172",
+      "P173",
+      "P174",
+      "P175",
+      "P176",
+      "P177",
+      "P178",
+      "P179",
+      "P180",
+      "P181",
+      "P182",
+      "P183",
+      "P184",
+      "P185",
+      "P186",
+      "P187",
+      "P188",
+      "P189",
+      "P190",
+      "P191",
+      "P192",
+      "P193",
+      "P194",
+      "P195",
+      "P196",
+      "P197",
+      "P198"
+    ]
+  },
+  "backbone": [
+    "P001",
+    "P002",
+    "P003",
+    "P004",
+    "P005",
+    "P006",
+    "P007",
+    "P008",
+    "P009",
+    "P010",
+    "P011",
+    "P012",
+    "P017",
+    "P018",
+    "P019",
+    "P020",
+    "P021",
+    "P022",
+    "P023",
+    "P024",
+    "P025",
+    "P026",
+    "P027",
+    "P028",
+    "P029",
+    "P030",
+    "P031",
+    "P032",
+    "P033",
+    "P034",
+    "P035",
+    "P036",
+    "P037",
+    "P038",
+    "P039",
+    "P040",
+    "P041",
+    "P042",
+    "P043",
+    "P044",
+    "P045",
+    "P046",
+    "P047",
+    "P048",
+    "P049",
+    "P050",
+    "P051",
+    "P052",
+    "P053",
+    "P054",
+    "P055",
+    "P056",
+    "P057",
+    "P058",
+    "P059",
+    "P060",
+    "P061",
+    "P062",
+    "P063",
+    "P064",
+    "P065",
+    "P066",
+    "P067",
+    "P068",
+    "P069",
+    "P070",
+    "P071",
+    "P072",
+    "P073",
+    "P074",
+    "P076",
+    "P077",
+    "P078",
+    "P079",
+    "P080",
+    "P081",
+    "P082",
+    "P083",
+    "P084",
+    "P085",
+    "P086",
+    "P087",
+    "P088",
+    "P089",
+    "P090",
+    "P091",
+    "P092",
+    "P093",
+    "P106",
+    "P107",
+    "P108",
+    "P109",
+    "P110",
+    "P111",
+    "P112",
+    "P113",
+    "P114",
+    "P115",
+    "P116",
+    "P117",
+    "P118",
+    "P119",
+    "P120",
+    "P121",
+    "P122",
+    "P123",
+    "P124",
+    "P125",
+    "P126",
+    "P127",
+    "P128",
+    "P129",
+    "P130",
+    "P131",
+    "P132",
+    "P133",
+    "P134",
+    "P135",
+    "P136",
+    "P137",
+    "P138",
+    "P139",
+    "P140",
+    "P141",
+    "P142",
+    "P143",
+    "P144",
+    "P145",
+    "P146",
+    "P147",
+    "P148",
+    "P149",
+    "P150",
+    "P151",
+    "P152",
+    "P153",
+    "P154",
+    "P155",
+    "P156",
+    "P157",
+    "P158",
+    "P159",
+    "P160",
+    "P161",
+    "P162",
+    "P163",
+    "P164",
+    "P165",
+    "P166",
+    "P167",
+    "P168",
+    "P169",
+    "P170",
+    "P171",
+    "P172",
+    "P173",
+    "P174",
+    "P175",
+    "P176",
+    "P177",
+    "P178",
+    "P179",
+    "P180",
+    "P181",
+    "P182",
+    "P183",
+    "P184",
+    "P185",
+    "P186",
+    "P187",
+    "P188",
+    "P189",
+    "P190",
+    "P191",
+    "P192",
+    "P193",
+    "P194",
+    "P195",
+    "P196",
+    "P197",
+    "P198"
+  ],
+  "presence": [],
+  "moves": [],
+  "dependencies": [],
+  "rejected_links": [],
+  "presentation_side": "A",
+  "presentation_scores": {
+    "A": 0.0,
+    "B": 0.0
+  },
+  "groups": {},
+  "source_names": {
+    "A": "frankenstein-1818.txt",
+    "B": "frankenstein-1831.txt"
+  }
+}

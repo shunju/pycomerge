@@ -33,7 +33,6 @@ is `pycomerge 3`; no instructions are duplicated in every file.
 
 A passage header is followed by one line of encoded inline parts and a
 blank line. Source line endings inside the encoded body remain escaped.
-
 For example, the following passage has three physical lines, including its
 blank separator. The literal `\n` belongs to the source text.
 
@@ -42,6 +41,8 @@ P001 A:1 B:1 1:1 1.0 12.0
 The red folder.\n
 
 ```
+
+The `PREFIX`, `PRESENCE`, and `MOVE` records use tabs as shown below.
 
 | Record | Meaning |
 |---|---|

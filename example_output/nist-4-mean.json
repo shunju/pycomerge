@@ -1,0 +1,4183 @@
+{
+  "schema": 3,
+  "canonical_side": "A",
+  "sources": {
+    "A": "1f3aa2abaa16f552fe93738a69dd44b8b2860cd9a8ccbed2f3f07a04caccd52a",
+    "B": "47c6b8d2f3de841c26d6aac44bf247ec6a5f84d5df75cf05a8dd2917aa8323d1",
+    "C": "b197e1ab9f1e5d9202c522fe9f4139dc793be2aeff57c8b0875acbe295dd425f",
+    "D": "2a4971c08fa2768fca72a8ec15ac56df5897748317c3a49abc9ecb24d30aff54"
+  },
+  "settings": {
+    "min_similarity": 0.75,
+    "min_weight": 0.0,
+    "max_group": 3,
+    "group_penalty": 4.0,
+    "ambiguity_margin": 0.05,
+    "review_similarity": 0.85,
+    "presentation_order": "auto",
+    "group_repeated": false,
+    "cluster_similarity_mode": "mean"
+  },
+  "prefix": [],
+  "passages": [
+    {
+      "pid": "P001",
+      "lines": {
+        "A": [
+          1,
+          1
+        ],
+        "B": [
+          1,
+          1
+        ],
+        "C": [
+          1,
+          1
+        ],
+        "D": [
+          1,
+          1
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1,
+        "C": 1,
+        "D": 1
+      },
+      "similarity": 1.0,
+      "weight": 1056.0,
+      "review": [],
+      "parts": [
+        "Source: Ambler Thompson and Barry N. Taylor, Guide for the Use of the International System of Units (SI), NIST SP 811 (2008), pp. v–vi. https://doi.org/10.6028/NIST.SP.811e2008\n"
+      ]
+    },
+    {
+      "pid": "P002",
+      "lines": {
+        "A": [
+          2,
+          2
+        ],
+        "B": [
+          2,
+          2
+        ],
+        "C": [
+          2,
+          2
+        ],
+        "D": [
+          2,
+          2
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1,
+        "C": 1,
+        "D": 1
+      },
+      "similarity": 1.0,
+      "weight": 450.0,
+      "review": [],
+      "parts": [
+        "Republished courtesy of the National Institute of Standards and Technology.\n"
+      ]
+    },
+    {
+      "pid": "P003",
+      "lines": {
+        "A": [
+          3,
+          3
+        ],
+        "B": [
+          3,
+          3
+        ],
+        "C": [
+          3,
+          3
+        ],
+        "D": [
+          3,
+          3
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1,
+        "C": 1,
+        "D": 1
+      },
+      "similarity": 1.0,
+      "weight": 492.0,
+      "review": [],
+      "parts": [
+        "Reuse: NIST Technical Series Publications terms, https://www.nist.gov/open/license\n"
+      ]
+    },
+    {
+      "pid": "P004",
+      "lines": {
+        "A": [
+          4,
+          4
+        ],
+        "B": [
+          4,
+          4
+        ],
+        "C": [
+          4,
+          4
+        ],
+        "D": [
+          4,
+          4
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1,
+        "C": 1,
+        "D": 1
+      },
+      "similarity": 1.0,
+      "weight": 1002.0,
+      "review": [],
+      "parts": [
+        "Changes: excerpt as transcribed by OCR and a language model (see SOURCES.md for details). An attribution header was added; the archived reading is otherwise unchanged.\n"
+      ]
+    },
+    {
+      "pid": "P005",
+      "lines": {
+        "A": [
+          5,
+          6
+        ],
+        "B": [
+          5,
+          6
+        ],
+        "C": [
+          5,
+          6
+        ],
+        "D": [
+          5,
+          6
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1,
+        "C": 1,
+        "D": 1
+      },
+      "similarity": 1.0,
+      "weight": 606.0,
+      "review": [],
+      "parts": [
+        "The transcription includes errors for demonstrative purposes and is not an official NIST publication.\n\n"
+      ]
+    },
+    {
+      "pid": "P006",
+      "lines": {
+        "A": null,
+        "B": null,
+        "C": null,
+        "D": [
+          7,
+          8
+        ]
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 1
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "1",
+          "A": "",
+          "B": "",
+          "C": "",
+          "D": "<think>\n\n"
+        }
+      ]
+    },
+    {
+      "pid": "P007",
+      "lines": {
+        "A": null,
+        "B": null,
+        "C": null,
+        "D": [
+          9,
+          10
+        ]
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 1
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "2",
+          "A": "",
+          "B": "",
+          "C": "",
+          "D": "</think>\n\n"
+        }
+      ]
+    },
+    {
+      "pid": "P008",
+      "lines": {
+        "A": [
+          7,
+          8
+        ],
+        "B": [
+          7,
+          8
+        ],
+        "C": [
+          7,
+          8
+        ],
+        "D": [
+          11,
+          12
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1,
+        "C": 1,
+        "D": 1
+      },
+      "similarity": 1.0,
+      "weight": 366.0,
+      "review": [
+        "Pair A/C: Alternative C physical lines 32-33: similarity 1.000, weight 61.00",
+        "Pair A/C: Alternative A physical lines 38-39: similarity 1.000, weight 61.00",
+        "Pair A/B: Alternative B physical lines 39-40: similarity 1.000, weight 61.00",
+        "Pair A/B: Alternative A physical lines 38-39: similarity 1.000, weight 61.00",
+        "Pair A/D: Alternative D physical lines 45-46: similarity 1.000, weight 61.00",
+        "Pair A/D: Alternative A physical lines 38-39: similarity 1.000, weight 61.00",
+        "Pair C/B: Alternative B physical lines 39-40: similarity 1.000, weight 61.00",
+        "Pair C/B: Alternative C physical lines 32-33: similarity 1.000, weight 61.00",
+        "Pair C/D: Alternative D physical lines 45-46: similarity 1.000, weight 61.00",
+        "Pair C/D: Alternative C physical lines 32-33: similarity 1.000, weight 61.00",
+        "Pair B/D: Alternative D physical lines 45-46: similarity 1.000, weight 61.00",
+        "Pair B/D: Alternative B physical lines 39-40: similarity 1.000, weight 61.00"
+      ],
+      "parts": [
+        "# Guide for the Use of the International System of Units (SI)\n\n"
+      ]
+    },
+    {
+      "pid": "P009",
+      "lines": {
+        "A": [
+          9,
+          10
+        ],
+        "B": [
+          9,
+          10
+        ],
+        "C": [
+          9,
+          10
+        ],
+        "D": [
+          13,
+          14
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1,
+        "C": 1,
+        "D": 1
+      },
+      "similarity": 0.933333,
+      "weight": 204.88,
+      "review": [],
+      "parts": [
+        {
+          "id": "3",
+          "A": "",
+          "B": "##",
+          "C": "",
+          "D": ""
+        },
+        "## ",
+        {
+          "id": "4",
+          "A": "",
+          "B": "**",
+          "C": "",
+          "D": ""
+        },
+        "Check List for Reviewing Manuscripts",
+        {
+          "id": "5",
+          "A": "",
+          "B": "**",
+          "C": "",
+          "D": ""
+        },
+        "\n\n"
+      ]
+    },
+    {
+      "pid": "P010",
+      "lines": {
+        "A": [
+          11,
+          12
+        ],
+        "B": [
+          11,
+          12
+        ],
+        "C": [
+          11,
+          12
+        ],
+        "D": [
+          15,
+          16
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1,
+        "C": 1,
+        "D": 1
+      },
+      "similarity": 1.0,
+      "weight": 1674.0,
+      "review": [],
+      "parts": [
+        "The following check list is intended to help NIST authors review the conformity of their manuscripts with proper SI usage and the basic principles concerning quantities and units. (The chapter or section numbers in parentheses indicate where additional information may be found.)\n\n"
+      ]
+    },
+    {
+      "pid": "P011",
+      "lines": {
+        "A": [
+          13,
+          14
+        ],
+        "B": [
+          13,
+          14
+        ],
+        "C": [
+          13,
+          14
+        ],
+        "D": [
+          17,
+          18
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1,
+        "C": 1,
+        "D": 1
+      },
+      "similarity": 0.989286,
+      "weight": 1644.386,
+      "review": [],
+      "parts": [
+        {
+          "id": "6",
+          "A": "",
+          "B": "- ",
+          "C": "- ",
+          "D": "- "
+        },
+        "(1)",
+        {
+          "id": "7",
+          "A": " ☐",
+          "B": "",
+          "C": "",
+          "D": ""
+        },
+        " Only SI units and those units recognized for use with the SI are used to express the values of quantities. Equivalent values in other units are given in parentheses following values in acceptable units ",
+        {
+          "id": "8",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        "only",
+        {
+          "id": "9",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        " when deemed necessary for the intended audience. (See Chapter 2.)\n\n"
+      ]
+    },
+    {
+      "pid": "P012",
+      "lines": {
+        "A": [
+          15,
+          16
+        ],
+        "B": [
+          15,
+          16
+        ],
+        "C": [
+          15,
+          16
+        ],
+        "D": [
+          19,
+          20
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1,
+        "C": 1,
+        "D": 1
+      },
+      "similarity": 0.992481,
+      "weight": 1572.18,
+      "review": [],
+      "parts": [
+        {
+          "id": "10",
+          "A": "",
+          "B": "- ",
+          "C": "- ",
+          "D": "- "
+        },
+        "(2)",
+        {
+          "id": "11",
+          "A": " ☐",
+          "B": "",
+          "C": "",
+          "D": ""
+        },
+        " Abbreviations such as sec (for either s or second), cc (for either cm³ or cubic centimeter), or mps (for either m/s or meter per second), are avoided and only standard unit symbols, SI prefix symbols, unit names, and SI prefix names are used. (See Sec. 6.1.8.)\n\n"
+      ]
+    },
+    {
+      "pid": "P013",
+      "lines": {
+        "A": [
+          17,
+          18
+        ],
+        "B": [
+          17,
+          18
+        ],
+        "C": [
+          17,
+          18
+        ],
+        "D": [
+          21,
+          22
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1,
+        "C": 1,
+        "D": 1
+      },
+      "similarity": 0.933437,
+      "weight": 2313.681,
+      "review": [],
+      "parts": [
+        {
+          "id": "12",
+          "A": "",
+          "B": "- ",
+          "C": "- ",
+          "D": "- "
+        },
+        "(3)",
+        {
+          "id": "13",
+          "A": " ☐",
+          "B": "",
+          "C": "",
+          "D": ""
+        },
+        " The combinations of letters “ppm,” “ppb,” and “ppt,” and the terms part per million, part per billion, and part per trillion, and the like, are not used to express the values of quantities. The following forms, for example, are used instead: 2.0 µL/L or 2.0 × 10",
+        {
+          "id": "14",
+          "A": "⁻⁶",
+          "B": "<sup>–6</sup>",
+          "C": "⁻⁶",
+          "D": "⁻⁶"
+        },
+        " ",
+        {
+          "id": "15",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        "V",
+        {
+          "id": "16",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        {
+          "id": "17",
+          "A": "",
+          "B": " ",
+          "C": " ",
+          "D": ""
+        },
+        ", 4.3 nm/m or 4.3 × 10",
+        {
+          "id": "18",
+          "A": "⁻⁹",
+          "B": "<sup>–9</sup>",
+          "C": "⁻⁹",
+          "D": "⁻⁹"
+        },
+        " ",
+        {
+          "id": "19",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        "l",
+        {
+          "id": "20",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        {
+          "id": "21",
+          "A": "",
+          "B": " ",
+          "C": " ",
+          "D": ""
+        },
+        ", 7 ps/s or 7 × 10",
+        {
+          "id": "22",
+          "A": "⁻¹²",
+          "B": "<sup>−12</sup>",
+          "C": "⁻¹²",
+          "D": "⁻¹²"
+        },
+        " ",
+        {
+          "id": "23",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        "t",
+        {
+          "id": "24",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        {
+          "id": "25",
+          "A": "",
+          "B": " ",
+          "C": " ",
+          "D": ""
+        },
+        ", where ",
+        {
+          "id": "26",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        "V",
+        {
+          "id": "27",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        {
+          "id": "28",
+          "A": "",
+          "B": " ",
+          "C": " ",
+          "D": ""
+        },
+        ", ",
+        {
+          "id": "29",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        "l",
+        {
+          "id": "30",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        {
+          "id": "31",
+          "A": "",
+          "B": " ",
+          "C": " ",
+          "D": ""
+        },
+        ", and ",
+        {
+          "id": "32",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        "t",
+        {
+          "id": "33",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        " are, respectively, the quantity symbols for volume, length, and time. ",
+        {
+          "id": "34",
+          "A": "",
+          "B": "",
+          "C": " ",
+          "D": ""
+        },
+        "(See Sec. 7.10.3.)\n\n"
+      ]
+    },
+    {
+      "pid": "P014",
+      "lines": {
+        "A": [
+          19,
+          20
+        ],
+        "B": [
+          19,
+          20
+        ],
+        "C": [
+          19,
+          20
+        ],
+        "D": [
+          23,
+          24
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1,
+        "C": 1,
+        "D": 1
+      },
+      "similarity": 0.988764,
+      "weight": 1044.27,
+      "review": [],
+      "parts": [
+        {
+          "id": "35",
+          "A": "",
+          "B": "- ",
+          "C": "- ",
+          "D": "- "
+        },
+        "(4)",
+        {
+          "id": "36",
+          "A": " ☐",
+          "B": "",
+          "C": "",
+          "D": ""
+        },
+        " Unit symbols (or names) are not modified by the addition of subscripts or other information. The following forms, for example, are used instead. ",
+        {
+          "id": "37",
+          "A": "",
+          "B": "",
+          "C": " ",
+          "D": ""
+        },
+        "(See Secs. 7.4 and 7.10.2.)\n\n"
+      ]
+    },
+    {
+      "pid": "P015",
+      "lines": {
+        "A": [
+          21,
+          23
+        ],
+        "B": [
+          21,
+          22
+        ],
+        "C": [
+          21,
+          22
+        ],
+        "D": [
+          25,
+          26
+        ]
+      },
+      "line_counts": {
+        "A": 2,
+        "B": 1,
+        "C": 1,
+        "D": 1
+      },
+      "similarity": 0.883155,
+      "weight": 539.963,
+      "review": [
+        "Pair A/C: similarity 0.773 below review threshold 0.850",
+        "Pair A/B: similarity 0.773 below review threshold 0.850",
+        "Pair A/D: similarity 0.786 below review threshold 0.850"
+      ],
+      "parts": [
+        {
+          "id": "38",
+          "A": "",
+          "B": "  ",
+          "C": "",
+          "D": ""
+        },
+        {
+          "id": "39",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        "V",
+        {
+          "id": "40",
+          "A": "*ₘₐₓ",
+          "B": "_ max",
+          "C": "_ max",
+          "D": "_ max"
+        },
+        " = 1000 V ",
+        {
+          "id": "41",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        "but not",
+        {
+          "id": "42",
+          "A": "*",
+          "B": "_ ",
+          "C": "_ ",
+          "D": "_ "
+        },
+        ": ",
+        {
+          "id": "43",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        "V",
+        {
+          "id": "44",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        " = 1000 ",
+        {
+          "id": "45",
+          "A": "*",
+          "B": "",
+          "C": "",
+          "D": ""
+        },
+        "V",
+        {
+          "id": "46",
+          "A": "*ₘₐₓ\n",
+          "B": "max ",
+          "C": "max ",
+          "D": "max "
+        },
+        "a mass fraction of 10 % ",
+        {
+          "id": "47",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        "but not",
+        {
+          "id": "48",
+          "A": "*",
+          "B": "_ ",
+          "C": "_ ",
+          "D": "_ "
+        },
+        ": ",
+        {
+          "id": "49",
+          "A": "",
+          "B": "",
+          "C": "  ",
+          "D": ""
+        },
+        "10 % (",
+        {
+          "id": "50",
+          "A": "",
+          "B": " ",
+          "C": " ",
+          "D": ""
+        },
+        {
+          "id": "51",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        "m",
+        {
+          "id": "52",
+          "A": "*",
+          "B": "_ ",
+          "C": "_ ",
+          "D": "_ "
+        },
+        "/",
+        {
+          "id": "53",
+          "A": "*",
+          "B": " _",
+          "C": " _",
+          "D": " _"
+        },
+        "m",
+        {
+          "id": "54",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        {
+          "id": "55",
+          "A": "",
+          "B": " ",
+          "C": " ",
+          "D": ""
+        },
+        ") or 10 % (by weight)\n\n"
+      ]
+    },
+    {
+      "pid": "P016",
+      "lines": {
+        "A": [
+          24,
+          25
+        ],
+        "B": [
+          23,
+          24
+        ],
+        "C": [
+          23,
+          24
+        ],
+        "D": [
+          27,
+          28
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1,
+        "C": 1,
+        "D": 1
+      },
+      "similarity": 0.93232,
+      "weight": 1729.563,
+      "review": [],
+      "parts": [
+        {
+          "id": "56",
+          "A": "",
+          "B": "- ",
+          "C": "- ",
+          "D": "- "
+        },
+        "(5)",
+        {
+          "id": "57",
+          "A": " ☐",
+          "B": "",
+          "C": "",
+          "D": ""
+        },
+        " Statements such as “the length ",
+        {
+          "id": "58",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        "l",
+        {
+          "id": "59",
+          "A": "*₁",
+          "B": "_ 1",
+          "C": "_ 1",
+          "D": "_ 1"
+        },
+        " exceeds the length ",
+        {
+          "id": "60",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        "l",
+        {
+          "id": "61",
+          "A": "*₂",
+          "B": "_ 2",
+          "C": "_ 2",
+          "D": "_ 2"
+        },
+        " by 0.2 %” are avoided because it is recognized that the symbol % represents simply the number 0.01. Instead, forms such as **“",
+        {
+          "id": "62",
+          "A": "**",
+          "B": "**",
+          "C": "",
+          "D": ""
+        },
+        " ",
+        {
+          "id": "63",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        "l",
+        {
+          "id": "64",
+          "A": "*₁",
+          "B": "_ 1",
+          "C": "_ 1",
+          "D": "_ 1"
+        },
+        " = ",
+        {
+          "id": "65",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        "l",
+        {
+          "id": "66",
+          "A": "*₂",
+          "B": "_ 2",
+          "C": "_ 2",
+          "D": "_ 2"
+        },
+        " (1 + 0.2 %)”",
+        {
+          "id": "67",
+          "A": "",
+          "B": "",
+          "C": "",
+          "D": "**"
+        },
+        " or “",
+        {
+          "id": "68",
+          "A": "",
+          "B": " _",
+          "C": " _",
+          "D": " _"
+        },
+        "Δ",
+        {
+          "id": "69",
+          "A": "",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        " = 0.2 %” are used, where ",
+        {
+          "id": "70",
+          "A": "",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        "Δ",
+        {
+          "id": "71",
+          "A": "",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        " is defined by the relation ",
+        {
+          "id": "72",
+          "A": "",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        "Δ",
+        {
+          "id": "73",
+          "A": "",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        " = (",
+        {
+          "id": "74",
+          "A": "*",
+          "B": " _",
+          "C": " _",
+          "D": " _"
+        },
+        "l",
+        {
+          "id": "75",
+          "A": "*₁",
+          "B": "_ 1",
+          "C": "_ 1",
+          "D": "_ 1"
+        },
+        " − ",
+        {
+          "id": "76",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        "l",
+        {
+          "id": "77",
+          "A": "*₂",
+          "B": "_ 2",
+          "C": "_ 2",
+          "D": "_ 2"
+        },
+        ")/",
+        {
+          "id": "78",
+          "A": "*",
+          "B": " _",
+          "C": " _",
+          "D": " _"
+        },
+        "l",
+        {
+          "id": "79",
+          "A": "*₂",
+          "B": "_ 2",
+          "C": "_ 2",
+          "D": "_ 2"
+        },
+        ". ",
+        {
+          "id": "80",
+          "A": "",
+          "B": "",
+          "C": " ",
+          "D": ""
+        },
+        "(See Sec. 7.10.2.)\n\n"
+      ]
+    },
+    {
+      "pid": "P017",
+      "lines": {
+        "A": [
+          26,
+          27
+        ],
+        "B": [
+          25,
+          26
+        ],
+        "C": [
+          25,
+          26
+        ],
+        "D": [
+          29,
+          30
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1,
+        "C": 1,
+        "D": 1
+      },
+      "similarity": 0.986486,
+      "weight": 1080.405,
+      "review": [],
+      "parts": [
+        {
+          "id": "81",
+          "A": "",
+          "B": "- ",
+          "C": "- ",
+          "D": "- "
+        },
+        "(6)",
+        {
+          "id": "82",
+          "A": " ☐",
+          "B": "",
+          "C": "",
+          "D": ""
+        },
+        " Information is not mixed with unit symbols (or names). For example, the form “the water content is 20 mL/kg” is used and not “20 mL H",
+        {
+          "id": "83",
+          "A": "₂",
+          "B": "2",
+          "C": "2",
+          "D": "2"
+        },
+        "O/kg” or “20 mL of water/kg.” (See Sec. 7.5.)\n\n"
+      ]
+    },
+    {
+      "pid": "P018",
+      "lines": {
+        "A": [
+          28,
+          29
+        ],
+        "B": [
+          27,
+          28
+        ],
+        "C": [
+          27,
+          28
+        ],
+        "D": [
+          31,
+          32
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1,
+        "C": 1,
+        "D": 1
+      },
+      "similarity": 0.989691,
+      "weight": 1140.247,
+      "review": [],
+      "parts": [
+        {
+          "id": "84",
+          "A": "",
+          "B": "- ",
+          "C": "- ",
+          "D": "- "
+        },
+        "(7)",
+        {
+          "id": "85",
+          "A": " ☐",
+          "B": "",
+          "C": "",
+          "D": ""
+        },
+        " It is clear to which unit symbol a numerical value belongs and which mathematical operation applies to the value of a quantity because forms such as the following are used. (See Sec. 7.7.)\n\n"
+      ]
+    },
+    {
+      "pid": "P019",
+      "lines": {
+        "A": [
+          30,
+          30
+        ],
+        "B": [
+          29,
+          29
+        ],
+        "C": null,
+        "D": [
+          33,
+          33
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1,
+        "C": 0,
+        "D": 1
+      },
+      "similarity": 0.944444,
+      "weight": 94.819,
+      "review": [],
+      "parts": [
+        {
+          "id": "87",
+          "A": "",
+          "B": "  ",
+          "C": null,
+          "D": ""
+        },
+        "35 cm × 48 cm ",
+        {
+          "id": "88",
+          "A": "*",
+          "B": "_",
+          "C": null,
+          "D": "_"
+        },
+        "but not",
+        {
+          "id": "89",
+          "A": "*",
+          "B": "_ ",
+          "C": null,
+          "D": "_ "
+        },
+        ": 35 × 48 cm",
+        {
+          "id": "90",
+          "A": "",
+          "B": "  ",
+          "C": null,
+          "D": "  "
+        },
+        "\n"
+      ]
+    },
+    {
+      "pid": "P020",
+      "lines": {
+        "A": [
+          31,
+          31
+        ],
+        "B": [
+          30,
+          30
+        ],
+        "C": null,
+        "D": [
+          34,
+          34
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1,
+        "C": 0,
+        "D": 1
+      },
+      "similarity": 0.972973,
+      "weight": 208.402,
+      "review": [],
+      "parts": [
+        {
+          "id": "92",
+          "A": "",
+          "B": "  ",
+          "C": null,
+          "D": ""
+        },
+        "1 MHz to 10 MHz or (1 to 10) MHz ",
+        {
+          "id": "93",
+          "A": "*",
+          "B": "_",
+          "C": null,
+          "D": "_"
+        },
+        "but not",
+        {
+          "id": "94",
+          "A": "*",
+          "B": "_ ",
+          "C": null,
+          "D": "_ "
+        },
+        ": 1 MHz – 10 MHz or 1 to 10 MHz",
+        {
+          "id": "95",
+          "A": "",
+          "B": "  ",
+          "C": null,
+          "D": "  "
+        },
+        "\n"
+      ]
+    },
+    {
+      "pid": "P021",
+      "lines": {
+        "A": [
+          32,
+          32
+        ],
+        "B": [
+          31,
+          31
+        ],
+        "C": null,
+        "D": [
+          35,
+          35
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1,
+        "C": 0,
+        "D": 1
+      },
+      "similarity": 0.916667,
+      "weight": 180.066,
+      "review": [],
+      "parts": [
+        {
+          "id": "97",
+          "A": "",
+          "B": "  ",
+          "C": null,
+          "D": ""
+        },
+        "20 ",
+        {
+          "id": "98",
+          "A": "°",
+          "B": "°",
+          "C": null,
+          "D": "º"
+        },
+        "C to 30 ",
+        {
+          "id": "99",
+          "A": "°",
+          "B": "°",
+          "C": null,
+          "D": "º"
+        },
+        "C or (20 to 30) ",
+        {
+          "id": "100",
+          "A": "°",
+          "B": "°",
+          "C": null,
+          "D": "º"
+        },
+        "C ",
+        {
+          "id": "101",
+          "A": "*",
+          "B": "_",
+          "C": null,
+          "D": "_"
+        },
+        "but not",
+        {
+          "id": "102",
+          "A": "*",
+          "B": "_ ",
+          "C": null,
+          "D": "_ "
+        },
+        ": 20 ",
+        {
+          "id": "103",
+          "A": "°",
+          "B": "°",
+          "C": null,
+          "D": "º"
+        },
+        "C – 30 ",
+        {
+          "id": "104",
+          "A": "°",
+          "B": "°",
+          "C": null,
+          "D": "º"
+        },
+        "C or 20 to 30 ",
+        {
+          "id": "105",
+          "A": "°",
+          "B": "°",
+          "C": null,
+          "D": "º"
+        },
+        "C",
+        {
+          "id": "106",
+          "A": "",
+          "B": "  ",
+          "C": null,
+          "D": "  "
+        },
+        "\n"
+      ]
+    },
+    {
+      "pid": "P022",
+      "lines": {
+        "A": [
+          33,
+          33
+        ],
+        "B": [
+          32,
+          32
+        ],
+        "C": null,
+        "D": [
+          36,
+          36
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1,
+        "C": 0,
+        "D": 1
+      },
+      "similarity": 0.958333,
+      "weight": 130.617,
+      "review": [],
+      "parts": [
+        {
+          "id": "108",
+          "A": "",
+          "B": "  ",
+          "C": null,
+          "D": ""
+        },
+        "123 g ± 2 g or (123 ± 2) g ",
+        {
+          "id": "109",
+          "A": "*",
+          "B": "_",
+          "C": null,
+          "D": "_"
+        },
+        "but not",
+        {
+          "id": "110",
+          "A": "*",
+          "B": "_ ",
+          "C": null,
+          "D": "_ "
+        },
+        ": 123 ± 2 g",
+        {
+          "id": "111",
+          "A": "",
+          "B": "  ",
+          "C": null,
+          "D": "  "
+        },
+        "\n"
+      ]
+    },
+    {
+      "pid": "P023",
+      "lines": {
+        "A": [
+          34,
+          34
+        ],
+        "B": [
+          33,
+          33
+        ],
+        "C": null,
+        "D": [
+          37,
+          37
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1,
+        "C": 0,
+        "D": 1
+      },
+      "similarity": 0.955556,
+      "weight": 121.658,
+      "review": [],
+      "parts": [
+        {
+          "id": "113",
+          "A": "",
+          "B": "  ",
+          "C": null,
+          "D": ""
+        },
+        "70 % ± 5 % or (70 ± 5) % ",
+        {
+          "id": "114",
+          "A": "*",
+          "B": "_",
+          "C": null,
+          "D": "_"
+        },
+        "but not",
+        {
+          "id": "115",
+          "A": "*",
+          "B": "_ ",
+          "C": null,
+          "D": "_ "
+        },
+        ": 70 ± 5 %",
+        {
+          "id": "116",
+          "A": "",
+          "B": "  ",
+          "C": null,
+          "D": "  "
+        },
+        "\n"
+      ]
+    },
+    {
+      "pid": "P024",
+      "lines": {
+        "A": [
+          35,
+          36
+        ],
+        "B": [
+          34,
+          35
+        ],
+        "C": null,
+        "D": [
+          38,
+          39
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1,
+        "C": 0,
+        "D": 1
+      },
+      "similarity": 0.973333,
+      "weight": 211.397,
+      "review": [],
+      "parts": [
+        {
+          "id": "118",
+          "A": "",
+          "B": "  ",
+          "C": null,
+          "D": ""
+        },
+        "240 × (1 ± 10 %) V ",
+        {
+          "id": "119",
+          "A": "*",
+          "B": "_",
+          "C": null,
+          "D": "_"
+        },
+        "but not",
+        {
+          "id": "120",
+          "A": "*",
+          "B": "_ ",
+          "C": null,
+          "D": "_ "
+        },
+        ": 240 V ± 10 % (one cannot add 240 V and 10 %)\n\n"
+      ]
+    },
+    {
+      "pid": "P025",
+      "lines": {
+        "A": [
+          37,
+          37
+        ],
+        "B": [
+          36,
+          37
+        ],
+        "C": [
+          31,
+          31
+        ],
+        "D": [
+          40,
+          40
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1,
+        "C": 1,
+        "D": 1
+      },
+      "similarity": 0.932425,
+      "weight": 1756.026,
+      "review": [],
+      "parts": [
+        {
+          "id": "121",
+          "A": "",
+          "B": "- ",
+          "C": "- ",
+          "D": "- "
+        },
+        "(8)",
+        {
+          "id": "122",
+          "A": " ☐",
+          "B": "",
+          "C": "",
+          "D": ""
+        },
+        " Unit symbols and unit names are not mixed and mathematical operations are not applied to unit names. For example, only forms such as kg/m³",
+        {
+          "id": "123",
+          "A": "",
+          "B": " ",
+          "C": " ",
+          "D": ""
+        },
+        ", kg · m",
+        {
+          "id": "124",
+          "A": "⁻³",
+          "B": "<sup>−3</sup>",
+          "C": "⁻³",
+          "D": "⁻³"
+        },
+        {
+          "id": "125",
+          "A": "",
+          "B": " ",
+          "C": " ",
+          "D": ""
+        },
+        ", or kilogram per cubic meter are used and ",
+        {
+          "id": "126",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        "not",
+        {
+          "id": "127",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        " forms such as kilogram/m³",
+        {
+          "id": "128",
+          "A": "",
+          "B": " ",
+          "C": " ",
+          "D": ""
+        },
+        ", kg/cubic meter, kilogram/cubic meter, kg per m",
+        {
+          "id": "129",
+          "A": "³",
+          "B": "<sup>3</sup>",
+          "C": "³",
+          "D": "³"
+        },
+        {
+          "id": "130",
+          "A": "",
+          "B": " ",
+          "C": " ",
+          "D": ""
+        },
+        ", or kilogram per meter",
+        {
+          "id": "131",
+          "A": "³",
+          "B": "<sup>3</sup>",
+          "C": "³",
+          "D": "³"
+        },
+        {
+          "id": "132",
+          "A": "",
+          "B": " ",
+          "C": " ",
+          "D": ""
+        },
+        ". (See Secs. 6.1.7, 9.5, and 9.8.)\n",
+        {
+          "id": "133",
+          "A": "",
+          "B": "\n",
+          "C": "",
+          "D": ""
+        }
+      ]
+    },
+    {
+      "pid": "P026",
+      "lines": {
+        "A": null,
+        "B": [
+          38,
+          38
+        ],
+        "C": null,
+        "D": null
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 1,
+        "C": 0,
+        "D": 0
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "134",
+          "A": "",
+          "B": "v\n",
+          "C": "",
+          "D": ""
+        }
+      ]
+    },
+    {
+      "pid": "P027",
+      "lines": {
+        "A": null,
+        "B": null,
+        "C": null,
+        "D": [
+          41,
+          42
+        ]
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 1
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "135",
+          "A": "",
+          "B": "",
+          "C": "",
+          "D": "<think>\n\n"
+        }
+      ]
+    },
+    {
+      "pid": "P028",
+      "lines": {
+        "A": null,
+        "B": null,
+        "C": null,
+        "D": [
+          43,
+          44
+        ]
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 1
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "136",
+          "A": "",
+          "B": "",
+          "C": "",
+          "D": "</think>\n\n"
+        }
+      ]
+    },
+    {
+      "pid": "P029",
+      "lines": {
+        "A": [
+          38,
+          39
+        ],
+        "B": [
+          39,
+          40
+        ],
+        "C": [
+          32,
+          33
+        ],
+        "D": [
+          45,
+          46
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1,
+        "C": 1,
+        "D": 1
+      },
+      "similarity": 1.0,
+      "weight": 366.0,
+      "review": [
+        "Pair A/C: Alternative C physical lines 7-8: similarity 1.000, weight 61.00",
+        "Pair A/C: Alternative A physical lines 7-8: similarity 1.000, weight 61.00",
+        "Pair A/B: Alternative B physical lines 7-8: similarity 1.000, weight 61.00",
+        "Pair A/B: Alternative A physical lines 7-8: similarity 1.000, weight 61.00",
+        "Pair A/D: Alternative D physical lines 11-12: similarity 1.000, weight 61.00",
+        "Pair A/D: Alternative A physical lines 7-8: similarity 1.000, weight 61.00",
+        "Pair C/B: Alternative B physical lines 7-8: similarity 1.000, weight 61.00",
+        "Pair C/B: Alternative C physical lines 7-8: similarity 1.000, weight 61.00",
+        "Pair C/D: Alternative D physical lines 11-12: similarity 1.000, weight 61.00",
+        "Pair C/D: Alternative C physical lines 7-8: similarity 1.000, weight 61.00",
+        "Pair B/D: Alternative D physical lines 11-12: similarity 1.000, weight 61.00",
+        "Pair B/D: Alternative B physical lines 7-8: similarity 1.000, weight 61.00"
+      ],
+      "parts": [
+        "# Guide for the Use of the International System of Units (SI)\n\n"
+      ]
+    },
+    {
+      "pid": "P030",
+      "lines": {
+        "A": null,
+        "B": null,
+        "C": [
+          34,
+          35
+        ],
+        "D": [
+          47,
+          48
+        ]
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 0,
+        "C": 1,
+        "D": 1
+      },
+      "similarity": 1.0,
+      "weight": 63.0,
+      "review": [],
+      "parts": [
+        "**Guide for the Use of the International System of Units (SI)**\n\n"
+      ]
+    },
+    {
+      "pid": "P031",
+      "lines": {
+        "A": [
+          40,
+          41
+        ],
+        "B": [
+          41,
+          42
+        ],
+        "C": [
+          36,
+          37
+        ],
+        "D": [
+          49,
+          50
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1,
+        "C": 1,
+        "D": 1
+      },
+      "similarity": 0.981912,
+      "weight": 740.526,
+      "review": [],
+      "parts": [
+        {
+          "id": "138",
+          "A": "",
+          "B": "- ",
+          "C": "",
+          "D": "- "
+        },
+        "(9)",
+        {
+          "id": "139",
+          "A": " □",
+          "B": "",
+          "C": "",
+          "D": ""
+        },
+        " Values of quantities are expressed in acceptable units using Arabic numerals and the symbols for the units. (See Sec. 7.6.)\n\n"
+      ]
+    },
+    {
+      "pid": "P032",
+      "lines": {
+        "A": [
+          42,
+          42
+        ],
+        "B": null,
+        "C": null,
+        "D": null
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 0,
+        "C": 0,
+        "D": 0
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "140",
+          "A": "| | | |\n",
+          "B": "",
+          "C": "",
+          "D": ""
+        }
+      ]
+    },
+    {
+      "pid": "P033",
+      "lines": {
+        "A": null,
+        "B": null,
+        "C": [
+          38,
+          38
+        ],
+        "D": null
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 0,
+        "C": 1,
+        "D": 0
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "141",
+          "A": "",
+          "B": "",
+          "C": "| | but not: | |\n",
+          "D": ""
+        }
+      ]
+    },
+    {
+      "pid": "P034",
+      "lines": {
+        "A": [
+          43,
+          43
+        ],
+        "B": null,
+        "C": [
+          39,
+          39
+        ],
+        "D": null
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 0,
+        "C": 1,
+        "D": 0
+      },
+      "similarity": 1.0,
+      "weight": 13.0,
+      "review": [],
+      "parts": [
+        "|---|---|---|\n"
+      ]
+    },
+    {
+      "pid": "P035",
+      "lines": {
+        "A": [
+          44,
+          44
+        ],
+        "B": null,
+        "C": [
+          40,
+          40
+        ],
+        "D": [
+          51,
+          51
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 0,
+        "C": 1,
+        "D": 1
+      },
+      "similarity": 0.853107,
+      "weight": 119.787,
+      "review": [
+        "Pair A/C: similarity 0.780 below review threshold 0.850",
+        "Pair C/D: similarity 0.780 below review threshold 0.850"
+      ],
+      "parts": [
+        "| m = 5 kg",
+        {
+          "id": "144",
+          "A": " | but not:",
+          "B": null,
+          "C": "",
+          "D": " | but not:"
+        },
+        " | m = five kilograms or m = five kg |",
+        {
+          "id": "145",
+          "A": "",
+          "B": null,
+          "C": " |",
+          "D": ""
+        },
+        "\n"
+      ]
+    },
+    {
+      "pid": "P036",
+      "lines": {
+        "A": null,
+        "B": null,
+        "C": null,
+        "D": [
+          52,
+          52
+        ]
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 1
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "146",
+          "A": "",
+          "B": "",
+          "C": "",
+          "D": "| :--- | :--- | :--- |\n"
+        }
+      ]
+    },
+    {
+      "pid": "P037",
+      "lines": {
+        "A": [
+          45,
+          46
+        ],
+        "B": null,
+        "C": [
+          41,
+          42
+        ],
+        "D": [
+          53,
+          54
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 0,
+        "C": 1,
+        "D": 1
+      },
+      "similarity": 0.866667,
+      "weight": 136.68,
+      "review": [
+        "Pair A/C: similarity 0.800 below review threshold 0.850",
+        "Pair C/D: similarity 0.800 below review threshold 0.850"
+      ],
+      "parts": [
+        "| the current was 15 A",
+        {
+          "id": "148",
+          "A": " | but not:",
+          "B": null,
+          "C": "",
+          "D": " | but not:"
+        },
+        " | the current was 15 amperes. |",
+        {
+          "id": "149",
+          "A": "",
+          "B": null,
+          "C": " |",
+          "D": ""
+        },
+        "\n\n"
+      ]
+    },
+    {
+      "pid": "P038",
+      "lines": {
+        "A": [
+          47,
+          51
+        ],
+        "B": [
+          56,
+          57
+        ],
+        "C": [
+          43,
+          47
+        ],
+        "D": [
+          55,
+          56
+        ]
+      },
+      "line_counts": {
+        "A": 3,
+        "B": 1,
+        "C": 3,
+        "D": 1
+      },
+      "similarity": 0.963983,
+      "weight": 1515.028,
+      "review": [],
+      "parts": [
+        {
+          "id": "150",
+          "A": "",
+          "B": "- ",
+          "C": "",
+          "D": "- "
+        },
+        "(10)",
+        {
+          "id": "151",
+          "A": " □",
+          "B": "",
+          "C": "",
+          "D": ""
+        },
+        " There is a space between the numerical value and unit symbol, even when the value is used as an adjective, except in the case of superscript units for plane angle. (See Sec. 7.2.)",
+        {
+          "id": "152",
+          "A": "\n\n",
+          "B": " ",
+          "C": "\n\n",
+          "D": " "
+        },
+        "a 25 kg sphere ",
+        {
+          "id": "153",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        "but not",
+        {
+          "id": "154",
+          "A": "*",
+          "B": "_ ",
+          "C": "_ ",
+          "D": "_ "
+        },
+        ": a 25-kg sphere",
+        {
+          "id": "155",
+          "A": "\nan angle of 2°3'4\" *but not*:",
+          "B": "",
+          "C": "",
+          "D": ""
+        },
+        {
+          "id": "156",
+          "A": " ",
+          "B": " ",
+          "C": "\n",
+          "D": " "
+        },
+        "an angle of 2",
+        {
+          "id": "157",
+          "A": " °",
+          "B": " º 3'4\" _but not:_ an angle of 2 º ",
+          "C": "°3'4\" _but not:_ an angle of 2°",
+          "D": " º 3'4\" _but not:_ an angle of 2 º "
+        },
+        "3",
+        {
+          "id": "158",
+          "A": " ",
+          "B": " ",
+          "C": "",
+          "D": " "
+        },
+        "'4",
+        {
+          "id": "159",
+          "A": " ",
+          "B": " ",
+          "C": "",
+          "D": " "
+        },
+        "\"\n\n"
+      ]
+    },
+    {
+      "pid": "P039",
+      "lines": {
+        "A": [
+          52,
+          53
+        ],
+        "B": [
+          58,
+          59
+        ],
+        "C": [
+          48,
+          49
+        ],
+        "D": [
+          57,
+          58
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1,
+        "C": 1,
+        "D": 1
+      },
+      "similarity": 0.985748,
+      "weight": 810.452,
+      "review": [],
+      "parts": [
+        {
+          "id": "160",
+          "A": "",
+          "B": "",
+          "C": "",
+          "D": "    - "
+        },
+        "If the spelled-out name of a unit is used, the normal rules of English are applied: ",
+        {
+          "id": "161",
+          "A": "“",
+          "B": "“",
+          "C": "\"",
+          "D": "“"
+        },
+        "a roll of 35-millimeter film.",
+        {
+          "id": "162",
+          "A": "”",
+          "B": "”",
+          "C": "\"",
+          "D": "”"
+        },
+        " (See Sec. 7.6, note 3.)",
+        {
+          "id": "163",
+          "A": "",
+          "B": "",
+          "C": "",
+          "D": " "
+        },
+        "\n\n"
+      ]
+    },
+    {
+      "pid": "P040",
+      "lines": {
+        "A": [
+          54,
+          55
+        ],
+        "B": [
+          60,
+          61
+        ],
+        "C": [
+          50,
+          51
+        ],
+        "D": [
+          59,
+          60
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1,
+        "C": 1,
+        "D": 1
+      },
+      "similarity": 0.993659,
+      "weight": 2174.185,
+      "review": [],
+      "parts": [
+        {
+          "id": "164",
+          "A": "",
+          "B": "- ",
+          "C": "",
+          "D": "- "
+        },
+        "(11)",
+        {
+          "id": "165",
+          "A": " □",
+          "B": "",
+          "C": "",
+          "D": ""
+        },
+        " The digits of numerical values having more than four digits on either side of the decimal marker are separated into groups of three using a thin, fixed space counting from both the left and right of the decimal marker. For example, 15 739.012 53 is highly preferred to 15739.01253. Commas are not used to separate digits into groups of three. (See Sec. 10.5.3.)",
+        {
+          "id": "166",
+          "A": "",
+          "B": "",
+          "C": "",
+          "D": " "
+        },
+        "\n\n"
+      ]
+    },
+    {
+      "pid": "P041",
+      "lines": {
+        "A": [
+          56,
+          57
+        ],
+        "B": [
+          62,
+          63
+        ],
+        "C": [
+          52,
+          53
+        ],
+        "D": [
+          61,
+          62
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1,
+        "C": 1,
+        "D": 1
+      },
+      "similarity": 0.993427,
+      "weight": 2096.191,
+      "review": [],
+      "parts": [
+        {
+          "id": "167",
+          "A": "",
+          "B": "- ",
+          "C": "",
+          "D": "- "
+        },
+        "(12)",
+        {
+          "id": "168",
+          "A": " □",
+          "B": "",
+          "C": "",
+          "D": ""
+        },
+        " Equations between quantities are used in preference to equations between numerical values, and symbols representing numerical values are different from symbols representing the corresponding quantities. When a numerical-value equation is used, it is properly written and the corresponding quantity equation is given where possible. (See Sec. 7.11.)",
+        {
+          "id": "169",
+          "A": "",
+          "B": "",
+          "C": "",
+          "D": " "
+        },
+        "\n\n"
+      ]
+    },
+    {
+      "pid": "P042",
+      "lines": {
+        "A": [
+          58,
+          59
+        ],
+        "B": [
+          64,
+          65
+        ],
+        "C": [
+          54,
+          55
+        ],
+        "D": [
+          63,
+          64
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1,
+        "C": 1,
+        "D": 1
+      },
+      "similarity": 0.95422,
+      "weight": 3302.255,
+      "review": [],
+      "parts": [
+        {
+          "id": "170",
+          "A": "",
+          "B": "- ",
+          "C": "",
+          "D": "- "
+        },
+        "(13)",
+        {
+          "id": "171",
+          "A": " □",
+          "B": "",
+          "C": "",
+          "D": ""
+        },
+        " Standardized quantity symbols such as those given in Refs. [4] and [5] are used, for example, ",
+        {
+          "id": "172",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        "R",
+        {
+          "id": "173",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        " for resistance and ",
+        {
+          "id": "174",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        "A",
+        {
+          "id": "175",
+          "A": "*ᵣ",
+          "B": "_ r",
+          "C": "_r",
+          "D": "_ r"
+        },
+        " for relative atomic mass, and not words, acronyms, or ad hoc groups of letters. Similarly, standardized mathematical signs and symbols such as are given in Ref. [4: ISO 31-11] are used, for example, ",
+        {
+          "id": "176",
+          "A": "“",
+          "B": "“",
+          "C": "\"",
+          "D": "“"
+        },
+        "tan ",
+        {
+          "id": "177",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        "x",
+        {
+          "id": "178",
+          "A": "*”",
+          "B": "_ ”",
+          "C": "_\"",
+          "D": "_ ”"
+        },
+        " and not ",
+        {
+          "id": "179",
+          "A": "“",
+          "B": "“",
+          "C": "\"",
+          "D": "“"
+        },
+        "tg ",
+        {
+          "id": "180",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        "x",
+        {
+          "id": "181",
+          "A": "*",
+          "B": "_ ",
+          "C": "_",
+          "D": "_ "
+        },
+        ".",
+        {
+          "id": "182",
+          "A": "”",
+          "B": "”",
+          "C": "\"",
+          "D": "”"
+        },
+        " More specifically, the base of ",
+        {
+          "id": "183",
+          "A": "“",
+          "B": "“",
+          "C": "\"",
+          "D": "“"
+        },
+        "log",
+        {
+          "id": "184",
+          "A": "”",
+          "B": "”",
+          "C": "\"",
+          "D": "”"
+        },
+        " in equations is specified when required by writing log",
+        {
+          "id": "185",
+          "A": "ₐ*",
+          "B": " _a ",
+          "C": " _a ",
+          "D": " _a "
+        },
+        "x",
+        {
+          "id": "186",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        " (meaning log to the base ",
+        {
+          "id": "187",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        "a",
+        {
+          "id": "188",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        " of ",
+        {
+          "id": "189",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        "x",
+        {
+          "id": "190",
+          "A": "*",
+          "B": "_ ",
+          "C": "_",
+          "D": "_ "
+        },
+        "), lb",
+        {
+          "id": "191",
+          "A": "*",
+          "B": " _",
+          "C": " _",
+          "D": " _"
+        },
+        "x",
+        {
+          "id": "192",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        " (meaning log₂",
+        {
+          "id": "193",
+          "A": "*",
+          "B": " _",
+          "C": " _",
+          "D": " _"
+        },
+        "x",
+        {
+          "id": "194",
+          "A": "*",
+          "B": "_ ",
+          "C": "_",
+          "D": "_ "
+        },
+        "), ln",
+        {
+          "id": "195",
+          "A": "*",
+          "B": " _",
+          "C": " _",
+          "D": " _"
+        },
+        "x",
+        {
+          "id": "196",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        " (meaning logₑ",
+        {
+          "id": "197",
+          "A": "*",
+          "B": " _",
+          "C": " _",
+          "D": " _"
+        },
+        "x",
+        {
+          "id": "198",
+          "A": "*",
+          "B": "_ ",
+          "C": "_",
+          "D": "_ "
+        },
+        "), or lg",
+        {
+          "id": "199",
+          "A": "*",
+          "B": " _",
+          "C": " _",
+          "D": " _"
+        },
+        "x",
+        {
+          "id": "200",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        " (meaning log₁₀",
+        {
+          "id": "201",
+          "A": "*",
+          "B": " _",
+          "C": " _",
+          "D": " _"
+        },
+        "x",
+        {
+          "id": "202",
+          "A": "*",
+          "B": "_ ",
+          "C": "_",
+          "D": "_ "
+        },
+        "). (See Secs. 10.1.1 and 10.1.2.)",
+        {
+          "id": "203",
+          "A": "",
+          "B": "",
+          "C": "",
+          "D": " "
+        },
+        "\n\n"
+      ]
+    },
+    {
+      "pid": "P043",
+      "lines": {
+        "A": [
+          60,
+          61
+        ],
+        "B": [
+          66,
+          67
+        ],
+        "C": [
+          56,
+          57
+        ],
+        "D": [
+          65,
+          66
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1,
+        "C": 1,
+        "D": 1
+      },
+      "similarity": 0.988034,
+      "weight": 1136.348,
+      "review": [],
+      "parts": [
+        {
+          "id": "204",
+          "A": "",
+          "B": "- ",
+          "C": "",
+          "D": "- "
+        },
+        "(14)",
+        {
+          "id": "205",
+          "A": " □",
+          "B": "",
+          "C": "",
+          "D": ""
+        },
+        " Unit symbols are in roman type, and quantity symbols are in italic type with superscripts and subscripts in roman or italic type as appropriate. (See Sec. 10.2 and Secs. 10.2.1 to 10.2.4.)",
+        {
+          "id": "206",
+          "A": "",
+          "B": "",
+          "C": "",
+          "D": " "
+        },
+        "\n\n"
+      ]
+    },
+    {
+      "pid": "P044",
+      "lines": {
+        "A": [
+          62,
+          63
+        ],
+        "B": [
+          68,
+          69
+        ],
+        "C": [
+          58,
+          59
+        ],
+        "D": [
+          67,
+          68
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1,
+        "C": 1,
+        "D": 1
+      },
+      "similarity": 0.987966,
+      "weight": 1616.461,
+      "review": [],
+      "parts": [
+        {
+          "id": "207",
+          "A": "",
+          "B": "- ",
+          "C": "",
+          "D": "- "
+        },
+        "(15)",
+        {
+          "id": "208",
+          "A": " □",
+          "B": "",
+          "C": "",
+          "D": ""
+        },
+        " When the word ",
+        {
+          "id": "209",
+          "A": "“",
+          "B": "“",
+          "C": "\"",
+          "D": "“"
+        },
+        "weight",
+        {
+          "id": "210",
+          "A": "”",
+          "B": "”",
+          "C": "\"",
+          "D": "”"
+        },
+        " is used, the intended meaning is clear. (In science and technology, weight is a force, for which the SI unit is the newton; in commerce and everyday use, weight is usually a synonym for mass, for which the SI unit is the kilogram.) (See Sec. 8.3.)",
+        {
+          "id": "211",
+          "A": "",
+          "B": "",
+          "C": "",
+          "D": " "
+        },
+        "\n\n"
+      ]
+    },
+    {
+      "pid": "P045",
+      "lines": {
+        "A": [
+          64,
+          65
+        ],
+        "B": [
+          70,
+          71
+        ],
+        "C": [
+          60,
+          61
+        ],
+        "D": [
+          69,
+          70
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1,
+        "C": 1,
+        "D": 1
+      },
+      "similarity": 0.969697,
+      "weight": 801.472,
+      "review": [],
+      "parts": [
+        {
+          "id": "212",
+          "A": "",
+          "B": "- ",
+          "C": "",
+          "D": "- "
+        },
+        "(16)",
+        {
+          "id": "213",
+          "A": " □",
+          "B": "",
+          "C": "",
+          "D": ""
+        },
+        " A quotient quantity, for example, mass density, is written ",
+        {
+          "id": "214",
+          "A": "“",
+          "B": "“",
+          "C": "\"",
+          "D": "“"
+        },
+        "mass divided by volume",
+        {
+          "id": "215",
+          "A": "”",
+          "B": "”",
+          "C": "\"",
+          "D": "”"
+        },
+        " rather than ",
+        {
+          "id": "216",
+          "A": "“",
+          "B": "“",
+          "C": "\"",
+          "D": "“"
+        },
+        "mass per unit volume.",
+        {
+          "id": "217",
+          "A": "”",
+          "B": "”",
+          "C": "\"",
+          "D": "”"
+        },
+        " (See Sec. 7.12.)",
+        {
+          "id": "218",
+          "A": "",
+          "B": "",
+          "C": "",
+          "D": " "
+        },
+        "\n\n"
+      ]
+    },
+    {
+      "pid": "P046",
+      "lines": {
+        "A": [
+          66,
+          67
+        ],
+        "B": [
+          72,
+          73
+        ],
+        "C": [
+          62,
+          63
+        ],
+        "D": [
+          71,
+          72
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1,
+        "C": 1,
+        "D": 1
+      },
+      "similarity": 0.95216,
+      "weight": 1171.606,
+      "review": [],
+      "parts": [
+        {
+          "id": "219",
+          "A": "",
+          "B": "- ",
+          "C": "",
+          "D": "- "
+        },
+        "(17)",
+        {
+          "id": "220",
+          "A": " □",
+          "B": "",
+          "C": "",
+          "D": ""
+        },
+        " An object and any quantity describing the object are distinguished. (Note the difference between ",
+        {
+          "id": "221",
+          "A": "“",
+          "B": "“",
+          "C": "\"",
+          "D": "“"
+        },
+        "surface",
+        {
+          "id": "222",
+          "A": "”",
+          "B": "”",
+          "C": "\"",
+          "D": "”"
+        },
+        " and ",
+        {
+          "id": "223",
+          "A": "“",
+          "B": "“",
+          "C": "\"",
+          "D": "“"
+        },
+        "area,",
+        {
+          "id": "224",
+          "A": "”",
+          "B": "”",
+          "C": "\"",
+          "D": "”"
+        },
+        " ",
+        {
+          "id": "225",
+          "A": "“",
+          "B": "“",
+          "C": "\"",
+          "D": "“"
+        },
+        "body",
+        {
+          "id": "226",
+          "A": "”",
+          "B": "”",
+          "C": "\"",
+          "D": "”"
+        },
+        " and ",
+        {
+          "id": "227",
+          "A": "“",
+          "B": "“",
+          "C": "\"",
+          "D": "“"
+        },
+        "mass,",
+        {
+          "id": "228",
+          "A": "”",
+          "B": "”",
+          "C": "\"",
+          "D": "”"
+        },
+        " ",
+        {
+          "id": "229",
+          "A": "“",
+          "B": "“",
+          "C": "\"",
+          "D": "“"
+        },
+        "resistor",
+        {
+          "id": "230",
+          "A": "”",
+          "B": "”",
+          "C": "\"",
+          "D": "”"
+        },
+        " and ",
+        {
+          "id": "231",
+          "A": "“",
+          "B": "“",
+          "C": "\"",
+          "D": "“"
+        },
+        "resistance,",
+        {
+          "id": "232",
+          "A": "”",
+          "B": "”",
+          "C": "\"",
+          "D": "”"
+        },
+        " ",
+        {
+          "id": "233",
+          "A": "“",
+          "B": "“",
+          "C": "\"",
+          "D": "“"
+        },
+        "coil",
+        {
+          "id": "234",
+          "A": "”",
+          "B": "”",
+          "C": "\"",
+          "D": "”"
+        },
+        " and ",
+        {
+          "id": "235",
+          "A": "“",
+          "B": "“",
+          "C": "\"",
+          "D": "“"
+        },
+        "inductance.",
+        {
+          "id": "236",
+          "A": "”",
+          "B": "”",
+          "C": "\"",
+          "D": "”"
+        },
+        ") (See Sec. 7.13.)",
+        {
+          "id": "237",
+          "A": "",
+          "B": "",
+          "C": "",
+          "D": " "
+        },
+        "\n\n"
+      ]
+    },
+    {
+      "pid": "P047",
+      "lines": {
+        "A": [
+          68,
+          69
+        ],
+        "B": [
+          74,
+          75
+        ],
+        "C": [
+          64,
+          65
+        ],
+        "D": [
+          73,
+          74
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1,
+        "C": 1,
+        "D": 1
+      },
+      "similarity": 0.973684,
+      "weight": 3018.468,
+      "review": [],
+      "parts": [
+        {
+          "id": "238",
+          "A": "",
+          "B": "- ",
+          "C": "",
+          "D": "- "
+        },
+        "(18)",
+        {
+          "id": "239",
+          "A": " □",
+          "B": "",
+          "C": "",
+          "D": ""
+        },
+        " The obsolete term normality and the symbol ",
+        {
+          "id": "240",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        "N",
+        {
+          "id": "241",
+          "A": "*",
+          "B": "_ ",
+          "C": "_",
+          "D": "_ "
+        },
+        ", and the obsolete term molarity and the symbol ",
+        {
+          "id": "242",
+          "A": "*",
+          "B": "",
+          "C": "",
+          "D": ""
+        },
+        "M",
+        {
+          "id": "243",
+          "A": "*",
+          "B": "",
+          "C": "",
+          "D": ""
+        },
+        ", are not used, but the quantity amount-of-substance concentration of B (more commonly called concentration of B), and its symbol ",
+        {
+          "id": "244",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        "c",
+        {
+          "id": "245",
+          "A": "*ᵦ",
+          "B": "_ B",
+          "C": "_B",
+          "D": "_ B"
+        },
+        {
+          "id": "246",
+          "A": "",
+          "B": "",
+          "C": "_",
+          "D": ""
+        },
+        " and SI unit mol/m³ (or a related acceptable unit), are used instead. Similarly, the obsolete term molal and the symbol ",
+        {
+          "id": "247",
+          "A": "*",
+          "B": "",
+          "C": "",
+          "D": ""
+        },
+        "m",
+        {
+          "id": "248",
+          "A": "*",
+          "B": "",
+          "C": "",
+          "D": ""
+        },
+        " are not used, but the quantity molality of solute B, and its symbol ",
+        {
+          "id": "249",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        "b",
+        {
+          "id": "250",
+          "A": "*ᵦ",
+          "B": "_ B",
+          "C": "_B",
+          "D": "_ B"
+        },
+        {
+          "id": "251",
+          "A": "",
+          "B": "",
+          "C": "_",
+          "D": ""
+        },
+        " or ",
+        {
+          "id": "252",
+          "A": "*",
+          "B": "_",
+          "C": "_",
+          "D": "_"
+        },
+        "m",
+        {
+          "id": "253",
+          "A": "*ᵦ",
+          "B": "_ B",
+          "C": "_B",
+          "D": "_ B"
+        },
+        {
+          "id": "254",
+          "A": "",
+          "B": "",
+          "C": "_",
+          "D": ""
+        },
+        " and SI unit mol/kg (or a related SI unit), are used instead. (See Secs. 8.6.5 and 8.6.8.)",
+        {
+          "id": "255",
+          "A": "",
+          "B": "",
+          "C": "",
+          "D": " "
+        },
+        "\n\n"
+      ]
+    },
+    {
+      "pid": "P048",
+      "lines": {
+        "A": [
+          70,
+          70
+        ],
+        "B": [
+          76,
+          76
+        ],
+        "C": [
+          66,
+          66
+        ],
+        "D": [
+          75,
+          75
+        ]
+      },
+      "line_counts": {
+        "A": 1,
+        "B": 1,
+        "C": 1,
+        "D": 1
+      },
+      "similarity": 1.0,
+      "weight": 12.0,
+      "review": [],
+      "parts": [
+        "vi\n"
+      ]
+    },
+    {
+      "pid": "P049",
+      "lines": {
+        "A": null,
+        "B": null,
+        "C": [
+          29,
+          30
+        ],
+        "D": null
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 0,
+        "C": 1,
+        "D": 0
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "256",
+          "A": "",
+          "B": "",
+          "C": "35 cm × 48 cm _but not_ :  35 × 48 cm 1MHz to 10 MHz or (1 to 10) MHz _but not:_ 1 MHz – 10 MHz or 1 to 10 MHz 20 ºC to 30 ºC or (20 to 30) ºC _but not_ :   20 ºC – 30 ºC or 20 to 30 ºC 123 g ± 2 g or (123 ± 2) g _but not:_ 123 ± 2 g 70 % ± 5 % or (70 ± 5) % _but not_ :  70 ± 5 % 240 × (1 ± 10 %) V _but not_ :  240 V ± 10 % (one cannot add 240 V and 10 %)\n\n",
+          "D": ""
+        }
+      ]
+    },
+    {
+      "pid": "P050",
+      "lines": {
+        "A": null,
+        "B": [
+          43,
+          43
+        ],
+        "C": null,
+        "D": null
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 1,
+        "C": 0,
+        "D": 0
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "257",
+          "A": "",
+          "B": "<table>\n",
+          "C": "",
+          "D": ""
+        }
+      ]
+    },
+    {
+      "pid": "P051",
+      "lines": {
+        "A": null,
+        "B": [
+          44,
+          44
+        ],
+        "C": null,
+        "D": null
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 1,
+        "C": 0,
+        "D": 0
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "258",
+          "A": "",
+          "B": "<tr>\n",
+          "C": "",
+          "D": ""
+        }
+      ]
+    },
+    {
+      "pid": "P052",
+      "lines": {
+        "A": null,
+        "B": [
+          45,
+          45
+        ],
+        "C": null,
+        "D": null
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 1,
+        "C": 0,
+        "D": 0
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "259",
+          "A": "",
+          "B": "<th>m = 5 kg</th>\n",
+          "C": "",
+          "D": ""
+        }
+      ]
+    },
+    {
+      "pid": "P053",
+      "lines": {
+        "A": null,
+        "B": [
+          46,
+          46
+        ],
+        "C": null,
+        "D": null
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 1,
+        "C": 0,
+        "D": 0
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "260",
+          "A": "",
+          "B": "<th>but not:</th>\n",
+          "C": "",
+          "D": ""
+        }
+      ]
+    },
+    {
+      "pid": "P054",
+      "lines": {
+        "A": null,
+        "B": [
+          47,
+          47
+        ],
+        "C": null,
+        "D": null
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 1,
+        "C": 0,
+        "D": 0
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "261",
+          "A": "",
+          "B": "<th>m = five kilograms or m = five kg</th>\n",
+          "C": "",
+          "D": ""
+        }
+      ]
+    },
+    {
+      "pid": "P055",
+      "lines": {
+        "A": null,
+        "B": [
+          48,
+          48
+        ],
+        "C": null,
+        "D": null
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 1,
+        "C": 0,
+        "D": 0
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "262",
+          "A": "",
+          "B": "</tr>\n",
+          "C": "",
+          "D": ""
+        }
+      ]
+    },
+    {
+      "pid": "P056",
+      "lines": {
+        "A": null,
+        "B": [
+          49,
+          49
+        ],
+        "C": null,
+        "D": null
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 1,
+        "C": 0,
+        "D": 0
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "263",
+          "A": "",
+          "B": "<tr>\n",
+          "C": "",
+          "D": ""
+        }
+      ]
+    },
+    {
+      "pid": "P057",
+      "lines": {
+        "A": null,
+        "B": [
+          50,
+          50
+        ],
+        "C": null,
+        "D": null
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 1,
+        "C": 0,
+        "D": 0
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "264",
+          "A": "",
+          "B": "<td>the current was 15 A</td>\n",
+          "C": "",
+          "D": ""
+        }
+      ]
+    },
+    {
+      "pid": "P058",
+      "lines": {
+        "A": null,
+        "B": [
+          51,
+          51
+        ],
+        "C": null,
+        "D": null
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 1,
+        "C": 0,
+        "D": 0
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "265",
+          "A": "",
+          "B": "<th>but not:</th>\n",
+          "C": "",
+          "D": ""
+        }
+      ]
+    },
+    {
+      "pid": "P059",
+      "lines": {
+        "A": null,
+        "B": [
+          52,
+          52
+        ],
+        "C": null,
+        "D": null
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 1,
+        "C": 0,
+        "D": 0
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "266",
+          "A": "",
+          "B": "<td>the current was 15 amperes.</td>\n",
+          "C": "",
+          "D": ""
+        }
+      ]
+    },
+    {
+      "pid": "P060",
+      "lines": {
+        "A": null,
+        "B": [
+          53,
+          53
+        ],
+        "C": null,
+        "D": null
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 1,
+        "C": 0,
+        "D": 0
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "267",
+          "A": "",
+          "B": "</tr>\n",
+          "C": "",
+          "D": ""
+        }
+      ]
+    },
+    {
+      "pid": "P061",
+      "lines": {
+        "A": null,
+        "B": [
+          54,
+          55
+        ],
+        "C": null,
+        "D": null
+      },
+      "line_counts": {
+        "A": 0,
+        "B": 1,
+        "C": 0,
+        "D": 0
+      },
+      "similarity": null,
+      "weight": null,
+      "review": [],
+      "parts": [
+        {
+          "id": "268",
+          "A": "",
+          "B": "</table>\n\n",
+          "C": "",
+          "D": ""
+        }
+      ]
+    }
+  ],
+  "order": {
+    "A": [
+      "P001",
+      "P002",
+      "P003",
+      "P004",
+      "P005",
+      "P008",
+      "P009",
+      "P010",
+      "P011",
+      "P012",
+      "P013",
+      "P014",
+      "P015",
+      "P016",
+      "P017",
+      "P018",
+      "P019",
+      "P020",
+      "P021",
+      "P022",
+      "P023",
+      "P024",
+      "P025",
+      "P029",
+      "P031",
+      "P032",
+      "P034",
+      "P035",
+      "P037",
+      "P038",
+      "P039",
+      "P040",
+      "P041",
+      "P042",
+      "P043",
+      "P044",
+      "P045",
+      "P046",
+      "P047",
+      "P048"
+    ],
+    "B": [
+      "P001",
+      "P002",
+      "P003",
+      "P004",
+      "P005",
+      "P008",
+      "P009",
+      "P010",
+      "P011",
+      "P012",
+      "P013",
+      "P014",
+      "P015",
+      "P016",
+      "P017",
+      "P018",
+      "P019",
+      "P020",
+      "P021",
+      "P022",
+      "P023",
+      "P024",
+      "P025",
+      "P026",
+      "P029",
+      "P031",
+      "P050",
+      "P051",
+      "P052",
+      "P053",
+      "P054",
+      "P055",
+      "P056",
+      "P057",
+      "P058",
+      "P059",
+      "P060",
+      "P061",
+      "P038",
+      "P039",
+      "P040",
+      "P041",
+      "P042",
+      "P043",
+      "P044",
+      "P045",
+      "P046",
+      "P047",
+      "P048"
+    ],
+    "C": [
+      "P001",
+      "P002",
+      "P003",
+      "P004",
+      "P005",
+      "P008",
+      "P009",
+      "P010",
+      "P011",
+      "P012",
+      "P013",
+      "P014",
+      "P015",
+      "P016",
+      "P017",
+      "P018",
+      "P049",
+      "P025",
+      "P029",
+      "P030",
+      "P031",
+      "P033",
+      "P034",
+      "P035",
+      "P037",
+      "P038",
+      "P039",
+      "P040",
+      "P041",
+      "P042",
+      "P043",
+      "P044",
+      "P045",
+      "P046",
+      "P047",
+      "P048"
+    ],
+    "D": [
+      "P001",
+      "P002",
+      "P003",
+      "P004",
+      "P005",
+      "P006",
+      "P007",
+      "P008",
+      "P009",
+      "P010",
+      "P011",
+      "P012",
+      "P013",
+      "P014",
+      "P015",
+      "P016",
+      "P017",
+      "P018",
+      "P019",
+      "P020",
+      "P021",
+      "P022",
+      "P023",
+      "P024",
+      "P025",
+      "P027",
+      "P028",
+      "P029",
+      "P030",
+      "P031",
+      "P035",
+      "P036",
+      "P037",
+      "P038",
+      "P039",
+      "P040",
+      "P041",
+      "P042",
+      "P043",
+      "P044",
+      "P045",
+      "P046",
+      "P047",
+      "P048"
+    ]
+  },
+  "backbone": [
+    "P001",
+    "P002",
+    "P003",
+    "P004",
+    "P005",
+    "P008",
+    "P009",
+    "P010",
+    "P011",
+    "P012",
+    "P013",
+    "P014",
+    "P015",
+    "P016",
+    "P017",
+    "P018",
+    "P019",
+    "P020",
+    "P021",
+    "P022",
+    "P023",
+    "P024",
+    "P025",
+    "P029",
+    "P030",
+    "P031",
+    "P034",
+    "P035",
+    "P037",
+    "P038",
+    "P039",
+    "P040",
+    "P041",
+    "P042",
+    "P043",
+    "P044",
+    "P045",
+    "P046",
+    "P047",
+    "P048"
+  ],
+  "presence": [
+    {
+      "id": "86",
+      "passage": "P019",
+      "A": "present",
+      "B": "present",
+      "C": "absent",
+      "D": "present"
+    },
+    {
+      "id": "91",
+      "passage": "P020",
+      "A": "present",
+      "B": "present",
+      "C": "absent",
+      "D": "present"
+    },
+    {
+      "id": "96",
+      "passage": "P021",
+      "A": "present",
+      "B": "present",
+      "C": "absent",
+      "D": "present"
+    },
+    {
+      "id": "107",
+      "passage": "P022",
+      "A": "present",
+      "B": "present",
+      "C": "absent",
+      "D": "present"
+    },
+    {
+      "id": "112",
+      "passage": "P023",
+      "A": "present",
+      "B": "present",
+      "C": "absent",
+      "D": "present"
+    },
+    {
+      "id": "117",
+      "passage": "P024",
+      "A": "present",
+      "B": "present",
+      "C": "absent",
+      "D": "present"
+    },
+    {
+      "id": "137",
+      "passage": "P030",
+      "A": "absent",
+      "B": "absent",
+      "C": "present",
+      "D": "present"
+    },
+    {
+      "id": "142",
+      "passage": "P034",
+      "A": "present",
+      "B": "absent",
+      "C": "present",
+      "D": "absent"
+    },
+    {
+      "id": "143",
+      "passage": "P035",
+      "A": "present",
+      "B": "absent",
+      "C": "present",
+      "D": "present"
+    },
+    {
+      "id": "147",
+      "passage": "P037",
+      "A": "present",
+      "B": "absent",
+      "C": "present",
+      "D": "present"
+    }
+  ],
+  "moves": [],
+  "dependencies": [
+    {
+      "passage": "P009",
+      "ids": [
+        "4",
+        "5"
+      ]
+    },
+    {
+      "passage": "P016",
+      "ids": [
+        "70",
+        "71"
+      ]
+    },
+    {
+      "passage": "P016",
+      "ids": [
+        "72",
+        "73"
+      ]
+    },
+    {
+      "passage": "P047",
+      "ids": [
+        "242",
+        "243"
+      ]
+    },
+    {
+      "passage": "P047",
+      "ids": [
+        "247",
+        "248"
+      ]
+    }
+  ],
+  "rejected_links": [],
+  "presentation_side": "A",
+  "presentation_scores": {
+    "A": 0.0,
+    "B": 0.0,
+    "C": 0.0,
+    "D": 0.0
+  },
+  "groups": {},
+  "source_names": {
+    "A": "nist-gemma.txt",
+    "B": "nist-granite.txt",
+    "C": "nist-ornith.txt",
+    "D": "nist-quark.txt"
+  }
+}
