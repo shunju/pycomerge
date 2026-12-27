@@ -10,7 +10,15 @@ from .matching import Settings, segment_text
 from .model import (SCHEMA_VERSION, presentation_source, read_parts, read_text,
                     reconstruct, source_labels)
 
-MAGIC = "pycomerge 3"
+FORMAT_NAME = "pycomerge"
+HEADER_PREFIX = f"{FORMAT_NAME} "
+MAGIC = f"{HEADER_PREFIX}{SCHEMA_VERSION}"
+# First and latest released versions that read each schema. Update on release.
+SCHEMA_RELEASES = {
+    1: ("0.1.0", "0.1.0"),
+    2: ("0.2.0", "0.2.0"),
+    3: ("0.3.0", "0.3.0"),
+}
 ID = re.compile(r"[1-9][0-9]*(?:\.[1-9][0-9]*)?")
 PID = re.compile(r"P[0-9]{3,}")
 DECODER = json.JSONDecoder()
@@ -145,14 +153,39 @@ def parse_compact(text):
         raise ValueError(f"Invalid JSON in compact record: {exc.msg}") from exc
 
 
+def _require_supported_schema(version):
+    """Reject unsupported schemas with release guidance where available."""
+    if type(version) is not int or version < 1:
+        raise ValueError("Invalid comparison schema: expected a positive integer")
+    if version == SCHEMA_VERSION:
+        return
+    if version > SCHEMA_VERSION:
+        raise ValueError(
+            f"Unsupported comparison schema {version}: this {FORMAT_NAME} supports schema "
+            f"{SCHEMA_VERSION}. Upgrade {FORMAT_NAME} to read newer comparisons."
+        )
+    if version in SCHEMA_RELEASES:
+        first, latest = SCHEMA_RELEASES[version]
+        releases = first if first == latest else f"{first}–{latest}"
+        raise ValueError(
+            f"Unsupported comparison schema {version}: open it with {FORMAT_NAME} "
+            f"{releases}, or regenerate it from the original source files."
+        )
+    raise ValueError(f"Unsupported comparison schema {version}; this reader supports {SCHEMA_VERSION}")
+
+
 def _parse_compact(text):
     """Decode compact records and validate the assembled comparison."""
     lines=text.split("\n")
-    if len(lines)<6 or lines[0]!=MAGIC or not lines[1].startswith("META "):
-        raise ValueError("Not a schema 3 compact comparison")
+    header = lines[0].removeprefix(HEADER_PREFIX)
+    if not lines[0].startswith(HEADER_PREFIX) or not re.fullmatch(r"[1-9][0-9]*", header):
+        raise ValueError("Invalid compact comparison header")
+    _require_supported_schema(int(header))
+    if len(lines)<6 or not lines[1].startswith("META "):
+        raise ValueError("Missing or incomplete compact comparison metadata")
     model=json.loads(lines[1][5:])
-    if not isinstance(model,dict) or model.get("schema")!=SCHEMA_VERSION:
-        raise ValueError("Invalid compact metadata")
+    if not isinstance(model, dict) or type(model.get("schema")) is not int or model["schema"] != SCHEMA_VERSION:
+        raise ValueError("Compact metadata schema does not match the header")
     sides=source_labels(model)
     model.update(prefix=[],passages=[],order={},backbone=[],moves=[],presence=[],dependencies=[],groups={},rejected_links=[])
     lookup={}
@@ -278,8 +311,9 @@ def _check_source_geometry(model, passages, side):
 def _validate_model(model):
     """Check model shape, source coverage, cross-references, and reconstruction."""
     from .ordering import conflict_pairs, group_location
-    if not isinstance(model,dict) or model.get("schema")!=SCHEMA_VERSION:
-        raise ValueError("Unsupported model schema")
+    if not isinstance(model, dict):
+        raise ValueError("Invalid comparison model: expected an object")
+    _require_supported_schema(model.get("schema"))
     for key in ("order", "groups"):
         if not isinstance(model[key], dict):
             raise ValueError(f"Invalid {key}: expected an object")
@@ -429,7 +463,7 @@ def _validate_model(model):
 def load_model(path):
     """Load and validate a UTF-8 comparison in JSON or compact format."""
     text=read_text(path)
-    if text.startswith(MAGIC+"\n"):
+    if text.startswith(HEADER_PREFIX):
         return parse_compact(text)
     try:
         model=json.loads(text)

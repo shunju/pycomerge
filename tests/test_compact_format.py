@@ -1,7 +1,8 @@
 import json
 
 import pytest
-from modules.compact_format import encode_parts,decode_parts,compact,load_model,parse_compact,validate_model
+from modules.compact_format import (FORMAT_NAME, encode_parts, decode_parts, compact,
+                                    load_model, parse_compact, validate_model)
 from modules.comparison import compare
 
 
@@ -119,3 +120,25 @@ def test_invalid_comparison_file_diagnostic(tmp_path, text, message):
     path.write_text(text)
     with pytest.raises(ValueError, match=message):
         load_model(path)
+
+
+@pytest.mark.parametrize(("version", "message"), [
+    (1, r"schema 1: open it with pycomerge 0\.1\.0"),
+    (2, r"schema 2: open it with pycomerge 0\.2\.0"),
+    (10, r"schema 10: .*Upgrade pycomerge"),
+])
+@pytest.mark.parametrize("storage", ["compact", "json"])
+def test_unsupported_schema_explains_which_release_to_use(tmp_path, version, message, storage):
+    """Use the full schema number and give equivalent guidance for both formats."""
+    path = tmp_path / "comparison"
+    path.write_text(f"{FORMAT_NAME} {version}\n" if storage == "compact"
+                    else json.dumps({"schema": version}))
+    with pytest.raises(ValueError, match=message):
+        load_model(path)
+
+
+def test_compact_header_and_metadata_must_agree():
+    """Distinguish a corrupt version marker from a valid older comparison."""
+    encoded = compact(compare("A\n", "A\n"))
+    with pytest.raises(ValueError, match="schema does not match the header"):
+        parse_compact(encoded.replace('"schema":3', '"schema":2', 1))

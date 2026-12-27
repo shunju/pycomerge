@@ -7,6 +7,7 @@
 - `merge`: Print warnings before writing output files.
 - Expand CLI help and add a command guide with a worked merge tutorial.
 - Validate comparison source ranges, line counts and finite matching settings.
+- Guide users to a compatible release when a comparison schema is unsupported.
 
 ## 0.3.0
 
