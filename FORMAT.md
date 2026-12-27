@@ -59,7 +59,11 @@ The `PREFIX`, `PRESENCE`, and `MOVE` records use tabs as shown below.
 | `GROUP id id.1 id.2 ...` | Optional repeated text changes |
 
 A physical range is one line, an inclusive range, or `-` (absent); meaningful
-line counts are colon-separated by source. Similarity and weight are JSON
+line counts are colon-separated by source. In JSON, a present range is a pair
+of positive integer endpoints, including both endpoints for a single line.
+An absent source has range `null` and count zero. The reader checks ranges
+and counts against the reconstructed text, including blank physical lines.
+Similarity and weight are JSON
 numbers or null. Common text escapes backslash, braces, physical CR/LF,
 tabs and control characters. Variant alternatives use normal JSON string
 escaping, so a pipe or brace inside quotes has no special meaning.

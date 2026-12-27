@@ -6,6 +6,7 @@
 - all commands: Write output files to temp. staging directory and replace atomically. Report output progress before and after file write.
 - `merge`: Print warnings before writing output files.
 - Expand CLI help and add a command guide with a worked merge tutorial.
+- Validate comparison source ranges, line counts and finite matching settings.
 
 ## 0.3.0
 

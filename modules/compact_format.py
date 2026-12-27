@@ -2,10 +2,13 @@
 from __future__ import annotations
 
 import json
+from math import isfinite
 from pathlib import Path
 import re
 
-from .model import SCHEMA_VERSION, presentation_source, read_text, reconstruct, source_labels
+from .matching import Settings, segment_text
+from .model import (SCHEMA_VERSION, presentation_source, read_parts, read_text,
+                    reconstruct, source_labels)
 
 MAGIC = "pycomerge 3"
 ID = re.compile(r"[1-9][0-9]*(?:\.[1-9][0-9]*)?")
@@ -135,6 +138,15 @@ def compact(model):
 
 
 def parse_compact(text):
+    """Read compact comparison text and identify JSON errors as record errors."""
+    try:
+        return _parse_compact(text)
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"Invalid JSON in compact record: {exc.msg}") from exc
+
+
+def _parse_compact(text):
+    """Decode compact records and validate the assembled comparison."""
     lines=text.split("\n")
     if len(lines)<6 or lines[0]!=MAGIC or not lines[1].startswith("META "):
         raise ValueError("Not a schema 3 compact comparison")
@@ -219,11 +231,68 @@ def parse_compact(text):
 
 
 def validate_model(model):
+    """Check a decoded comparison and report structural errors as ValueError."""
+    try:
+        _validate_model(model)
+    except KeyError as exc:
+        raise ValueError(f"Missing comparison field or reference: {exc}") from exc
+    except (AttributeError, IndexError, TypeError) as exc:
+        raise ValueError(f"Malformed comparison record: {exc}") from exc
+
+
+def _check_range(span, where):
+    """Require two positive inclusive line endpoints in source order."""
+    if (not isinstance(span, list) or len(span) != 2
+            or any(type(value) is not int for value in span)
+            or not 1 <= span[0] <= span[1]):
+        raise ValueError(f"Invalid source range for {where}: expected two ordered positive integers")
+
+
+def _check_source_geometry(model, passages, side):
+    """Check that saved passages partition the reconstructed physical lines.
+
+    Reconstruction checks the source digest, which covers the text but
+    cannot detect incorrect range or line-count metadata. Derive those
+    boundaries from the restored source, including blank separators.
+    """
+    prefix, segments = segment_text(reconstruct(model, side))
+    choose = lambda _: side
+    if prefix != read_parts(model["prefix"], choose):
+        raise ValueError(f"Invalid leading whitespace for source {side}")
+    offset = 0
+    for pid in model["order"][side]:
+        passage = passages[pid]
+        end = offset + passage["line_counts"][side]
+        where = f"passage {pid}, source {side}"
+        if end > len(segments):
+            raise ValueError(f"Invalid meaningful-line count for {where}")
+        if passage["lines"][side] != [segments[offset].first, segments[end - 1].last]:
+            raise ValueError(f"Source range for {where} does not match reconstructed lines")
+        if read_parts(passage["parts"], choose) != "".join(seg.raw for seg in segments[offset:end]):
+            raise ValueError(f"Meaningful-line count for {where} does not match the passage text")
+        offset = end
+    if offset != len(segments):
+        raise ValueError(f"Passages do not cover all meaningful lines of source {side}")
+
+
+def _validate_model(model):
+    """Check model shape, source coverage, cross-references, and reconstruction."""
     from .ordering import conflict_pairs, group_location
     if not isinstance(model,dict) or model.get("schema")!=SCHEMA_VERSION:
         raise ValueError("Unsupported model schema")
+    for key in ("order", "groups"):
+        if not isinstance(model[key], dict):
+            raise ValueError(f"Invalid {key}: expected an object")
+    for key in ("prefix", "passages", "backbone", "presence", "moves", "dependencies", "rejected_links"):
+        if not isinstance(model[key], list):
+            raise ValueError(f"Invalid {key}: expected an array")
     sides=source_labels(model)
     presentation_source(model)
+    if "settings" in model:
+        settings = model["settings"]
+        if not isinstance(settings, dict):
+            raise ValueError("Invalid settings: expected an object")
+        Settings(**{key: settings[key] for key in vars(Settings()) if key in settings})
     if "source_names" in model:
         names = model["source_names"]
         if not isinstance(names, dict) or any(
@@ -233,19 +302,38 @@ def validate_model(model):
     passages={p["pid"]:p for p in model["passages"]}
     if len(passages)!=len(model["passages"]) or any(not PID.fullmatch(p) for p in passages):
         raise ValueError("Invalid or duplicate passage IDs")
+    for pid, passage in passages.items():
+        if any(not isinstance(passage[key], dict) or set(passage[key]) != set(sides)
+               for key in ("lines", "line_counts")):
+            raise ValueError(f"Invalid source coverage for passage {pid}")
+        for side in sides:
+            where = f"passage {pid}, source {side}"
+            span, count = passage["lines"][side], passage["line_counts"][side]
+            if span is not None:
+                _check_range(span, where)
+            if type(count) is not int or count < 0 or (count > 0) != (span is not None):
+                raise ValueError(f"Invalid meaningful-line count for {where}")
+        if not isinstance(passage["review"], list) or any(
+                not isinstance(note, str) for note in passage["review"]):
+            raise ValueError(f"Invalid review notes for passage {pid}")
+        for field in ("similarity", "weight"):
+            value = passage[field]
+            if value is not None and (type(value) not in (int, float)
+                                      or (type(value) is float and not isfinite(value))):
+                raise ValueError(f"Invalid {field} for passage {pid}: expected a finite number or null")
     if set(model["order"])!=set(sides):
         raise ValueError("Invalid order sources")
     for s in sides:
         order=model["order"][s]
         required={p for p,r in passages.items() if r["lines"][s] is not None}
-        if len(set(order))!=len(order) or set(order)!=required:
+        if not isinstance(order, list) or len(set(order))!=len(order) or set(order)!=required:
             raise ValueError(f"Invalid order {s}")
-        ranges=[passages[p]["lines"][s] for p in order]
-        if any(a[1]>=b[0] for a,b in zip(ranges,ranges[1:])):
-            raise ValueError("Overlapping source ranges")
     support={pid:[s for s in sides if p["lines"][s] is not None] for pid,p in passages.items()}
     text_lookup={}
     def check_parts(parts,present):
+        """Check inline alternatives against source presence and index their IDs."""
+        if not isinstance(parts, list):
+            raise ValueError("Invalid inline parts: expected an array")
         for part in parts:
             if isinstance(part,str):
                 continue
@@ -267,10 +355,8 @@ def validate_model(model):
             raise ValueError("Singleton passage needs whole-text variant")
     check_parts(model["prefix"],sides)
     for pid,p in passages.items():
-        if not support[pid] or set(p["lines"])!=set(sides) or set(p["line_counts"])!=set(sides):
+        if not support[pid]:
             raise ValueError("Invalid source coverage")
-        if any((p["line_counts"][s]>0)!=(s in support[pid]) for s in sides):
-            raise ValueError("Invalid line counts")
         check_parts(p["parts"],support[pid])
     presence={}
     for r in model["presence"]:
@@ -327,14 +413,27 @@ def validate_model(model):
     for r in model["rejected_links"]:
         if not set(r["passages"])<=passages.keys() or len(r["passages"])<2:
             raise ValueError("Invalid rejected-link reference")
+        if not isinstance(r.get("reason"), str):
+            raise ValueError("Invalid rejected-link reason: expected text")
+        labels, ranges = r["sources"], r["ranges"]
+        if (not isinstance(labels, list) or not isinstance(ranges, list)
+                or len(labels) != 2 or len(set(labels)) != 2
+                or not set(labels) <= set(sides) or len(ranges) != 2):
+            raise ValueError("Invalid rejected-link sources or ranges")
+        for side, span in zip(labels, ranges):
+            _check_range(span, f"rejected link, source {side}")
     for s in sides:
-        reconstruct(model,s)
+        _check_source_geometry(model, passages, s)
 
 
 def load_model(path):
+    """Load and validate a UTF-8 comparison in JSON or compact format."""
     text=read_text(path)
     if text.startswith(MAGIC+"\n"):
         return parse_compact(text)
-    model=json.loads(text)
+    try:
+        model=json.loads(text)
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"Invalid comparison JSON at line {exc.lineno}, column {exc.colno}: {exc.msg}") from exc
     validate_model(model)
     return model

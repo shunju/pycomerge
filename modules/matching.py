@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from math import isfinite
 import re
 from typing import Iterator
 
@@ -23,11 +24,17 @@ class Settings:
     review_similarity: float = 0.85
 
     def __post_init__(self):
+        """Reject invalid configuration before candidate scoring or optimisation."""
+        for name in ("min_similarity", "min_weight", "group_penalty",
+                     "ambiguity_margin", "review_similarity"):
+            value = getattr(self, name)
+            if type(value) not in (int, float) or (type(value) is float and not isfinite(value)):
+                raise ValueError(f"{name} must be a finite number")
         if not 0 < self.min_similarity <= 1:
             raise ValueError("min_similarity must be in (0, 1]")
         if self.min_weight < 0 or self.group_penalty < 0:
             raise ValueError("weights and penalties must be nonnegative")
-        if not 1 <= self.max_group <= 5:
+        if type(self.max_group) is not int or not 1 <= self.max_group <= 5:
             raise ValueError("max_group must be between 1 and 5")
         if not 0 <= self.ambiguity_margin <= 1 or not 0 <= self.review_similarity <= 1:
             raise ValueError("review thresholds must be between 0 and 1")

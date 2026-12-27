@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import pytest
+
 from modules.matching import (
     Settings, Candidate, segment_text, generate_candidates, optimize_candidates, ambiguity_notes,
 )
@@ -46,3 +48,11 @@ def test_positional_ties_with_duplicate_candidates():
     ]
     got = optimize_candidates(candidates, 3, 3)
     assert {(c.a, c.b) for c in got} == {((i,), (i,)) for i in range(3)}
+
+
+@pytest.mark.parametrize("setting", ["min_weight", "group_penalty"])
+@pytest.mark.parametrize("value", [float("nan"), float("inf"), -float("inf")])
+def test_rejects_nonfinite_matching_settings(setting, value):
+    """Reject non-finite objectives and penalties at settings construction."""
+    with pytest.raises(ValueError, match=setting + " must be a finite number"):
+        Settings(**{setting: value})

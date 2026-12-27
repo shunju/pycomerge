@@ -1,5 +1,7 @@
+import json
+
 import pytest
-from modules.compact_format import encode_parts,decode_parts,compact,parse_compact,validate_model
+from modules.compact_format import encode_parts,decode_parts,compact,load_model,parse_compact,validate_model
 from modules.comparison import compare
 
 
@@ -39,3 +41,81 @@ def test_two_line_passage_layout_and_tab_compatibility():
     with pytest.raises(ValueError, match="Expected passage body"):
         parse_compact("\n".join(lines[:index + 2]))
 
+
+@pytest.mark.parametrize(("field", "value", "message"), [
+    ("lines", [1], "Invalid source range"),
+    ("lines", [True, 1], "Invalid source range"),
+    ("lines", [2, 1], "Invalid source range"),
+    ("lines", [1, 2], "does not match reconstructed lines"),
+    ("line_counts", 2, "Invalid meaningful-line count"),
+    ("line_counts", True, "Invalid meaningful-line count"),
+])
+def test_source_geometry_checks_json_metadata(tmp_path, field, value, message):
+    """Reject malformed or inaccurate geometry in an otherwise valid JSON model."""
+    model = compare("Same text.\n", "Same text.\n")
+    model["passages"][0][field]["A"] = value
+    path = tmp_path / "comparison.json"
+    path.write_text(json.dumps(model))
+    with pytest.raises(ValueError, match=message):
+        load_model(path)
+
+
+def test_source_geometry_checks_compact_metadata():
+    """Check that a compact range includes blank lines in its physical span."""
+    model = compare("\r\nSame text.\r\n\r\n", "Same text.\n")
+    encoded = compact(model)
+    assert parse_compact(encoded) == model
+    assert "A:2-3" in encoded
+    with pytest.raises(ValueError, match="does not match reconstructed lines"):
+        parse_compact(encoded.replace("A:2-3", "A:2"))
+
+
+def test_multiline_passage_retains_physical_line_counts(tmp_path):
+    """Accept a paragraph stored as one passage with multiple nonblank lines."""
+    text = "\t\r\nFirst line.\r\nSecond line.\n \n"
+    model = compare(text, text)
+    first, second = model["passages"]
+    # Represent the two source lines as one contiguous paragraph passage.
+    first["parts"] = ["".join(first["parts"] + second["parts"])]
+    model["passages"] = [first]
+    model["backbone"] = [first["pid"]]
+    for side in model["sources"]:
+        first["lines"][side] = [2, 4]
+        first["line_counts"][side] = 2
+        model["order"][side] = [first["pid"]]
+
+    path = tmp_path / "paragraph.json"
+    path.write_text(json.dumps(model))
+    assert load_model(path) == parse_compact(compact(model)) == model
+
+
+def test_rejected_link_requires_a_reason(tmp_path):
+    """Reject a missing diagnostic before the model can reach the viewer."""
+    model = compare("Workshop details.\nBring a laptop.\n",
+                    "Workshop details.\nBring a laptop.\n")
+    model["rejected_links"] = [{
+        "passages": [p["pid"] for p in model["passages"]],
+        "sources": ["A", "B"],
+        "ranges": [[1, 1], [2, 2]],
+        "similarity": 0.8,
+        "weight": 1.0,
+    }]
+    path = tmp_path / "comparison.json"
+    path.write_text(json.dumps(model))
+    with pytest.raises(ValueError, match="Invalid rejected-link reason"):
+        load_model(path)
+    with pytest.raises(ValueError, match="Invalid rejected-link reason"):
+        parse_compact(compact(model))
+
+
+@pytest.mark.parametrize(("text", "message"), [
+    ('{"schema":', "Invalid comparison JSON at line 1"),
+    ('pycomerge 3\nMETA {\n\n\n\n\n', "Invalid JSON in compact record"),
+    ('{"schema": 3, "sources": {}}', "Missing comparison field or reference"),
+])
+def test_invalid_comparison_file_diagnostic(tmp_path, text, message):
+    """Report where decoding or model validation failed."""
+    path = tmp_path / "comparison"
+    path.write_text(text)
+    with pytest.raises(ValueError, match=message):
+        load_model(path)

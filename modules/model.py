@@ -19,7 +19,11 @@ def presentation_source(model: dict) -> str:
 
 
 def source_labels(model):
-    sides = list(model["sources"])
+    """Read source labels in order from a comparison's source map."""
+    sources = model.get("sources")
+    if not isinstance(sources, dict):
+        raise ValueError("Invalid sources: expected an object")
+    sides = list(sources)
     if not 2 <= len(sides) <= 4 or sides != list(SIDES[:len(sides)]):
         raise ValueError("Invalid source labels/order")
     return sides
