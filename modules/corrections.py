@@ -2,6 +2,7 @@
 from os.path import commonprefix
 
 from .model import digest, read_parts
+from .review import signals
 
 
 class PendingReview(ValueError):
@@ -51,7 +52,7 @@ def review(model, envelope, prefix, passages):
     for pid, raw in passages.items():
         bounds[pid] = (offset, offset+len(raw))
         offset += len(raw)
-    report = dict(merge_digest=digest(text), pending=[], edits=[])
+    report = dict(merge_digest=digest(text), pending=[], edits=[], signals=signals(model,passages))
     if "merge_digest" in envelope and envelope["merge_digest"] != report["merge_digest"]:
         raise ValueError("Provisional merge fingerprint mismatch")
     edits = envelope.get("corrections", [])

@@ -297,3 +297,23 @@ Adaptive segmentation can split the same paragraph more than once.
 Inspect both sides of each join. Changed outer wording is allowed when
 distinct internal phrases still support every fragment. Short readings,
 repeated phrases and contradictory boundaries can leave passages unsplit.
+
+### One call and an optional follow-up
+
+Supply the comparison, its fingerprint and any relevant page crops
+together. Ask for the complete envelope in one response. Run merge
+locally with a report. Review `pending` and `signals` together.
+
+Signals compare the original alternatives and ordinary merged readings
+for simple numeric inequalities and a small set of scientific units.
+Repeated first cells in different pipe passages are also flagged, even
+across unrelated tables. These advisory checks can miss text, including
+unanimous errors and later literal changes. Inspect `edits` as well.
+If necessary, combine the affected passages and crops in one follow-up.
+Resolve remaining questions manually. No model is invoked by pycomerge.
+
+For evaluation, draw a random sample from passages without flags before
+reading the answers. Record the sample IDs and independently assess missed
+errors. Count bad links, unnecessary escalations, missed shared errors,
+wrong edits and unresolved cases separately. Compare the same cases with
+and without images and record model, prompt, response and elapsed times.

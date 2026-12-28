@@ -48,3 +48,13 @@ def test_join_and_challenge_without_variants():
         merge(MODEL,envelope(objections=[item]))
     with pytest.raises(ValueError,match="evidence"):
         merge(MODEL,envelope(objections=[dict(item,quotes={"B":"invented"})]))
+
+
+def test_unflagged_model_can_still_trigger_triage():
+    from modules.review import signals
+    model = compare("Sample: >77 K\n", "Sample: 77 K\n")
+    flags = signals(model,{"P001":"Sample: 77 °C\n"})
+    assert flags == {"P001":["inequality","unit"]}
+    rows = "| W2 | 10 |\n| W2 | 11 |\n"
+    assert signals(compare(rows,rows),{}) == {
+        "P001":["repeated first cell"],"P002":["repeated first cell"]}
