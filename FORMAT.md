@@ -208,3 +208,8 @@ not revise alignments. Keep supplying the provisional decisions.
 A saved report's `merge_digest` (SHA-256 of ordinary UTF-8 output) can
 be copied to the envelope to reject replay after changing the choices.
 The comparison fingerprint still binds the original comparison.
+
+Use the comparison fingerprint printed by `compare` or returned in the
+review report. Copy it locally when preparing a model response for
+replay. Unknown envelope fields are rejected so a misspelled objection
+cannot silently disappear. Store unrelated metadata separately.

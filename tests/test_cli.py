@@ -241,3 +241,12 @@ def test_review_report_blocks_ambiguous_merge(tmp_path):
         main(cmd+[str(out)])
     assert main(cmd+[str(audit)]) == 0
     assert out.read_text() == "b" and json.loads(audit.read_text())["edits"]
+
+
+def test_compare_prints_reusable_fingerprint(tmp_path,capsys):
+    from modules.model import fingerprint
+    a,b,out = [tmp_path/s for s in "abc"]
+    a.write_text("A\n")
+    b.write_text("B\n")
+    main(["compare",str(a),str(b),"-o",str(out)])
+    assert fingerprint(load_model(out)) in capsys.readouterr().out

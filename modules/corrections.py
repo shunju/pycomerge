@@ -1,7 +1,7 @@
 """Resolve literal proposals against a single immutable editorial reading."""
 from os.path import commonprefix
 
-from .model import digest, read_parts
+from .model import digest, read_parts, fingerprint
 from .review import signals
 
 
@@ -52,7 +52,7 @@ def review(model, envelope, prefix, passages):
     for pid, raw in passages.items():
         bounds[pid] = (offset, offset+len(raw))
         offset += len(raw)
-    report = dict(merge_digest=digest(text), pending=[], edits=[], signals=signals(model,passages))
+    report = dict(fingerprint=fingerprint(model), merge_digest=digest(text), pending=[], edits=[], signals=signals(model,passages))
     if "merge_digest" in envelope and envelope["merge_digest"] != report["merge_digest"]:
         raise ValueError("Provisional merge fingerprint mismatch")
     edits = envelope.get("corrections", [])

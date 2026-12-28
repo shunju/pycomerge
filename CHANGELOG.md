@@ -2,6 +2,7 @@
 
 ## Changes since 0.3.0
 
+- [Fix] Reject unknown decision fields and show the comparison fingerprint.
 - [Feature] Flag inequality, unit and repeated cell risks in review reports.
 - [Benchmark] Accept source-bound paragraph anchors from external tools.
 - [Example] Correct shared notation in all four Jin decision replays.

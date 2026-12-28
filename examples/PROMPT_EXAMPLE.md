@@ -1,4 +1,4 @@
-# Example prompt for schema 3 editorial decisions
+# Example prompt for schema 3 and 4 editorial decisions
 
 This example accompanies a pycomerge compact comparison. It illustrates how
 to ask a model for decision records. Provide any separate source evidence
@@ -14,7 +14,7 @@ Use any additional evidence supplied separately to make editorial decisions.
 - Source labels follow input order (A, B, C, D). Each numbered inline variant
   lists exact alternatives in that order. Decode the JSON strings. A quoted
   empty string is an available empty reading; unquoted null is unavailable
-  and cannot be selected. Common text has no decision.
+  and cannot be selected. Common text has no change ID. Use the optional review protocol for shared errors.
 - Passage ranges and ORDER records specify the original source orders.
   REVIEW and REJECTED are alignment uncertainty annotations, not textual
   decisions. RELATED denotes potential paired markup decisions.

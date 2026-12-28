@@ -300,7 +300,7 @@ repeated phrases and contradictory boundaries can leave passages unsplit.
 
 ### One call and an optional follow-up
 
-Supply the comparison, its fingerprint and any relevant page crops
+Supply the comparison, its fingerprint printed by `compare` and any relevant page crops
 together. Ask for the complete envelope in one response. Run merge
 locally with a report. Review `pending` and `signals` together.
 

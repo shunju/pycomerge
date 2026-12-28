@@ -58,3 +58,8 @@ def test_unflagged_model_can_still_trigger_triage():
     rows = "| W2 | 10 |\n| W2 | 11 |\n"
     assert signals(compare(rows,rows),{}) == {
         "P001":["repeated first cell"],"P002":["repeated first cell"]}
+
+
+def test_misspelt_objection_cannot_silently_finalise():
+    with pytest.raises(ValueError,match="Unknown decision envelope"):
+        merge(MODEL,envelope(objection=[]))

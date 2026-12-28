@@ -71,6 +71,9 @@ def parse_decisions(model: dict, records: list | dict, default: str | None = Non
     if isinstance(records, dict):
         if records.get("fingerprint") != fingerprint(model):
             raise ValueError("Decision fingerprint mismatch")
+        unknown = set(records) - {"fingerprint","decisions","corrections","objections","merge_digest"}
+        if unknown:
+            raise ValueError(f"Unknown decision envelope fields: {sorted(unknown)}")
         records = records.get("decisions")
     if not isinstance(records, list):
         raise ValueError("Decisions must be an array or fingerprint envelope")

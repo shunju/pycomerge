@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 
 from modules.matching import Settings
 from modules.comparison import compare
-from modules.model import SIDES, read_text, write_json, json_bytes, reconstruct, changes
+from modules.model import SIDES, read_text, write_json, json_bytes, reconstruct, changes, fingerprint
 from modules.compact_format import compact, load_model
 from modules.decisions import merge
 from modules.corrections import PendingReview
@@ -172,6 +172,7 @@ def main(argv: list[str] | None = None) -> int:
             if args.html:
                 write_output(args.html, "HTML", lambda path: path.write_bytes(
                     render_html(model, columns=args.html_columns).encode("utf-8")))
+            print(f"Comparison fingerprint: {fingerprint(model)}", flush=True)
         elif args.command == "reconstruct":
             model = load_model(args.model)
             failure_context = f"Loaded comparison but could not reconstruct source {args.side}: "
