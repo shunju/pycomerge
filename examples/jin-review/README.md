@@ -55,3 +55,6 @@ The higher decision count reflects newly visible differences.
 | 93 / 86 | Keep affiliations after authors, outside the two fragments. |
 
 Earlier decisions before the introductory paragraph retain their IDs.
+
+For a single final LF, the mock selects Quark at 76 / 68
+(86 / 78 with fragments). Each JSON line is one explicit choice.

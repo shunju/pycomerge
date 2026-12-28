@@ -1,443 +1,78 @@
 {
   "fingerprint": "07c1168689f196e3ad7e212d9c4fe60c7a6c81ae1b9b0343c4bb01d4eeaa8e25",
   "decisions": [
-    [
-      "1",
-      "A",
-      "",
-      "<think>\n\n"
-    ],
-    [
-      "2",
-      "A",
-      "",
-      "</think>\n\n"
-    ],
-    [
-      "3",
-      "A",
-      "",
-      "# PCCP\n\n"
-    ],
-    [
-      "12",
-      "A",
-      "# ",
-      "# Vibrational spe"
-    ],
-    [
-      "13",
-      "A",
-      "",
-      "troscopy of Cu⁺(H₂)₄: about an"
-    ],
-    [
-      "14",
-      "A",
-      "",
-      "nd fluxionality†\n\nJiaye Jin,ᵃ "
-    ],
-    [
-      "15",
-      "A",
-      "\n\n",
-      "d fluxionality†\n\nJiaye Jin,ᵃ Tos"
-    ],
-    [
-      "16",
-      "A",
-      "ᵃ",
-      "ty†\n\nJiaye Jin,ᵃ Toshiki Wulf,ᵃ"
-    ],
-    [
-      "17",
-      "A",
-      "ᵃᵇᶜ",
-      "ᵃ Toshiki Wulf,ᵃᵇᶜ Marcel Jorewit"
-    ],
-    [
-      "18",
-      "A",
-      "ᵃ",
-      "arcel Jorewitz,ᵃ Thomas Heine,ᵃ"
-    ],
-    [
-      "19",
-      "X",
-      ",ᵃᵇᶜ\\",
-      ",ᵃ Thomas Heine,ᵃᵇᶜ\\* and Knut R. A"
-    ],
-    [
-      "20",
-      "A",
-      "",
-      "omas Heine,ᵃᵇᶜ* and Knut R. As"
-    ],
-    [
-      "21",
-      "A",
-      "",
-      "omas Heine,ᵃᵇᶜ* and Knut R. As"
-    ],
-    [
-      "22",
-      "A",
-      "",
-      "omas Heine,ᵃᵇᶜ* and Knut R. As"
-    ],
-    [
-      "23",
-      "A",
-      ",ᵃ",
-      "d Knut R. Asmis,ᵃ*\n\n"
-    ],
-    [
-      "24",
-      "X",
-      "\\*",
-      "Knut R. Asmis,ᵃ\\*\n\n"
-    ],
-    [
-      "25",
-      "A",
-      "ᵃ",
-      "ᵃ Wilhelm-Ostwal"
-    ],
-    [
-      "26",
-      "A",
-      "",
-      "ᵃ Wilhelm-Ostwal"
-    ],
-    [
-      "27",
-      "C",
-      "e",
-      "und Theoretische Chemie, Univer"
-    ],
-    [
-      "28",
-      "A",
-      "é",
-      "t Leipzig, Linnéstr. 2, 04103, "
-    ],
-    [
-      "29",
-      "A",
-      "",
-      "@uni-leipzig.de\nᵇ Institute of"
-    ],
-    [
-      "30",
-      "X",
-      "\nᵇ",
-      "uni-leipzig.de\n\nᵇ Institute of R"
-    ],
-    [
-      "31",
-      "A",
-      "",
-      "ni-leipzig.de\nᵇ Institute of R"
-    ],
-    [
-      "32",
-      "A",
-      "",
-      "eipzig, Germany\nᶜ Faculty of C"
-    ],
-    [
-      "33",
-      "X",
-      "\nᶜ",
-      "ipzig, Germany\n\nᶜ Faculty of Che"
-    ],
-    [
-      "34",
-      "A",
-      "",
-      "pzig, Germany\nᶜ Faculty of Che"
-    ],
-    [
-      "35",
-      "X",
-      "\n\n† Electronic supplementary information (ESI) available. See DOI: https://doi.org/10.1039/d2cp05802b",
-      "e@tu-dresden.de\n\n† Electronic supplementary information (ESI) available. See DOI: https://doi.org/10.1039/d2cp05802b\n"
-    ],
-    [
-      "36",
-      "B",
-      "\n",
-      "039/d2cp05802b\n\n"
-    ],
-    [
-      "37",
-      "A",
-      "",
-      "n complexes Cu⁺(H₂)₄, Cu⁺(D₂)₄"
-    ],
-    [
-      "38",
-      "A",
-      "",
-      "s Cu⁺(H₂)₄, Cu⁺(D₂)₄ and Cu⁺(D"
-    ],
-    [
-      "39",
-      "A",
-      "",
-      "u⁺(D₂)₄ and Cu⁺(D₂)₃H₂ are stu"
-    ],
-    [
-      "40",
-      "A",
-      " ",
-      "entals with low energy excitati"
-    ],
-    [
-      "41",
-      "C",
-      "",
-      "structure with Cs symmetry. Th"
-    ],
-    [
-      "42",
-      "C",
-      "",
-      "tructure with Cs symmetry. The"
-    ],
-    [
-      "43",
-      "C",
-      "",
-      "ructure with Cs symmetry. The "
-    ],
-    [
-      "44",
-      "A",
-      "",
-      " 10 ps. For Cu⁺(D₂)₃H₂, the H₂"
-    ],
-    [
-      "45",
-      "A",
-      "",
-      "Received 12th December 2022, Accepted 24th January 2023  \nDOI: 10.1039/d2cp05802b  \nrsc.li/pccp\n\n"
-    ],
-    [
-      "46",
-      "A",
-      "",
-      "## 1 Introducti"
-    ],
-    [
-      "47",
-      "D",
-      "",
-      "# 1 Introductio"
-    ],
-    [
-      "49",
-      "A",
-      "",
-      " selectivity (>10) also at hig"
-    ],
-    [
-      "50",
-      "A",
-      "",
-      "temperatures (>77 K).[4,9,10] "
-    ],
-    [
-      "51",
-      "A",
-      "",
-      "energies in Cu⁺(H₂)ₙ complexes"
-    ],
-    [
-      "52",
-      "A",
-      "[",
-      "s spectrometry.[17] Cu⁺ can bin"
-    ],
-    [
-      "53",
-      "A",
-      "]",
-      "pectrometry.[17] Cu⁺ can bind u"
-    ],
-    [
-      "54",
-      "A",
-      " ",
-      "tained from gas phase equilibri"
-    ],
-    [
-      "55",
-      "A",
-      "",
-      "e reactions Cu⁺(H₂)ₙ → Cu⁺(H₂)"
-    ],
-    [
-      "56",
-      "A",
-      "",
-      " Cu⁺(H₂)ₙ → Cu⁺(H₂)ₙ₋₁ + H₂, a"
-    ],
-    [
-      "57",
-      "A",
-      "[",
-      ", respectively.[17] Theory indi"
-    ],
-    [
-      "58",
-      "A",
-      "]",
-      "espectively.[17] Theory indicat"
-    ],
-    [
-      "59",
-      "X",
-      "yz",
-      "m the filled 3dyz (dπ) orbital t"
-    ],
-    [
-      "60",
-      "A",
-      "",
-      "the filled 3dᵧ𝓏 (dπ) orbital t"
-    ],
-    [
-      "61",
-      "A",
-      "",
-      " filled 3dᵧ𝓏 (dπ) orbital to t"
-    ],
-    [
-      "62",
-      "A",
-      "",
-      "filled 3dᵧ𝓏 (dπ) orbital to th"
-    ],
-    [
-      "63",
-      "A",
-      "[",
-      " orbital of H₂.[17] Given the f"
-    ],
-    [
-      "64",
-      "A",
-      "]",
-      "bital of H₂.[17] Given the fill"
-    ],
-    [
-      "65",
-      "A",
-      "¹⁰",
-      "uration ([Ar]3d¹⁰), Cu⁺ exhibits"
-    ],
-    [
-      "66",
-      "A",
-      "[",
-      "ding framework.[18]\n\n"
-    ],
-    [
-      "67",
-      "A",
-      "]",
-      "g framework.[18]\n\n"
-    ],
-    [
-      "68",
-      "A",
-      "\n",
-      "framework.[18]\n\n"
-    ],
-    [
-      "69",
-      "A",
-      "",
-      "---\n\n"
-    ],
-    [
-      "70",
-      "A",
-      "",
-      "**Footnotes:**\n\n"
-    ],
-    [
-      "71",
-      "A",
-      "",
-      "† Electronic supplementary information (ESI) available. See DOI: https://doi.org/10.1039/d2cp05802b\n"
-    ],
-    [
-      "72",
-      "A",
-      "",
-      "Transition metal cations do not only play an important role in dihydrogen activation, but also in efficient H₂/D₂ isotope separation. Recently, substantial progress has been made in developing more sustainable isotope separation methods based on selective adsorption from gaseous mixtures in porous materials.<sup>1–5</sup> Two effects are exploited in such materials: (a) heavier H₂ isotopologues are bound more strongly to the metal center due to their lower zero-point energy (ZPE) contribution to the adsorption energy and (b) they also exhibit a smaller effective kinetic radius as a result of their more localized probability density.<sup>5–9</sup> Porous materials containing undercoordinated Cu(I) adsorption sites, e.g. Cu(I)-MFU-4l, Cu(I)-MOR and Cu(I)-ZSM-5 are found to exhibit superior D₂/H₂ selectivity at high temperatures (477 K).<sup>4,9,10</sup> Understanding the binding of dihydrogen isotopologues to different Cu(I) compounds is therefore important for improving the performance of separation materials. Spectroscopic studies of hydrogen coordination\n\n"
-    ],
-    [
-      "73",
-      "A",
-      "",
-      "to metal centers in bulk materials typically suffer from structural heterogeneity and hence difficulties in assigning the binding site. This can be avoided by performing experiments on well-defined model compounds isolated in the gas phase using the highly selective and sensitive tool of ion vibrational spectroscopy,<sup>11–14</sup> in particular, in the form of cryogenic ion trap vibrational spectroscopy.<sup>15,16</sup> Another advantage of this approach is that such model compounds are amenable to high-level computational approaches that can be used to benchmark more approximative methods applicable to extended systems.\n\n"
-    ],
-    [
-      "74",
-      "A",
-      "",
-      "5262 | _Phys. Chem. Chem. Phys._ , 2023, 25, 5262–5270\n\n"
-    ],
-    [
-      "75",
-      "A",
-      "",
-      "This journal is © the Owner Societies 2023\n\n"
-    ],
-    [
-      "76",
-      "A",
-      "",
-      "# Output\n\n"
-    ],
-    [
-      "77",
-      "A",
-      "",
-      "Return only the restored Markdown document and retain all originally intended scientific information. Use Unicode scientific notation or readable plain text. Do not use LaTeX or HTML.\n"
-    ],
-    [
-      "4",
-      "A",
-      "absent",
-      "absent"
-    ],
-    [
-      "6",
-      "A",
-      "absent",
-      "absent"
-    ],
-    [
-      "9",
-      "A",
-      "absent",
-      "absent"
-    ],
-    [
-      "48",
-      "A",
-      "present",
-      "present"
-    ],
-    [
-      "78",
-      "D",
-      "P008 < P009 < P010; positions 8-8/13",
-      "P008 < P009 < P010; positions 8-8/13"
-    ]
+    ["1", "A", "", "<think>\n\n"],
+    ["2", "A", "", "</think>\n\n"],
+    ["3", "A", "", "# PCCP\n\n"],
+    ["12", "A", "# ", "# Vibrational spe"],
+    ["13", "A", "", "troscopy of Cu⁺(H₂)₄: about an"],
+    ["14", "A", "", "nd fluxionality†\n\nJiaye Jin,ᵃ "],
+    ["15", "A", "\n\n", "d fluxionality†\n\nJiaye Jin,ᵃ Tos"],
+    ["16", "A", "ᵃ", "ty†\n\nJiaye Jin,ᵃ Toshiki Wulf,ᵃ"],
+    ["17", "A", "ᵃᵇᶜ", "ᵃ Toshiki Wulf,ᵃᵇᶜ Marcel Jorewit"],
+    ["18", "A", "ᵃ", "arcel Jorewitz,ᵃ Thomas Heine,ᵃ"],
+    ["19", "X", ",ᵃᵇᶜ\\", ",ᵃ Thomas Heine,ᵃᵇᶜ\\* and Knut R. A"],
+    ["20", "A", "", "omas Heine,ᵃᵇᶜ* and Knut R. As"],
+    ["21", "A", "", "omas Heine,ᵃᵇᶜ* and Knut R. As"],
+    ["22", "A", "", "omas Heine,ᵃᵇᶜ* and Knut R. As"],
+    ["23", "A", ",ᵃ", "d Knut R. Asmis,ᵃ*\n\n"],
+    ["24", "X", "\\*", "Knut R. Asmis,ᵃ\\*\n\n"],
+    ["25", "A", "ᵃ", "ᵃ Wilhelm-Ostwal"],
+    ["26", "A", "", "ᵃ Wilhelm-Ostwal"],
+    ["27", "C", "e", "und Theoretische Chemie, Univer"],
+    ["28", "A", "é", "t Leipzig, Linnéstr. 2, 04103, "],
+    ["29", "A", "", "@uni-leipzig.de\nᵇ Institute of"],
+    ["30", "X", "\nᵇ", "uni-leipzig.de\n\nᵇ Institute of R"],
+    ["31", "A", "", "ni-leipzig.de\nᵇ Institute of R"],
+    ["32", "A", "", "eipzig, Germany\nᶜ Faculty of C"],
+    ["33", "X", "\nᶜ", "ipzig, Germany\n\nᶜ Faculty of Che"],
+    ["34", "A", "", "pzig, Germany\nᶜ Faculty of Che"],
+    ["35", "X", "\n\n† Electronic supplementary information (ESI) available. See DOI: https://doi.org/10.1039/d2cp05802b", "e@tu-dresden.de\n\n† Electronic supplementary information (ESI) available. See DOI: https://doi.org/10.1039/d2cp05802b\n"],
+    ["36", "B", "\n", "039/d2cp05802b\n\n"],
+    ["37", "A", "", "n complexes Cu⁺(H₂)₄, Cu⁺(D₂)₄"],
+    ["38", "A", "", "s Cu⁺(H₂)₄, Cu⁺(D₂)₄ and Cu⁺(D"],
+    ["39", "A", "", "u⁺(D₂)₄ and Cu⁺(D₂)₃H₂ are stu"],
+    ["40", "A", " ", "entals with low energy excitati"],
+    ["41", "C", "", "structure with Cs symmetry. Th"],
+    ["42", "C", "", "tructure with Cs symmetry. The"],
+    ["43", "C", "", "ructure with Cs symmetry. The "],
+    ["44", "A", "", " 10 ps. For Cu⁺(D₂)₃H₂, the H₂"],
+    ["45", "A", "", "Received 12th December 2022, Accepted 24th January 2023  \nDOI: 10.1039/d2cp05802b  \nrsc.li/pccp\n\n"],
+    ["46", "A", "", "## 1 Introducti"],
+    ["47", "D", "", "# 1 Introductio"],
+    ["49", "A", "", " selectivity (>10) also at hig"],
+    ["50", "A", "", "temperatures (>77 K).[4,9,10] "],
+    ["51", "A", "", "energies in Cu⁺(H₂)ₙ complexes"],
+    ["52", "A", "[", "s spectrometry.[17] Cu⁺ can bin"],
+    ["53", "A", "]", "pectrometry.[17] Cu⁺ can bind u"],
+    ["54", "A", " ", "tained from gas phase equilibri"],
+    ["55", "A", "", "e reactions Cu⁺(H₂)ₙ → Cu⁺(H₂)"],
+    ["56", "A", "", " Cu⁺(H₂)ₙ → Cu⁺(H₂)ₙ₋₁ + H₂, a"],
+    ["57", "A", "[", ", respectively.[17] Theory indi"],
+    ["58", "A", "]", "espectively.[17] Theory indicat"],
+    ["59", "X", "yz", "m the filled 3dyz (dπ) orbital t"],
+    ["60", "A", "", "the filled 3dᵧ𝓏 (dπ) orbital t"],
+    ["61", "A", "", " filled 3dᵧ𝓏 (dπ) orbital to t"],
+    ["62", "A", "", "filled 3dᵧ𝓏 (dπ) orbital to th"],
+    ["63", "A", "[", " orbital of H₂.[17] Given the f"],
+    ["64", "A", "]", "bital of H₂.[17] Given the fill"],
+    ["65", "A", "¹⁰", "uration ([Ar]3d¹⁰), Cu⁺ exhibits"],
+    ["66", "A", "[", "ding framework.[18]\n\n"],
+    ["67", "A", "]", "g framework.[18]\n\n"],
+    ["68", "D", "", "framework.[18]\n"],
+    ["69", "A", "", "---\n\n"],
+    ["70", "A", "", "**Footnotes:**\n\n"],
+    ["71", "A", "", "† Electronic supplementary information (ESI) available. See DOI: https://doi.org/10.1039/d2cp05802b\n"],
+    ["72", "A", "", "Transition metal cations do not only play an important role in dihydrogen activation, but also in efficient H₂/D₂ isotope separation. Recently, substantial progress has been made in developing more sustainable isotope separation methods based on selective adsorption from gaseous mixtures in porous materials.<sup>1–5</sup> Two effects are exploited in such materials: (a) heavier H₂ isotopologues are bound more strongly to the metal center due to their lower zero-point energy (ZPE) contribution to the adsorption energy and (b) they also exhibit a smaller effective kinetic radius as a result of their more localized probability density.<sup>5–9</sup> Porous materials containing undercoordinated Cu(I) adsorption sites, e.g. Cu(I)-MFU-4l, Cu(I)-MOR and Cu(I)-ZSM-5 are found to exhibit superior D₂/H₂ selectivity at high temperatures (477 K).<sup>4,9,10</sup> Understanding the binding of dihydrogen isotopologues to different Cu(I) compounds is therefore important for improving the performance of separation materials. Spectroscopic studies of hydrogen coordination\n\n"],
+    ["73", "A", "", "to metal centers in bulk materials typically suffer from structural heterogeneity and hence difficulties in assigning the binding site. This can be avoided by performing experiments on well-defined model compounds isolated in the gas phase using the highly selective and sensitive tool of ion vibrational spectroscopy,<sup>11–14</sup> in particular, in the form of cryogenic ion trap vibrational spectroscopy.<sup>15,16</sup> Another advantage of this approach is that such model compounds are amenable to high-level computational approaches that can be used to benchmark more approximative methods applicable to extended systems.\n\n"],
+    ["74", "A", "", "5262 | _Phys. Chem. Chem. Phys._ , 2023, 25, 5262–5270\n\n"],
+    ["75", "A", "", "This journal is © the Owner Societies 2023\n\n"],
+    ["76", "A", "", "# Output\n\n"],
+    ["77", "A", "", "Return only the restored Markdown document and retain all originally intended scientific information. Use Unicode scientific notation or readable plain text. Do not use LaTeX or HTML.\n"],
+    ["4", "A", "absent", "absent"],
+    ["6", "A", "absent", "absent"],
+    ["9", "A", "absent", "absent"],
+    ["48", "A", "present", "present"],
+    ["78", "D", "P008 < P009 < P010; positions 8-8/13", "P008 < P009 < P010; positions 8-8/13"]
   ]
 }
