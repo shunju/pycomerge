@@ -113,7 +113,14 @@ def test_review_stays_with_fragment_and_accepts_prior_layout():
         note = 'REVIEW '+p["pid"]+' ["check"]'
         assert parse_compact(encoded) == m
         if adaptive:
-            assert "\n"+note+"\n\n" in encoded
-            assert parse_compact(encoded.replace(note+"\n\n","\n"+note+"\n")) == m
+            assert note+"\n"+p["pid"]+" " in encoded
+            bare = encoded.replace(note+"\n", "")
+            head, tail = bare.split("\n\n", 1)
+            for separator in ("\n"+note+"\n\n", "\n\n"+note+"\n"):
+                assert parse_compact(head+separator+tail) == m
+            for bad in (encoded.replace(note, note+"\n"+note),
+                        encoded.replace(note, 'REVIEW P999 []'), bare+'\nREVIEW P999 []\n'):
+                with pytest.raises(ValueError, match="REVIEW"):
+                    parse_compact(bad)
         else:
             assert "\n\n"+note in encoded

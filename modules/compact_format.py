@@ -125,6 +125,8 @@ def compact(model):
         pid=p["pid"]
         if pid in presence:
             result.append("PRESENCE "+pid+"\t"+encode_parts([presence[pid]],sides))
+        if p["review"] and model["schema"] == FRAGMENT_SCHEMA:
+            result.append(f"REVIEW {pid} "+j(p["review"]))
         ranges=" ".join(f"{s}:{fmt_range(p['lines'][s])}" for s in sides)
         counts=":".join(str(p["line_counts"][s]) for s in sides)
         result.extend((
@@ -132,10 +134,8 @@ def compact(model):
             encode_parts(p["parts"], sides),
             "",
         ))
-        if p["review"]:
-            # Schema 3 readers require the blank immediately after the body.
-            insert_at = len(result) - int(model["schema"] == FRAGMENT_SCHEMA)
-            result.insert(insert_at, f"REVIEW {pid} "+j(p["review"]))
+        if p["review"] and model["schema"] != FRAGMENT_SCHEMA:
+            result.append(f"REVIEW {pid} "+j(p["review"]))
     for r in model["rejected_links"]:
         result.append("REJECTED "+j(r))
     for m in model["moves"]:
@@ -194,6 +194,17 @@ def _parse_compact(text):
     seen=set()
     records = iter(lines[2:])
     for line in records:
+        inline_review = None
+        if model["schema"] == FRAGMENT_SCHEMA and line.startswith("REVIEW "):
+            _, pid, notes = line.split(" ", 2)
+            if pid not in lookup:
+                line = next(records, "")
+                if not PID.fullmatch(pid) or not line.startswith(pid+" "):
+                    raise ValueError("Expected matching passage after REVIEW")
+                inline_review = json.loads(notes)
+                if not isinstance(inline_review, list):
+                    raise ValueError("Invalid review notes")
+                seen.add(("REVIEW", pid))
         if not line:
             continue
         if line.startswith("ORDER "):
@@ -246,13 +257,14 @@ def _parse_compact(text):
             counts,similarity,weight=fields[-3:]
             if not PID.fullmatch(pid) or pid in lookup or any(not r.startswith(s+":") for s,r in zip(sides,ranges)):
                 raise ValueError("Invalid or duplicate passage")
-            inline_review = None
             if not sep:
                 # A passage body occupies exactly one encoded line.
                 raw = next(records, None)
                 terminator = next(records, None)
                 if (model["schema"] == FRAGMENT_SCHEMA and terminator
                         and terminator.startswith(f"REVIEW {pid} ")):
+                    if inline_review is not None:
+                        raise ValueError("Duplicate REVIEW")
                     inline_review = json.loads(terminator.split(" ", 2)[2])
                     if not isinstance(inline_review, list):
                         raise ValueError("Invalid review notes")
