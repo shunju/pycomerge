@@ -2,6 +2,7 @@
 
 ## Changes since 0.3.0
 
+- [Benchmark] Score bounded paragraph retries against annotated book ranges.
 - [Example] Group inputs by project and move generated files to examples/output.
 - [Format] Put REVIEW immediately before its passage in schema 4.
 - [Example] Store the survey readings, intervening prose and row key.

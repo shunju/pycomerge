@@ -112,3 +112,19 @@ Several tests use the exact bytes and filenames in `examples/`. Copy files
 to a working directory before experimenting. Changing a reading can change
 passage coordinates, change IDs and the comparison fingerprint. Keep edits
 to the originals only when updating the corresponding regression examples.
+
+### Testing a local retry
+
+Run `python benchmark.py --full-books --segmentation paragraph --config benchmarks/local.json`.
+This separate experiment preserves existing links and proposes review-only
+pairs between consecutive backbone anchors. It skips intervals containing moves.
+JSON version 1 takes ordered passes with required `min_similarity`, optional
+`max_group` (1), `max_segments` per side (32) and `repeat` (1). Repetition
+stops on no additions. Each subsequent pass sees the remaining intervals.
+Crossing proposals prevent further subdivision of that interval.
+
+The separate book key uses inclusive physical ranges from the narrative
+chapter openings, two disputed title matches and seven reported prose gaps.
+A null target marks a new heading. Partial overlap is reported separately.
+These are diagnostic cases used during development. Scores say nothing
+about false links outside those ranges. Check the full candidate list.

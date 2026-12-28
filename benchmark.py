@@ -78,10 +78,15 @@ def profile(texts, segmentation, mode="min", adaptive=False, markdown_tables=Fal
     return result
 
 
-def benchmark_full_books(segmentation="line", detailed=False, adaptive=False, markdown_tables=False):
+def full_books():
     paths = [ROOT / "examples" / "frankenstein" / f"frankenstein-{year}.txt"
              for year in (1818, 1831)]
     texts = [read_text(path) for path in paths]
+    return texts
+
+
+def benchmark_full_books(segmentation="line", detailed=False, adaptive=False, markdown_tables=False):
+    texts = full_books()
     if detailed:
         print(json.dumps(profile(texts, segmentation, adaptive=adaptive, markdown_tables=markdown_tables)))
         return
@@ -106,7 +111,18 @@ def main():
     parser.add_argument("--segmentation", choices=("line", "paragraph"), default="line")
     parser.add_argument("--adaptive", action="store_true", help="Enable fragment matching")
     parser.add_argument("--profile", action="store_true", help="One JSON record per case")
+    parser.add_argument("--config", type=Path, help="Full-book paragraph retry experiment")
     args = parser.parse_args()
+    if args.config:
+        from benchmarks.local import config, run
+        if not args.full_books or args.segmentation != "paragraph" or args.adaptive or args.markdown_tables or args.profile:
+            parser.error("--config requires --full-books --segmentation paragraph alone")
+        try:
+            steps = config(json.loads(read_text(args.config)))
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
+        print(json.dumps(run(full_books(), steps)))
+        return
     if args.full_books:
         benchmark_full_books(args.segmentation, args.profile, args.adaptive, args.markdown_tables)
         return
