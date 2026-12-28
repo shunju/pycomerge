@@ -8,7 +8,7 @@
 - Batch candidate scoring and index alternatives by matching interval.
 - [Feature] Match rows independently with --markdown-tables.
 - Add a four-reading water survey benchmark with known row identities.
-- Add experimental --adaptive matching with schema 4 character spans.
+- Add --adaptive matching with sparse schema 4 fragment offsets.
 - Resolve competing repeated passages using distinctive neighbours.
 - Replay Jin editorial decisions in both modes with and without fragments.
 - Accept the exact omitted reading as evidence for whole-passage deletion.

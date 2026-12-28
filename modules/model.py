@@ -90,7 +90,7 @@ def fingerprint(model: dict) -> str:
     return digest(json.dumps(model, sort_keys=True, ensure_ascii=False, separators=(",", ":")))
 
 
-def character_spans(model):
+def character_spans(model, *, fragments_only=False):
     """Derive half-open offsets and check physical labels even on shared lines."""
     from .matching import PHYSICAL_LINES, segment_text
     passages = {p["pid"]: p for p in model["passages"]}
@@ -112,7 +112,10 @@ def character_spans(model):
                     or p["lines"][side] != [line, line + len(lines)-1]
                     or p["line_counts"][side] != sum(bool(t.strip()) for t in lines)):
                 raise ValueError(f"Invalid fragment geometry for {pid}, source {side}")
-            spans[side][pid] = [offset, end]
+            starts_inside = offset > 0 and text[offset-1] not in "\r\n"
+            ends_inside = end < len(text) and text[end-1] not in "\r\n"
+            if not fragments_only or starts_inside or ends_inside:
+                spans[side][pid] = [offset, end]
             offset = end
             line += len(lines) - int(not raw.endswith(("\r", "\n")))
     return spans
@@ -150,7 +153,11 @@ def validate_geometry(model, passages):
     sides = source_labels(model)
     if model["schema"] == FRAGMENT_SCHEMA:
         spans = model.get("spans")
-        if spans != character_spans(model) or any(
+        # Accept the first experimental writer's complete offset map too.
+        expected = character_spans(model, fragments_only=True)
+        if spans != expected and spans != character_spans(model):
+            raise ValueError("Invalid source character spans")
+        if any(
                 type(x) is not int for row in spans.values() for span in row.values() for x in span):
             raise ValueError("Invalid source character spans")
     else:

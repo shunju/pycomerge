@@ -162,11 +162,11 @@ affect appearance. The viewer is review-only, not an interchange format.
 ## Schema 4 (experimental)
 
 The compact header is `pycomerge 4`. META (or the JSON root) adds
-`spans[source][passage]` for each present passage, e.g. `[12,37]`.
+`spans[source][passage]` only for fragments starting or ending inside a physical line, e.g. `[12,37]`.
 Offsets are zero-based Unicode code points in the unmodified source,
 start inclusive and end exclusive. CRLF counts as two. The prefix precedes
 the first span. In source order, slices partition the remainder exactly.
-Readers check them against the selected readings and source digest.
+A source with no split lines has an empty offset map. Derive other offsets by accumulating raw lengths in source order after the prefix. Readers check them against the selected readings and source digest.
 Physical line ranges may overlap at a fragment boundary. Line counts
 count nonblank lines touched within each fragment and need not sum to
 the document line count. The merger inserts no separators. Inspect joins

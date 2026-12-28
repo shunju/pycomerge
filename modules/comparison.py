@@ -173,8 +173,9 @@ def compare(*inputs: str, settings: Settings=Settings(), presentation_order="aut
     number_changes(model,group_repeated)
     if adaptive:
         from .model import character_spans
-        model["schema"] = FRAGMENT_SCHEMA
-        model["spans"] = character_spans(model)
+        spans = character_spans(model, fragments_only=True)
+        if any(spans.values()):
+            model.update(schema=FRAGMENT_SCHEMA, spans=spans)
     if timings is not None:
         timings["presentation"] = perf_counter()-start
     for s,t in texts.items():

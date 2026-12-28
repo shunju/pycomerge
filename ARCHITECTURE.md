@@ -54,7 +54,7 @@ The CLI, example generator and benchmark are separate entry points.
 Functions are preferred over service classes. Frozen dataclasses are used
 for bounded typed records (e.g. Settings, Segment, Candidate, Link and
 Decision); nested dictionaries and lists are used for the serializable model.
-Both schemas share a pipeline. Schema 4 adds validated character spans.
+Both schemas share a pipeline. Schema 4 adds validated character spans only for shared physical lines. Unsplit comparisons remain schema 3.
 There is no database, network call, external LLM dependency or implicit
 stateful service.
 

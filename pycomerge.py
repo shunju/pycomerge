@@ -76,7 +76,7 @@ def main(argv: list[str] | None = None) -> int:
                                   "or lexical to pick the source whose text sorts first "
                                   "(default: %(default)s).")
     compare_cmd.add_argument("--adaptive", action="store_true",
-                             help="Split interrupted passages at supported word boundaries (schema 4)")
+                             help="Split interrupted passages at supported word boundaries (schema 4 only for split lines)")
     compare_cmd.add_argument("--markdown-tables", action="store_true",
                         help="Recognise Markdown pipe tables and preserve row boundaries")
     compare_cmd.add_argument("--segmentation", choices=("line", "paragraph"), default="line",

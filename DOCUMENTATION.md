@@ -146,7 +146,7 @@ text and line endings for reconstruction.
 | `--json PATH` | Write the same comparison as structured JSON, suitable for programmatic use. |
 | `--html PATH` | Write a standalone HTML viewer for review. |
 | `--segmentation {line,paragraph}` | Choose initial matching units (default line). |
-| `--adaptive` | Allow supported fragment boundaries and write schema 4. |
+| `--adaptive` | Allow supported fragment boundaries and write schema 4 for split lines. |
 | `--presentation-order MODE` | Choose which source's passage order guides display and change numbering. `auto` uses a score based on moved passages. `lexical` picks the source whose full text sorts first. An available label such as `B` selects that source. The default is `auto`. The merge applies its own placement decisions. |
 | `--group-repeated` | Enable experimental shared decisions for repeated text differences with identical alternatives and matching adjacent shared characters. See [experimental groups](FORMAT.md#experimental-groups). |
 | `--cluster-similarity-mode {min,mean}` | In a multi-source cluster, require the minimum pairwise similarity (default) or the mean to meet the threshold. `mean` may retain weaker individual pairs and flags them for review. |
@@ -254,7 +254,7 @@ See the [four-source mock review](examples/jin-review/README.md) for complete de
 Try `python pycomerge.py compare examples/Jin2023-*.txt --adaptive -o jin.txt --html jin.html`.
 The two pieces around Granite's affiliations can then match distinct
 fragments of the other sources. Combine with either segmentation mode.
-This experimental switch always writes schema 4. Keep the corresponding
+This experimental switch writes schema 4 only when a physical line is shared. Keep the corresponding
 reader and obtain fresh decisions. Inspect the fragment junctions before use.
 
 ### Markdown tables

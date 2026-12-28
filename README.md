@@ -15,7 +15,7 @@ python pycomerge.py merge comparison.txt decisions.json -o merged.txt
 
 Use `-o` for compact text and `--json` for JSON. You can request either format
 on its own. Source labels follow the order of the input files. The default is schema 3. Experimental `--adaptive` writes
-schema 4, which requires this newer reader. Regenerate comparisons from the source texts when moving from
+schema 4 only for passages sharing a physical line. Regenerate comparisons from the source texts when moving from
 schema 2.
 
 ## Examples

@@ -42,6 +42,8 @@ def test_interrupted_jin(mode):
     halves = [p for p in m["passages"] if (p["lines"]["A"] or [0])[0] == 14]
     assert [p["lines"]["B"][0] for p in halves] == [20, 28]
     assert all(all(p["lines"].values()) for p in halves)
+    assert m["spans"]["B"] == {}
+    assert len(m["spans"]["A"]) == 2
     x, y = [m["spans"]["A"][p["pid"]] for p in halves]
     assert x[1] == y[0] and inputs[0][y[0]:].startswith("to metal centers")
     assert f"chars [{x[0]}, {x[1]})" in render_html(m, javascript=False)
@@ -92,3 +94,9 @@ def test_percentages_use_each_readings_own_length():
     assert stats["AB"]["left_matched_pct"] == 100
     assert stats["AB"]["right_matched_pct"] == 90.91
     assert stats["AC"]["right_matched_pct"] is None
+
+
+def test_no_fragment_keeps_whole_line_schema():
+    from .helpers import roundtrip
+    m = roundtrip("first\nsecond\n", "first\nthird\n", adaptive=True)
+    assert m["schema"] == 3 and "spans" not in m
