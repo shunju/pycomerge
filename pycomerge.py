@@ -75,6 +75,8 @@ def main(argv: list[str] | None = None) -> int:
                                   "Use A–D for a specific source, auto to pick based on moved passages, "
                                   "or lexical to pick the source whose text sorts first "
                                   "(default: %(default)s).")
+    compare_cmd.add_argument("--segmentation", choices=("line", "paragraph"), default="line",
+                             help="Start with nonblank lines or blank-line-separated paragraphs")
     compare_cmd.add_argument("--group-repeated", action="store_true",
                              help="Allow one editorial decision for repeated text differences "
                                   "with the same alternatives and matching adjacent characters")
@@ -87,8 +89,8 @@ def main(argv: list[str] | None = None) -> int:
     matching_help = {
         "min_similarity": "Minimum normalised similarity for a candidate match",
         "min_weight": "Minimum candidate weight for matching",
-        "max_group": "Maximum number of nonblank lines in a matched group (1–5)",
-        "group_penalty": "Weight subtracted for each extra line in a grouped candidate",
+        "max_group": "Maximum number of segments in a matched group (1–5)",
+        "group_penalty": "Weight subtracted for each extra segment in a grouped candidate",
         "ambiguity_margin": "Relative weight margin for flagging alternative candidates",
         "review_similarity": "Similarity below which an accepted pair is flagged for review",
     }
@@ -149,7 +151,7 @@ def main(argv: list[str] | None = None) -> int:
             if not any((args.output, args.json, args.html)):
                 raise ValueError("Supply at least one of -o, --json or --html")
             settings = Settings(**{k: getattr(args, k) for k in vars(Settings())})
-            model = compare(*(read_text(p) for p in args.inputs), settings=settings,
+            model = compare(*(read_text(p) for p in args.inputs), settings=settings, segmentation=args.segmentation,
                             cluster_similarity_mode=args.cluster_similarity_mode,
                             presentation_order=args.presentation_order, group_repeated=args.group_repeated)
             model["source_names"] = dict(zip(model["sources"], (p.name for p in args.inputs)))

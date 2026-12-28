@@ -235,3 +235,12 @@ Specify `--format` explicitly. The output filename extension is optional.
   warnings. Command errors exit with status 2. If a later write fails, files
   already marked complete remain available. Check the progress messages
   before retrying.
+
+### Paragraph segmentation
+
+Use `python pycomerge.py compare examples/frankenstein-1818.txt examples/frankenstein-1831.txt --segmentation paragraph`
+to group consecutive nonblank lines before matching. Supply the desired output
+options as for line mode. The default `--segmentation line` preserves row-level
+matching. Paragraphs can recover hard-wrapped prose but may combine whole
+tables or entire files without blank lines. Group limits and penalties apply
+to segments. Recreate decisions when the comparison changes.

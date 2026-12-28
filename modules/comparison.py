@@ -2,16 +2,16 @@
 from __future__ import annotations
 
 from collections import defaultdict
-from .matching import Settings, normalized, segment_text, group_text, physical_range
+from .matching import PHYSICAL_LINES, Settings, normalized, segment_text, group_text, physical_range
 from .clustering import cluster_sources, intervals, pair_scores, aggregate
 from .model import SCHEMA_VERSION, SIDES, counter, digest, part_lists, reconstruct
 from .textdiff import diff_parts, markup_dependencies
 from .ordering import stable_backbone, move_groups, presentation_scores, choose_presentation, display_order, group_location
 
 
-def align_passages(texts, orientation, settings, mode, timings):
+def align_passages(texts, orientation, settings, mode, timings, segmentation):
     sides=list(texts)
-    split={s:segment_text(t) for s,t in texts.items()}
+    split={s:segment_text(t, segmentation) for s,t in texts.items()}
     segments={s:pair[1] for s,pair in split.items()}
     clusters,owner,links,rejected=cluster_sources(texts,segments,orientation,settings,mode,timings)
     pid_by_cluster={c:f"P{i:03}" for i,c in enumerate(clusters,1)}
@@ -48,7 +48,7 @@ def align_passages(texts, orientation, settings, mode, timings):
         if 1<len(present)<len(sides):
             presence.append({"id":None,"passage":pid,**{s:"present" if s in present else "absent" for s in sides}})
         passages.append({"pid":pid,"lines":{s:physical_range(segments[s],spans[s]) for s in sides},
-            "line_counts":{s:len(spans[s]) for s in sides},"similarity":round(score,6) if score is not None else None,
+            "line_counts":{s:sum(bool(line.strip()) for line in PHYSICAL_LINES.findall(readings.get(s, ""))) for s in sides},"similarity":round(score,6) if score is not None else None,
             "weight":round(sum(l.candidate.weight for l in valid_links),3) if valid_links else None,
             "review":list(dict.fromkeys(notes)),"parts":parts})
         dependencies.extend({"passage":pid,"ids":list(pair)} for pair in markup_dependencies(parts,present))
@@ -117,13 +117,15 @@ def number_changes(model,grouped):
 
 
 def compare(*inputs: str, settings: Settings=Settings(), presentation_order="auto",
-            group_repeated=False, cluster_similarity_mode="min", timings=None):
+            group_repeated=False, cluster_similarity_mode="min", timings=None, segmentation="line"):
     """Compare two to four independent source texts. Labels follow argument order."""
     if not 2<=len(inputs)<=4:
         raise ValueError("Supply two to four sources")
     texts=dict(zip(SIDES,inputs))
     orientation=sorted(texts,key=lambda s:texts[s].encode("utf-8"))
-    model=align_passages(texts,orientation,settings,cluster_similarity_mode,timings)
+    model=align_passages(texts,orientation,settings,cluster_similarity_mode,timings,segmentation)
+    if segmentation != "line":
+        model["settings"]["segmentation"] = segmentation
     groups=move_groups(model)
     scores=presentation_scores(model,groups)
     side=choose_presentation(model,scores,presentation_order,orientation)

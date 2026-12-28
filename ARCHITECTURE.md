@@ -312,3 +312,10 @@ optimality does not imply optimal n-way
 clustering, and successful source reconstruction does not establish that
 the chosen correspondences are accurate. A real-browser visual review and
 systematic corpus accuracy evaluation remain necessary.
+
+### Matching units
+
+Line and paragraph modes share the same candidate and clustering pipeline.
+Paragraph starts follow blank lines, including whitespace-only separators.
+Neither mode normalizes raw bytes. Schema 3 counts nonblank physical lines
+inside each passage independently of the number of matching units.

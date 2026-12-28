@@ -56,13 +56,17 @@ class Candidate:
     length: int
 
 
-def segment_text(text: str) -> tuple[str, list[Segment]]:
+def segment_text(text: str, mode="line") -> tuple[str, list[Segment]]:
     """Attach blank lines to the preceding nonblank line; keep a leading prefix."""
+    if mode not in ("line", "paragraph"):
+        raise ValueError(f"Unknown segmentation: {mode}")
     lines = PHYSICAL_LINES.findall(text)
     starts = [i for i, line in enumerate(lines) if line.strip()]
     if not starts:
         return text, []
     prefix = "".join(lines[:starts[0]])
+    if mode == "paragraph":
+        starts = [i for i in starts if i == 0 or not lines[i-1].strip()]
     segments = [
         Segment("".join(lines[i:j]), i + 1, j)
         for i, j in zip(starts, starts[1:] + [len(lines)])
