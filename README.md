@@ -87,7 +87,7 @@ lengths before optional `--adaptive` cuts. Peak KiB reports the cumulative
 process high-water mark on Linux/macOS, null elsewhere. Run one fresh process
 per full-book measurement for comparable memory values. For each pair, exact Unicode characters in a minimum-edit alignment
 within corresponding passages count once in backbone, moved, or other
-(prefix and remaining passages). Left/right only include substitutions,
+(prefix and remaining passages). `unmatched_left` and `unmatched_right` include substitutions,
 whitespace and unpaired material. Each source length equals shared plus
 its own unmatched count. This measures coverage, not correctness. Repeated
 text can match the wrong occurrence. Compare against known correspondences.
@@ -101,3 +101,7 @@ Each pair of source rows in one passage counts as a possible link.
 A whole-table passage therefore produces many ambiguous row pairs,
 not necessarily wrong text. Wrong-table counts detect leakage between
 similar surveys. Inspect the exported readings for cell edits and units.
+
+In the profile, left and right follow the two source labels in the pair.
+`left_matched_pct` and `right_matched_pct` divide shared characters by each
+source's length, rounded to two decimals (null for an empty source).

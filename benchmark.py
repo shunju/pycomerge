@@ -37,7 +37,7 @@ def coverage(model):
     anchors = set(model["backbone"])
     moved = {pid for group in model["moves"] for pid in group["passages"]}
     for a, b in combinations(model["sources"], 2):
-        counts = dict(backbone=0, moved=0, other=0, left_only=0, right_only=0)
+        counts = dict(backbone=0, moved=0, other=0, unmatched_left=0, unmatched_right=0)
         for p in [dict(pid=None, parts=model["prefix"])] + model["passages"]:
             x, y = (read_parts(p["parts"], lambda _: s) if p["pid"] is None or p["lines"][s] else ""
                     for s in (a, b))
@@ -45,8 +45,12 @@ def coverage(model):
             pid = p["pid"]
             bucket = "moved" if pid in moved else "backbone" if pid in anchors else "other"
             counts[bucket] += equal
-            counts["left_only"] += len(x)-equal
-            counts["right_only"] += len(y)-equal
+            counts["unmatched_left"] += len(x)-equal
+            counts["unmatched_right"] += len(y)-equal
+        shared = counts["backbone"] + counts["moved"] + counts["other"]
+        for side in ("left", "right"):
+            length = shared + counts["unmatched_" + side]
+            counts[side + "_matched_pct"] = round(100 * shared / length, 2) if length else None
         yield a+b, counts
 
 

@@ -25,7 +25,7 @@ def test_pair_coverage():
     assert stats["AB"]["moved"] == 6
     for pair, row in stats.items():
         shared = sum(row[k] for k in ("backbone", "moved", "other"))
-        for side, key in zip(pair, ("left_only", "right_only")):
+        for side, key in zip(pair, ("unmatched_left", "unmatched_right")):
             assert shared + row[key] == len(texts["ABC".index(side)])
 
 
@@ -65,9 +65,11 @@ def test_profile_reports_blocks_and_case_totals():
     result = profile(["\n", "a\nb\n"], "paragraph", adaptive=True)
     assert result["segments"] == [0, 1]
     assert result["longest"] == [0, 4]
-    assert result["coverage"]["AB"]["right_only"] == 4
+    assert result["coverage"]["AB"]["unmatched_right"] == 4
     assert result["timings"]["candidates"] == 0
     assert result["peak_kib"] is None or result["peak_kib"] > 0
+    assert result["coverage"]["AB"]["right_matched_pct"] == 0
+    assert result["coverage"]["AB"]["left_matched_pct"] == 0
 
 
 def test_rewrapped_bookkeeping_paragraph():
@@ -81,3 +83,12 @@ def test_rewrapped_bookkeeping_paragraph():
     assert p["lines"]["B"] == [112, 129]
     assert p["line_counts"] == {"A": 17, "B": 17}
     assert p["similarity"] > .94
+
+
+
+def test_percentages_use_each_readings_own_length():
+    from benchmark import coverage
+    stats = dict(coverage(compare("abcdefghij", "abcdefghij!", "")))
+    assert stats["AB"]["left_matched_pct"] == 100
+    assert stats["AB"]["right_matched_pct"] == 90.91
+    assert stats["AC"]["right_matched_pct"] is None
