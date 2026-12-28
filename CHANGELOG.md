@@ -6,22 +6,22 @@
 - [Example] Store the survey readings, intervening prose and row key.
 - [Example] Apply editorial corrections to the Jin replay and review notes.
 - [Benchmark] Report matched percentages and rename unmatched counts.
-- Batch candidate scoring and index alternatives by matching interval.
-- [Feature] Match rows independently with --markdown-tables.
-- Add a four-reading water survey benchmark with known row identities.
-- Add --adaptive matching with sparse schema 4 fragment offsets.
-- Resolve competing repeated passages using distinctive neighbours.
-- Replay Jin editorial decisions in both modes with and without fragments.
-- Accept the exact omitted reading as evidence for whole-passage deletion.
-- Avoid redundant inversion scans and chain copies for long comparisons.
-- Report stage times, peak memory and pairwise character coverage.
-- Compare blank-line-separated paragraphs with --segmentation paragraph.
-- Reject shared output paths and require opt-in to overwrite an input.
-- all commands: Write output files to temp. staging directory and replace atomically. Report output progress before and after file write.
-- `merge`: Print warnings before writing output files.
-- Expand CLI help and add a command guide with a worked merge tutorial.
-- Validate comparison source ranges, line counts and finite matching settings.
-- Guide users to a compatible release when a comparison schema is unsupported.
+- [Performance] Batch candidate scoring and index alternatives by matching interval.
+- [Feature] [Feature] Match rows independently with --markdown-tables.
+- [Example] Add a four-reading water survey benchmark with known row identities.
+- [Feature] Add --adaptive matching with sparse schema 4 fragment offsets.
+- [Fix] Resolve competing repeated passages using distinctive neighbours.
+- [Example] Replay Jin editorial decisions in both modes with and without fragments.
+- [Fix] Accept the exact omitted reading as evidence for whole-passage deletion.
+- [Performance / ordering] Avoid redundant inversion scans and chain copies for long comparisons.
+- [Benchmark] Report stage times, peak memory and pairwise character coverage.
+- [Feature / --segmentation] Compare blank-line-separated paragraphs with --segmentation paragraph.
+- [Fix] Reject shared output paths and require opt-in to overwrite an input.
+- [CLI] Stage output files, replace each atomically and report progress.
+- [CLI] `merge`: Print warnings before writing output files.
+- [Docs] Expand CLI help and add a command guide with a worked merge tutorial.
+- [Fix] Validate comparison source ranges, line counts and finite matching settings.
+- [Docs] Guide users to a compatible release when a comparison schema is unsupported.
 
 ## 0.3.0
 
