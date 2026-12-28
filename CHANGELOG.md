@@ -4,7 +4,7 @@
 
 - [Example] Correct shared notation in all four Jin decision replays.
 - [Feature] Review literal corrections and alignment objections during merge.
-- [Benchmark] Score bounded paragraph retries against annotated book ranges.
+- [Benchmark] Score local retries and short label alternatives against book ranges.
 - [Example] Group inputs by project and move generated files to examples/output.
 - [Format] Put REVIEW immediately before its passage in schema 4.
 - [Example] Store the survey readings, intervening prose and row key.

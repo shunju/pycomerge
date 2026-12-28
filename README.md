@@ -128,3 +128,13 @@ chapter openings, two disputed title matches and seven reported prose gaps.
 A null target marks a new heading. Partial overlap is reported separately.
 These are diagnostic cases used during development. Scores say nothing
 about false links outside those ranges. Check the full candidate list.
+
+The independent `context` diagnostic reopens short labels (up to 48
+characters) between shared long readings (at least 120 characters).
+It uses unique first or longest words in the same interval and skips
+conflicting alternatives. Its scores simulate replacing incident links
+only. These exploratory limits and features were tried on the book itself.
+Do not infer accuracy on other works or automatically accept the proposals.
+For example, the open interval before the first long anchor can pair
+a London imprint with a London dateline. Matching a shared word alone
+does not establish the same editorial function.

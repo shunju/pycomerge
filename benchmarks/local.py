@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from time import perf_counter
 
+from .context import proposals
 from modules.comparison import compare
 from modules.matching import Settings, PHYSICAL_LINES
 from modules.model import read_text, reconstruct, digest
@@ -111,6 +112,12 @@ def run(texts, steps):
     key = json.loads(read_text(Path(__file__).with_name("book-key.json")))
     result = dict(version=1, sources=list(map(digest,texts)), passes=list(map(asdict,steps)),
                   baseline=assess(pairs,key), baseline_seconds=perf_counter()-start, runs=[])
+    alternatives = list(proposals(model))
+    # Replace incident edges in a diagnostic copy only.
+    touched = {s:{tuple(p[s]) for p in alternatives} for s in "AB"}
+    revised = [(a,b) for a,b in pairs if tuple(a) not in touched["A"] and tuple(b) not in touched["B"]]
+    revised.extend((p["A"],p["B"]) for p in alternatives)
+    result["context"] = dict(candidates=alternatives, scores=assess(revised,key))
     for index,step in enumerate(steps):
         for _ in range(step.repeat):
             start = perf_counter()

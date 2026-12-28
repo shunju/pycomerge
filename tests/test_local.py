@@ -22,3 +22,14 @@ def test_closed_gaps_and_stability():
 def test_partial_is_not_exact():
     result = assess([([1,3],[2,5])], {"sample":[[[1,2],[2,3]], [None,[4,5]]]})
     assert result["sample"]["partial"] == result["sample"]["wrong"] == 1
+
+
+def test_context_checks_same_interval_without_number_rules():
+    first = "Before the first section. "*8
+    second = "Between the two sections. "*8
+    last = "Epilogue and references. "*8
+    texts = ["\n\n".join([first,x,second,y,last]) for x,y in
+             [("Section Alpha","Section Beta"),("Section Beta","Section Gamma")]]
+    result = run(texts,[])
+    pairs = [(p["A"],p["B"]) for p in result["context"]["candidates"]]
+    assert ([3,4],[3,4]) in pairs and ([7,8],[7,8]) in pairs
