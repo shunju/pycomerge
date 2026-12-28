@@ -1,22 +1,21 @@
-from water_report import reading, tables, score
+from water_report import readings, score
 from modules.comparison import compare
 
 
 def test_water_answer_key():
-    report = list(tables())
+    a, key = readings()["A"]
+    report = {n for n,_ in key.values()}
     assert len(report) == 10
-    for _, header, rows in report:
-        assert 8 <= len(rows) <= 30
-        assert all(len(row) == len(header) for row in rows)
-    a, key = reading("A")
-    assert len(key) == sum(len(rows) for _, _, rows in report)
+    for n in report:
+        assert 8 <= sum(t == n for t,_ in key.values()) <= 30
+    assert len(key) == len(set(key.values()))
     assert score(compare(a, a), {"A": key, "B": key}) == dict(
         correct=len(key), missed=0, wrong_table=0, wrong_row=0)
 
 
 def test_table_matching_disambiguates_seasonal_rows():
     from .helpers import roundtrip
-    data = {s: reading(s) for s in "ABCD"}
+    data = readings()
     keys = {s:k for s,(_,k) in data.items()}
     model = roundtrip(*(t for t,_ in data.values()), segmentation="table")
     stats = score(model, keys)

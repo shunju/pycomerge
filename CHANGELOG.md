@@ -2,6 +2,7 @@
 
 ## Changes since 0.3.0
 
+- [Example] Store the survey readings, intervening prose and row key.
 - [Example] Apply editorial corrections to the Jin replay and review notes.
 - [Benchmark] Report matched percentages and rename unmatched counts.
 - Batch candidate scoring and index alternatives by matching interval.

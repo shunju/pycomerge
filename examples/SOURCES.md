@@ -72,5 +72,5 @@ The [mock Jin review](jin-review/README.md) combines the four Jin2023
 transcriptions under the same CC BY 4.0 attribution above. It changes
 formatting, paragraph order and selected readings, and removes OCR debris.
 
-The Alder catchment survey in water_report.py is original fictional test
+The Alder catchment survey in water-report/ is original fictional test
 data. Its measurements, stations and QC records have no observational basis.

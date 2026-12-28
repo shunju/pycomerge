@@ -260,8 +260,8 @@ reader and obtain fresh decisions. Inspect the fragment junctions before use.
 ### Markdown tables
 
 Use `--segmentation table` to match line by line while keeping rows of
-confidently paired pipe tables together. Try `python water_report.py --export water`
-then `python pycomerge.py compare water/*.md --segmentation table -o survey.txt`.
+confidently paired pipe tables together. Try `python water_report.py`
+then `python pycomerge.py compare examples/water-report/*.md --segmentation table -o survey.txt`.
 Matching uses a nearby Table caption and column names. Review ambiguous
 blocks, flipped columns, changed units and conversions to prose manually.
 The option preserves the source text and does not reconstruct missing cells.
