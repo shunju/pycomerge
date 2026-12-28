@@ -77,8 +77,10 @@ def main(argv: list[str] | None = None) -> int:
                                   "(default: %(default)s).")
     compare_cmd.add_argument("--adaptive", action="store_true",
                              help="Split interrupted passages at supported word boundaries (schema 4)")
-    compare_cmd.add_argument("--segmentation", choices=("line", "paragraph", "table"), default="line",
-                             help="Match lines, blank-line paragraphs or captioned Markdown table rows")
+    compare_cmd.add_argument("--markdown-tables", action="store_true",
+                        help="Recognise Markdown pipe tables and preserve row boundaries")
+    compare_cmd.add_argument("--segmentation", choices=("line", "paragraph"), default="line",
+                             help="Match physical lines or blank-line paragraphs")
     compare_cmd.add_argument("--group-repeated", action="store_true",
                              help="Allow one editorial decision for repeated text differences "
                                   "with the same alternatives and matching adjacent characters")
@@ -153,7 +155,7 @@ def main(argv: list[str] | None = None) -> int:
             if not any((args.output, args.json, args.html)):
                 raise ValueError("Supply at least one of -o, --json or --html")
             settings = Settings(**{k: getattr(args, k) for k in vars(Settings())})
-            model = compare(*(read_text(p) for p in args.inputs), settings=settings, segmentation=args.segmentation, adaptive=args.adaptive,
+            model = compare(*(read_text(p) for p in args.inputs), settings=settings, segmentation=args.segmentation, adaptive=args.adaptive, markdown_tables=args.markdown_tables,
                             cluster_similarity_mode=args.cluster_similarity_mode,
                             presentation_order=args.presentation_order, group_repeated=args.group_repeated)
             model["source_names"] = dict(zip(model["sources"], (p.name for p in args.inputs)))

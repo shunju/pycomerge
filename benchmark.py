@@ -63,29 +63,29 @@ def peak_kib():
     return peak // 1024 if sys.platform == "darwin" else peak
 
 
-def profile(texts, segmentation, mode="min", adaptive=False):
+def profile(texts, segmentation, mode="min", adaptive=False, markdown_tables=False):
     timings = {}
     start = perf_counter()
-    model = compare(*texts, timings=timings, segmentation=segmentation, cluster_similarity_mode=mode, adaptive=adaptive)
+    model = compare(*texts, timings=timings, segmentation=segmentation, cluster_similarity_mode=mode, adaptive=adaptive, markdown_tables=markdown_tables)
     timings["total"] = perf_counter()-start
-    blocks = [segment_text(t, segmentation)[1] for t in texts]
+    blocks = [segment_text(t, segmentation, markdown_tables=markdown_tables)[1] for t in texts]
     result = dict(segmentation=segmentation, segments=list(map(len, blocks)),
                   longest=[max((len(s.raw) for s in group), default=0) for group in blocks],
                   timings=timings, coverage=dict(coverage(model)),
                   rejected=len(model["rejected_links"]), decisions=len(changes(model)))
-    result.update(peak_kib=peak_kib(), adaptive=adaptive, passages=len(model["passages"]))
+    result.update(markdown_tables=markdown_tables, peak_kib=peak_kib(), adaptive=adaptive, passages=len(model["passages"]))
     return result
 
 
-def benchmark_full_books(segmentation="line", detailed=False, adaptive=False):
+def benchmark_full_books(segmentation="line", detailed=False, adaptive=False, markdown_tables=False):
     paths = sorted((ROOT / "benchmark_inputs").glob("frankenstein-*.txt"))
     texts = [read_text(path) for path in paths]
     if detailed:
-        print(json.dumps(profile(texts, segmentation, adaptive=adaptive)))
+        print(json.dumps(profile(texts, segmentation, adaptive=adaptive, markdown_tables=markdown_tables)))
         return
     start = perf_counter()
     timings = {}
-    model = compare(*texts, timings=timings, segmentation=segmentation, adaptive=adaptive)
+    model = compare(*texts, timings=timings, segmentation=segmentation, adaptive=adaptive, markdown_tables=markdown_tables)
     assert all(reconstruct(model, side) == text for side, text in zip("AB", texts))
     print("Physical lines per source:", [len(text.splitlines()) for text in texts])
     print(f"Pairwise: {timings['pairwise']:.3f}s")
@@ -99,16 +99,18 @@ def main():
         "--full-books", action="store_true",
         help="Compare the full historical editions (computationally costly)",
     )
-    parser.add_argument("--segmentation", choices=("line", "paragraph", "table"), default="line")
+    parser.add_argument("--markdown-tables", action="store_true",
+                        help="Recognise Markdown pipe tables and preserve row boundaries")
+    parser.add_argument("--segmentation", choices=("line", "paragraph"), default="line")
     parser.add_argument("--adaptive", action="store_true", help="Enable fragment matching")
     parser.add_argument("--profile", action="store_true", help="One JSON record per case")
     args = parser.parse_args()
     if args.full_books:
-        benchmark_full_books(args.segmentation, args.profile, args.adaptive)
+        benchmark_full_books(args.segmentation, args.profile, args.adaptive, args.markdown_tables)
         return
     if args.profile:
         for name, paths, mode in cases():
-            print(json.dumps(dict(case=name, **profile([read_text(p) for p in paths], args.segmentation, mode, args.adaptive))))
+            print(json.dumps(dict(case=name, **profile([read_text(p) for p in paths], args.segmentation, mode, args.adaptive, args.markdown_tables))))
         return
     print("case,clusters,text_and_structural_decisions,presence,moves,rejected_links,review_passages,weak_pairs,pairwise_s,reconcile_s,total_s")
     for name, paths, mode in cases():
@@ -117,7 +119,7 @@ def main():
         for _ in range(3):
             timings = {}
             start = perf_counter()
-            model = compare(*texts, cluster_similarity_mode=mode, segmentation=args.segmentation, adaptive=args.adaptive, timings=timings)
+            model = compare(*texts, cluster_similarity_mode=mode, segmentation=args.segmentation, adaptive=args.adaptive, markdown_tables=args.markdown_tables, timings=timings)
             measurements.append((timings["pairwise"], timings["reconciliation"], perf_counter() - start))
         weak = sum(note.startswith("Mean accepted weak pair") for p in model["passages"] for note in p["review"])
         review = {p["pid"] for p in model["passages"] if p["review"]}

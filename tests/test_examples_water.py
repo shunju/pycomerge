@@ -17,7 +17,7 @@ def test_table_matching_disambiguates_seasonal_rows():
     from .helpers import roundtrip
     data = readings()
     keys = {s:k for s,(_,k) in data.items()}
-    model = roundtrip(*(t for t,_ in data.values()), segmentation="table")
+    model = roundtrip(*(t for t,_ in data.values()), markdown_tables=True)
     stats = score(model, keys)
     assert stats["wrong_table"] == stats["wrong_row"] == 0
     assert stats["missed"] == 30  # ten prose rows vs three tables
@@ -25,5 +25,12 @@ def test_table_matching_disambiguates_seasonal_rows():
 
 def test_repeated_caption_keeps_uncertainty_visible():
     t = "Table 1\n\n| key | name |\n| --- | --- |\n| x | y |\n\n"
-    m = compare(t+t, t, segmentation="table")
+    m = compare(t+t, t, markdown_tables=True)
     assert any("Table identity uncertain" in note for p in m["passages"] for note in p["review"])
+
+
+def test_table_rows_with_paragraphs_and_adaptive():
+    from .helpers import roundtrip
+    text = "Prose\nwraps\n\nTable 1\n\n| x | y |\n|---|---|\n| 1 | 2 |\n| 3 | 4 |\n"
+    m = roundtrip(text, text, segmentation="paragraph", markdown_tables=True, adaptive=True)
+    assert [p["line_counts"]["A"] for p in m["passages"]] == [2, 1, 1, 1, 1, 1]

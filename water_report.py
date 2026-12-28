@@ -34,12 +34,12 @@ def score(m, keys):
 
 def main():
     data = readings()
-    for mode in ("line", "paragraph", "table"):
+    for mode, tables in (("line", False), ("paragraph", False), ("line", True), ("paragraph", True)):
         start = perf_counter()
-        m = compare(*(t for t,_ in data.values()), segmentation=mode)
+        m = compare(*(t for t,_ in data.values()), segmentation=mode, markdown_tables=tables)
         elapsed = perf_counter()-start
         assert all(reconstruct(m,s)==t for s,(t,_) in data.items())
-        print(mode, round(elapsed,3), score(m,{s:k for s,(_,k) in data.items()}))
+        print(mode, "tables" if tables else "plain", round(elapsed,3), score(m,{s:k for s,(_,k) in data.items()}))
 
 
 if __name__ == "__main__":

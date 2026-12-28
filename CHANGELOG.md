@@ -6,7 +6,7 @@
 - [Example] Apply editorial corrections to the Jin replay and review notes.
 - [Benchmark] Report matched percentages and rename unmatched counts.
 - Batch candidate scoring and index alternatives by matching interval.
-- Pair captioned Markdown tables before aligning rows in table mode.
+- [Feature] Match rows independently with --markdown-tables.
 - Add a four-reading water survey benchmark with known row identities.
 - Add experimental --adaptive matching with schema 4 character spans.
 - Resolve competing repeated passages using distinctive neighbours.

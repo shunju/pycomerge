@@ -145,7 +145,7 @@ text and line endings for reconstruction.
 | `-o PATH` | Write the reversible compact text comparison. |
 | `--json PATH` | Write the same comparison as structured JSON, suitable for programmatic use. |
 | `--html PATH` | Write a standalone HTML viewer for review. |
-| `--segmentation {line,paragraph,table}` | Choose initial matching units (default line). |
+| `--segmentation {line,paragraph}` | Choose initial matching units (default line). |
 | `--adaptive` | Allow supported fragment boundaries and write schema 4. |
 | `--presentation-order MODE` | Choose which source's passage order guides display and change numbering. `auto` uses a score based on moved passages. `lexical` picks the source whose full text sorts first. An available label such as `B` selects that source. The default is `auto`. The merge applies its own placement decisions. |
 | `--group-repeated` | Enable experimental shared decisions for repeated text differences with identical alternatives and matching adjacent shared characters. See [experimental groups](FORMAT.md#experimental-groups). |
@@ -259,9 +259,9 @@ reader and obtain fresh decisions. Inspect the fragment junctions before use.
 
 ### Markdown tables
 
-Use `--segmentation table` to match line by line while keeping rows of
+Use `--markdown-tables` with line or paragraph segmentation to keep rows of
 confidently paired pipe tables together. Try `python water_report.py`
-then `python pycomerge.py compare examples/water-report/*.md --segmentation table -o survey.txt`.
+then `python pycomerge.py compare examples/water-report/*.md --markdown-tables -o survey.txt`.
 Matching uses a nearby Table caption and column names. Review ambiguous
 blocks, flipped columns, changed units and conversions to prose manually.
 The option preserves the source text and does not reconstruct missing cells.

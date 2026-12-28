@@ -345,7 +345,7 @@ still apply. This conservative heuristic can miss edited starts and ends.
 
 ### Markdown row matching
 
-Table mode recognizes pipe headers followed by a dash separator. Pair blocks
+With `--markdown-tables`, the parser recognizes pipe headers followed by a dash separator. Pair blocks
 by a unique case-folded caption plus sorted column names. Restrict candidates
 for those blocks to the corresponding rows' table. Match individual rows
 using the normal optimizer. Continue identical headers after page markers,

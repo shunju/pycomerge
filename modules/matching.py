@@ -59,24 +59,36 @@ class Candidate:
     length: int
 
 
-def segment_text(text: str, mode="line") -> tuple[str, list[Segment]]:
+def segment_text(text: str, mode="line", *, markdown_tables=False) -> tuple[str, list[Segment]]:
     """Attach blank lines to the preceding nonblank line; keep a leading prefix."""
-    if mode not in ("line", "paragraph", "table"):
+    if mode not in ("line", "paragraph"):
         raise ValueError(f"Unknown segmentation: {mode}")
     lines = PHYSICAL_LINES.findall(text)
     starts = [i for i, line in enumerate(lines) if line.strip()]
     if not starts:
         return text, []
     prefix = "".join(lines[:starts[0]])
-    if mode == "paragraph":
-        starts = [i for i in starts if i == 0 or not lines[i-1].strip()]
     segments = [
         Segment("".join(lines[i:j]), i + 1, j)
         for i, j in zip(starts, starts[1:] + [len(lines)])
     ]
-    if mode == "table":
+    if markdown_tables:
         from .tables import table_rows
         segments = table_rows(segments)
+    if mode == "paragraph":
+        # Only join adjacent prose. A table row always keeps its own bounds.
+        grouped = []
+        start = 0
+        for i, current in enumerate(segments):
+            if (current.table is not None or current.first != current.last
+                    or i+1 == len(segments) or segments[i+1].table is not None):
+                if start == i:
+                    grouped.append(current)
+                else:
+                    grouped.append(Segment("".join(s.raw for s in segments[start:i+1]),
+                                           segments[start].first, current.last))
+                start = i+1
+        segments = grouped
     assert prefix + "".join(s.raw for s in segments) == text
     return prefix, segments
 

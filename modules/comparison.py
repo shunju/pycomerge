@@ -11,9 +11,9 @@ from .textdiff import diff_parts, markup_dependencies
 from .ordering import stable_backbone, move_groups, presentation_scores, choose_presentation, display_order, group_location
 
 
-def align_passages(texts, orientation, settings, mode, timings, segmentation, adaptive):
+def align_passages(texts, orientation, settings, mode, timings, segmentation, adaptive, markdown_tables):
     sides=list(texts)
-    split={s:segment_text(t, segmentation) for s,t in texts.items()}
+    split={s:segment_text(t, segmentation, markdown_tables=markdown_tables) for s,t in texts.items()}
     segments={s:pair[1] for s,pair in split.items()}
     if adaptive:
         segments = split_interruptions(segments)
@@ -132,13 +132,16 @@ def number_changes(model,grouped):
 
 
 def compare(*inputs: str, settings: Settings=Settings(), presentation_order="auto",
-            group_repeated=False, cluster_similarity_mode="min", timings=None, segmentation="line", adaptive=False):
+            group_repeated=False, cluster_similarity_mode="min", timings=None, segmentation="line", adaptive=False,
+            markdown_tables=False):
     """Compare two to four independent source texts. Labels follow argument order."""
     if not 2<=len(inputs)<=4:
         raise ValueError("Supply two to four sources")
     texts=dict(zip(SIDES,inputs))
     orientation=sorted(texts,key=lambda s:texts[s].encode("utf-8"))
-    model=align_passages(texts,orientation,settings,cluster_similarity_mode,timings,segmentation,adaptive)
+    model=align_passages(texts,orientation,settings,cluster_similarity_mode,timings,segmentation,adaptive,markdown_tables)
+    if markdown_tables:
+        model["settings"]["markdown_tables"] = True
     if adaptive:
         model["settings"]["adaptive"] = True
     if segmentation != "line":
