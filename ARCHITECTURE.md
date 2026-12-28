@@ -319,3 +319,8 @@ Line and paragraph modes share the same candidate and clustering pipeline.
 Paragraph starts follow blank lines, including whitespace-only separators.
 Neither mode normalizes raw bytes. Schema 3 counts nonblank physical lines
 inside each passage independently of the number of matching units.
+
+For two readings every shared passage has positive weight. A shared
+passage outside the maximum-weight common subsequence must invert with
+an anchor, otherwise it could be inserted to increase the weight.
+This avoids building the inversion graph for two-source comparisons.

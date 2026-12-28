@@ -19,14 +19,11 @@ def maximum_weight_backbone(order_a: list[str], order_b: list[str],
     scores: list[int] = []
     chains: list[tuple[str, ...]] = []
     for i, p in enumerate(common):
-        score, chain = weights[p], (p,)
-        for j in range(i):
-            q = common[j]
-            if position[q] < position[p]:
-                alt_score, alt_chain = scores[j] + weights[p], chains[j] + (p,)
-                if alt_score > score or (alt_score == score and alt_chain < chain):
-                    score, chain = alt_score, alt_chain
-        scores.append(score)
+        best = max((scores[j] for j in range(i) if position[common[j]] < position[p]), default=0)
+        # Only materialize chains for tied best predecessors.
+        chain = min((chains[j] + (p,) for j in range(i)
+                     if scores[j] == best and position[common[j]] < position[p]), default=(p,))
+        scores.append(best + weights[p])
         chains.append(chain)
     return list(min(zip(scores, chains), key=lambda x: (-x[0], x[1]))[1]) if common else []
 
@@ -91,10 +88,10 @@ def stable_backbone(orders, weights, orientation):
     Single-source passages cannot be alignment anchors. For two inputs use the
     equivalent weighted-subsequence algorithm, with the original lexical tie.
     """
-    conflicts=conflict_pairs(orders)
     if len(orders)==2:
         a,b=orientation
         return maximum_weight_backbone(orders[a],orders[b],weights), []
+    conflicts=conflict_pairs(orders)
     ids=sorted(weights)
     if not ids:
         return [],[]
@@ -130,7 +127,12 @@ def move_groups(model):
     """Group inverted off-backbone passages adjacent in all containing sources."""
     order=model["order"]
     pos=positions(order)
-    conflict_nodes={p for pair in conflict_pairs(order) for p in pair}
+    if len(order) == 2:
+        # Positive weights imply every excluded common passage crosses an anchor.
+        left, right = order.values()
+        conflict_nodes = set(left).intersection(right)
+    else:
+        conflict_nodes = {p for pair in conflict_pairs(order) for p in pair}
     moved=conflict_nodes-set(model["backbone"])
     groups=[]
     while moved:

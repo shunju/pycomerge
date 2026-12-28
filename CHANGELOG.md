@@ -2,6 +2,7 @@
 
 ## Changes since 0.3.0
 
+- Avoid redundant inversion scans and chain copies for long comparisons.
 - Report comparison stage timings and pairwise character coverage.
 - Compare blank-line-separated paragraphs with --segmentation paragraph.
 - Reject shared output paths and require opt-in to overwrite an input.

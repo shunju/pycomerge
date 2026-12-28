@@ -24,6 +24,11 @@ def align_passages(texts, orientation, settings, mode, timings, segmentation):
     dependencies=[]
     presence=[]
     orders={s:[] for s in sides}
+    accepted = defaultdict(list)
+    for link in links:
+        cluster = owner[link.a, link.candidate.a[0]]
+        if link.nodes <= cluster:
+            accepted[cluster].append(link)
     for cluster in clusters:
         pid=pid_by_cluster[cluster]
         spans=intervals(cluster,orientation)
@@ -33,7 +38,7 @@ def align_passages(texts, orientation, settings, mode, timings, segmentation):
         scores=pair_scores(spans,segments)
         score=aggregate(scores,mode)
         notes=[]
-        valid_links=[l for l in links if l.nodes<=cluster]
+        valid_links=accepted[cluster]
         for link in valid_links:
             notes.extend(link.notes)
         if score is not None:
