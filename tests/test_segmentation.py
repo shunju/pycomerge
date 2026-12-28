@@ -100,3 +100,20 @@ def test_no_fragment_keeps_whole_line_schema():
     from .helpers import roundtrip
     m = roundtrip("first\nsecond\n", "first\nthird\n", adaptive=True)
     assert m["schema"] == 3 and "spans" not in m
+
+
+def test_review_stays_with_fragment_and_accepts_prior_layout():
+    left = "A long sentence interrupted by a displaced caption"
+    right = "continues on the second half of a printed manuscript."
+    for adaptive in (False, True):
+        m = compare(left+" "+right, left+"\nCaption\n"+right, adaptive=adaptive)
+        p = m["passages"][0]
+        p["review"] = ["check"]
+        encoded = compact(m)
+        note = 'REVIEW '+p["pid"]+' ["check"]'
+        assert parse_compact(encoded) == m
+        if adaptive:
+            assert "\n"+note+"\n\n" in encoded
+            assert parse_compact(encoded.replace(note+"\n\n","\n"+note+"\n")) == m
+        else:
+            assert "\n\n"+note in encoded

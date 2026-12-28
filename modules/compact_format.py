@@ -133,7 +133,9 @@ def compact(model):
             "",
         ))
         if p["review"]:
-            result.append(f"REVIEW {pid} "+j(p["review"]))
+            # Schema 3 readers require the blank immediately after the body.
+            insert_at = len(result) - int(model["schema"] == FRAGMENT_SCHEMA)
+            result.insert(insert_at, f"REVIEW {pid} "+j(p["review"]))
     for r in model["rejected_links"]:
         result.append("REJECTED "+j(r))
     for m in model["moves"]:
@@ -244,17 +246,26 @@ def _parse_compact(text):
             counts,similarity,weight=fields[-3:]
             if not PID.fullmatch(pid) or pid in lookup or any(not r.startswith(s+":") for s,r in zip(sides,ranges)):
                 raise ValueError("Invalid or duplicate passage")
+            inline_review = None
             if not sep:
                 # A passage body occupies exactly one encoded line.
                 raw = next(records, None)
-                if raw is None or next(records, None) != "":
+                terminator = next(records, None)
+                if (model["schema"] == FRAGMENT_SCHEMA and terminator
+                        and terminator.startswith(f"REVIEW {pid} ")):
+                    inline_review = json.loads(terminator.split(" ", 2)[2])
+                    if not isinstance(inline_review, list):
+                        raise ValueError("Invalid review notes")
+                    seen.add(("REVIEW", pid))
+                    terminator = next(records, None)
+                if raw is None or terminator != "":
                     raise ValueError("Expected passage body followed by a blank line")
             counts=list(map(int,counts.split(":")))
             if len(counts)!=len(sides):
                 raise ValueError("Invalid line counts")
             passage={"pid":pid,"lines":{s:parse_range(r[2:]) for s,r in zip(sides,ranges)},
                      "line_counts":dict(zip(sides,counts)),"similarity":json.loads(similarity),"weight":json.loads(weight),
-                     "review":[],"parts":decode_parts(raw,sides)}
+                     "review":inline_review or [],"parts":decode_parts(raw,sides)}
             model["passages"].append(passage)
             lookup[pid]=passage
     if not ({"BACKBONE","PREFIX"}|{f"ORDER {s}" for s in sides})<=seen:

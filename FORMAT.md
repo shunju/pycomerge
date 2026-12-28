@@ -171,3 +171,7 @@ Physical line ranges may overlap at a fragment boundary. Line counts
 count nonblank lines touched within each fragment and need not sum to
 the document line count. The merger inserts no separators. Inspect joins
 when mixing fragments. Schema 3 still requires whole physical lines.
+
+Schema 4 places REVIEW immediately after the encoded passage body and
+before its blank separator. The reader also accepts the earlier layout.
+Schema 3 keeps the blank line before REVIEW for compatibility.

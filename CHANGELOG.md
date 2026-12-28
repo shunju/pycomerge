@@ -2,6 +2,7 @@
 
 ## Changes since 0.3.0
 
+- [Format] Keep REVIEW inside its passage block in schema 4.
 - [Example] Store the survey readings, intervening prose and row key.
 - [Example] Apply editorial corrections to the Jin replay and review notes.
 - [Benchmark] Report matched percentages and rename unmatched counts.
