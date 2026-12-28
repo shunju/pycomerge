@@ -20,17 +20,17 @@ supplement note, abstract and introduction. Omit journal furniture,
 conversion tags, instructions embedded in the OCR and repeated text.
 The three absent front-matter passages suppress five internal decisions.
 
-## Review queue
+## Editorial review
 
-IDs are line / paragraph. Revisit these choices before publication.
+IDs are line / paragraph. These decisions incorporate editor feedback. The ESI spacing remains provisional.
 
-| IDs | Provisional judgement | Cause |
+| IDs | Decision | Cause |
 | --- | --- | --- |
 | 6, 9, 51–53 / 6, 9, 45 | Omit publication dates and citation furniture. Retain the DOI in the supplement note. | Scope |
-| 19, 24 / 19, 24 | Keep Gemma's superscript affiliations and escape literal correspondence stars. Check Heine's affiliations, since other readings suggest bc. | X for Markdown escaping. The first star is shared, so the escape goes in the adjacent change. |
-| 28 / 27 | Use Ornith's Theoretische rather than Theoretisch. | Language judgement |
-| 31, 36, 41 / 30, 33, 35 | Separate affiliations and note with blank lines. | Paragraph mode requires three extra X edits because spacing and labels are coupled. |
-| 47–49 / 41–43 | Use plain Cs as supplied. The shared s cannot be changed to ₛ by these decisions. | Common-text limitation. Review separately if subscript typography is essential. |
+| 19, 24 / 19, 24 | Use superscripts, correct Heine to ᵇᶜ and escape the literal correspondence stars. | X for Markdown escaping. The first star is shared, so the escape goes in the adjacent change. |
+| 28 / 27 | Adopt Theoretische as a deliberate correction of a typo. | The editor confirms that Theoretisch is faithful to the original. Do not penalise that transcription. |
+| 31, 36, 41 / 30, 33, 35 | Separate affiliations with single newlines. Keep a blank line before the ESI note for now. | Only the ESI break needs an extra X in paragraph mode. |
+| 47–49 / 41–43 | Select Gemma’s underscore between C and s and omit the dollar signs. | C_s preserves the distinction. The shared s cannot be replaced with ₛ at a variant ID. |
 | 67 / 59 | Read the orbital as yz. Avoid substituting Greek gamma for Latin y. | X because no plain yz alternative is available. |
 | 56, 79–80 / 48, 72–73 | Keep the continuous introduction once and suppress Granite's unmatched halves. | Alignment workaround. The correspondence remains missing. |
 | 85 / 78 | Use Quark's placement after authors. | Editorial order |
@@ -47,9 +47,9 @@ produce the same merged bytes. The introductory paragraph now has two
 four-source matches. Both Granite pieces are available for inspection.
 The higher decision count reflects newly visible differences.
 
-| Line / paragraph IDs | Provisional judgement |
+| Line / paragraph IDs | Decision |
 | --- | --- |
-| 60–61 / 52–53 | Keep (>10) and (>77 K). Granite loses the first expression and reads 477. The other three support the inequalities. Check against an image before scientific reuse. |
+| 60–61 / 52–53 | Keep (>10) and (>77 K). Granite loses the first expression and reads 477. The other three support the inequalities. The editor confirmed a glyph extraction problem. |
 | 64 / 56 | Choose one space at the fragment boundary. Granite's blank line belongs to the interruption. |
 | 77 / 69 | Preserve plain yz as in the earlier review. |
 | 93 / 86 | Keep affiliations after authors, outside the two fragments. |

@@ -5,17 +5,15 @@ The transcription includes errors for demonstrative purposes.
 
 # Vibrational spectroscopy of Cu⁺(H₂)₄: about anharmonicity and fluxionality†
 
-Jiaye Jin,ᵃ Toshiki Wulf,ᵃᵇᶜ Marcel Jorewitz,ᵃ Thomas Heine,ᵃᵇᶜ\* and Knut R. Asmis,ᵃ\*
+Jiaye Jin,ᵃ Toshiki Wulf,ᵃᵇᶜ Marcel Jorewitz,ᵃ Thomas Heine,ᵇᶜ\* and Knut R. Asmis,ᵃ\*
 
 ᵃ Wilhelm-Ostwald-Institut für Physikalische und Theoretische Chemie, Universität Leipzig, Linnéstr. 2, 04103, Leipzig, Germany. E-mail: knut.asmis@uni-leipzig.de
-
 ᵇ Institute of Resource Ecology, Research Site Leipzig, Helmholtz-Zentrum Dresden-Rossendorf, Permoserstr. 15, 04318, Leipzig, Germany
-
 ᶜ Faculty of Chemistry and Food Chemistry, School of Science, TU Dresden, 01062, Dresden, Germany. E-mail: thomas.heine@tu-dresden.de
 
 † Electronic supplementary information (ESI) available. See DOI: https://doi.org/10.1039/d2cp05802b
 
-The vibrational spectra of the copper(I) cation–dihydrogen complexes Cu⁺(H₂)₄, Cu⁺(D₂)₄ and Cu⁺(D₂)₃H₂ are studied using cryogenic ion trap vibrational spectroscopy in combination with quantum chemical calculations. The infrared photodissociation (IRPD) spectra (2500–7300 cm⁻¹) are assigned based on a comparison to IR spectra calculated using vibrational second-order perturbation theory (VPT2). The IRPD spectra exhibit ≈60 cm⁻¹ broad bands that lack rotational resolution, indicative of rather floppy complexes even at an ion trap temperature of 10 K. The observed vibrational features are assigned to the excitations of dihydrogen stretching fundamentals, combination bands of these fundamentals with low energy excitations as well as overtone excitations of a minimum-energy structure with Cs symmetry. The three distinct dihydrogen positions present in the structure can interconvert via pseudorotations with energy barriers less than 10 cm⁻¹, far below the zero-point vibrational energy. Ab initio Born–Oppenheimer molecular dynamics (BOMD) simulations confirm the fluxional behavior of these complexes and yield an upper limit for the timeframe of the pseudorotation on the order of 10 ps. For Cu⁺(D₂)₃H₂, the H₂ and D₂ loss channels yield different IRPD spectra indicating non-ergodic behavior.
+The vibrational spectra of the copper(I) cation–dihydrogen complexes Cu⁺(H₂)₄, Cu⁺(D₂)₄ and Cu⁺(D₂)₃H₂ are studied using cryogenic ion trap vibrational spectroscopy in combination with quantum chemical calculations. The infrared photodissociation (IRPD) spectra (2500–7300 cm⁻¹) are assigned based on a comparison to IR spectra calculated using vibrational second-order perturbation theory (VPT2). The IRPD spectra exhibit ≈60 cm⁻¹ broad bands that lack rotational resolution, indicative of rather floppy complexes even at an ion trap temperature of 10 K. The observed vibrational features are assigned to the excitations of dihydrogen stretching fundamentals, combination bands of these fundamentals with low energy excitations as well as overtone excitations of a minimum-energy structure with C_s symmetry. The three distinct dihydrogen positions present in the structure can interconvert via pseudorotations with energy barriers less than 10 cm⁻¹, far below the zero-point vibrational energy. Ab initio Born–Oppenheimer molecular dynamics (BOMD) simulations confirm the fluxional behavior of these complexes and yield an upper limit for the timeframe of the pseudorotation on the order of 10 ps. For Cu⁺(D₂)₃H₂, the H₂ and D₂ loss channels yield different IRPD spectra indicating non-ergodic behavior.
 
 # 1 Introduction
 
