@@ -89,3 +89,13 @@ within corresponding passages count once in backbone, moved, or other
 whitespace and unpaired material. Each source length equals shared plus
 its own unmatched count. This measures coverage, not correctness. Repeated
 text can match the wrong occurrence. Compare against known correspondences.
+
+### Markdown stress test
+
+Run `python water_report.py --export water` to generate four fictional
+readings of a ten-table survey and compare their row links. Omit the
+export option for measurements alone. The key stays outside the inputs.
+Each pair of source rows in one passage counts as a possible link.
+A whole-table passage therefore produces many ambiguous row pairs,
+not necessarily wrong text. Wrong-table counts detect leakage between
+similar surveys. Inspect the exported readings for cell edits and units.
