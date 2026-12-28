@@ -360,3 +360,10 @@ Decision rendering preserves an ordered map of retained passage IDs to
 text until merge completes. corrections.py uses that map to validate
 proposals against one snapshot. A pending review exception carries the
 audit to the CLI without emitting a partially corrected document.
+
+Retrying rejected cluster links purely to reduce their total rejected
+weight can trade away row identity. In the survey's eighth table one
+witness transposes two field samples. A retry put both back in position
+against three other witnesses, introducing six wrong pairings. The
+regression checks station identity directly. Keep reconciliation greedy
+until an alternative also protects those identities.

@@ -34,3 +34,16 @@ def test_table_rows_with_paragraphs_and_adaptive():
     text = "Prose\nwraps\n\nTable 1\n\n| x | y |\n|---|---|\n| 1 | 2 |\n| 3 | 4 |\n"
     m = roundtrip(text, text, segmentation="paragraph", markdown_tables=True, adaptive=True)
     assert [p["line_counts"]["A"] for p in m["passages"]] == [2, 1, 1, 1, 1, 1]
+
+
+def test_swapped_duplicate_samples_keep_station_identity():
+    # Table 8 in C swaps two A samples across an intervening B sample.
+    data = readings()
+    texts = []
+    for side,(text,key) in data.items():
+        first = next(i for i,k in key.items() if k == (8,0))
+        texts.append("\n".join(text.splitlines()[first-5:first+6])+"\n")
+    model = compare(*texts,markdown_tables=True)
+    for line,other in [(7,9),(9,7)]:
+        row = next(p for p in model["passages"] if p["lines"]["A"] == [line,line])
+        assert row["lines"] == {s:[n,n] for s,n in zip("ABCD",[line,line,other,line])}
