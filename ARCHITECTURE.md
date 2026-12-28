@@ -352,3 +352,8 @@ using the normal optimizer. Continue identical headers after page markers,
 and reassemble a wrapped pipe row when its closing delimiter is on the
 continuation. Unrecognized or ambiguous identities fall back to lexical
 matching. This heuristic does not parse the full Markdown grammar.
+
+Decision rendering preserves an ordered map of retained passage IDs to
+text until merge completes. corrections.py uses that map to validate
+proposals against one snapshot. A pending review exception carries the
+audit to the CLI without emitting a partially corrected document.

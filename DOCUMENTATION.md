@@ -281,3 +281,14 @@ select an available empty string. Under strict context validation quote the
 complete omitted text, including line endings. An unavailable null reading
 can never be selected. A fingerprint error means the saved decisions belong
 to a different comparison. Check inputs and options before reusing IDs.
+
+### Reviewing a provisional merge
+
+Add `--review-report review.json` to merge to save a local audit of
+[literal proposals](FORMAT.md#literal-corrections-and-objections).
+An objection or unresolved correction exits with an error and leaves
+the output destination untouched. The report then contains the ordinary
+provisional text, pending items and any resolved proposals awaiting approval.
+Keep this file private. Use only the affected excerpts for follow-up.
+A malformed envelope or invalid quotation can fail before a report is
+available. Always check exit status before using existing files.

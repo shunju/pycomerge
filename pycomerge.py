@@ -14,6 +14,7 @@ from modules.comparison import compare
 from modules.model import SIDES, read_text, write_json, json_bytes, reconstruct, changes
 from modules.compact_format import compact, load_model
 from modules.decisions import merge
+from modules.corrections import PendingReview
 from modules.html_viewer import render_html
 
 
@@ -114,6 +115,7 @@ def main(argv: list[str] | None = None) -> int:
     merge_cmd.add_argument("--default", choices=SIDES,
                            help="Fill missing applicable decisions from this source where it has a "
                                 "reading. Disabled by --context-required.")
+    merge_cmd.add_argument("--review-report", type=Path, help="Write editorial audit or pending review JSON")
     merge_cmd.add_argument("--warnings", type=Path,
                            help="Also save the console warning messages as a JSON list")
     merge_cmd.add_argument("--allow-custom", action="store_true",
@@ -145,7 +147,7 @@ def main(argv: list[str] | None = None) -> int:
             outputs = (args.output, args.json, args.html)
         elif args.command == "merge":
             inputs = (args.model, args.decisions)
-            outputs = (args.output, args.warnings)
+            outputs = (args.output, args.warnings, args.review_report)
         else:
             inputs = (args.model,)
             outputs = (args.output,)
@@ -190,9 +192,17 @@ def main(argv: list[str] | None = None) -> int:
             failure_context = f"Prepared {label} but could not save it to {args.output}: "
             write_output(args.output, label, lambda path: path.write_bytes(data))
         else:
-            text, warnings = merge(load_model(args.model), json.loads(read_text(args.decisions)),
-                                   args.default, allow_custom=args.allow_custom,
-                                   context_required=args.context_required)
+            report = {} if args.review_report else None
+            try:
+                text, warnings = merge(load_model(args.model), json.loads(read_text(args.decisions)),
+                                       args.default, allow_custom=args.allow_custom,
+                                       context_required=args.context_required, report=report)
+            except PendingReview as exc:
+                if args.review_report:
+                    write_output(args.review_report, "pending review", lambda path: write_json(path, exc.report))
+                raise
+            if args.review_report:
+                write_output(args.review_report, "review", lambda path: write_json(path, report))
             for warning in warnings:
                 print(f"WARNING: {warning}", file=sys.stderr)
             write_output(args.output, "merged text", lambda path: path.write_bytes(text.encode("utf-8")))

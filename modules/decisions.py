@@ -4,6 +4,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from .model import SIDES, changes, part_lists, fingerprint
+from .corrections import review
 from .ordering import merge_order
 
 
@@ -170,7 +171,7 @@ def parse_decisions(model: dict, records: list | dict, default: str | None = Non
     return resolved,warnings
 
 
-def apply_decisions(model: dict, picks: dict[str, Decision], warnings: list[str]) -> tuple[str, list[str]]:
+def _render(model, picks, warnings):
     gates={r["passage"]:r["id"] for r in model["presence"]}
     omitted={p for p,cid in gates.items() if picks[cid].text=="absent"}
     alternatives=changes(model)
@@ -194,11 +195,27 @@ def apply_decisions(model: dict, picks: dict[str, Decision], warnings: list[str]
             continue
         if not text[p].endswith(("\r", "\n")):
             warnings.append(f"No line terminator between {p} and {q}; raw text concatenated.")
-    return render(model["prefix"]) + "".join(text[p] for p in order), warnings
+    return render(model["prefix"]), {p:text[p] for p in order}
+
+
+def apply_decisions(model, picks, warnings):
+    prefix, passages = _render(model, picks, warnings)
+    return prefix + "".join(passages.values()), warnings
 
 
 def merge(model: dict, records: list | dict, default: str | None = None, *,
-          allow_custom: bool = False, context_required: bool = False) -> tuple[str, list[str]]:
+          allow_custom: bool = False, context_required: bool = False, report=None) -> tuple[str, list[str]]:
     picks, warnings = parse_decisions(model, records, default,
                                       allow_custom=allow_custom, context_required=context_required)
-    return apply_decisions(model, picks, warnings)
+    envelope = records if isinstance(records,dict) else {}
+    if envelope.get("corrections") and not allow_custom:
+        raise ValueError("Literal corrections require --allow-custom")
+    if report is None and not {"corrections","objections","merge_digest"}.intersection(envelope):
+        return apply_decisions(model, picks, warnings)
+    prefix, passages = _render(model, picks, warnings)
+    text, audit = review(model, envelope, prefix, passages)
+    if report is not None:
+        report.update(audit)
+    for edit in audit["edits"]:
+        warnings.append(f"Literal correction at {edit['start']}: {edit['original']!r} to {edit['replacement']!r}")
+    return text,warnings

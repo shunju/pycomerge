@@ -220,3 +220,24 @@ def test_merge_reports_warnings_and_completed_text_when_warnings_save_fails(
     assert output.read_bytes() == a.read_bytes()
     assert warnings.read_text() == "Old warnings."
     assert not list(tmp_path.glob(".pycomerge-*"))
+
+
+def test_review_report_blocks_ambiguous_merge(tmp_path):
+    a,b,model,dec,out,audit = [tmp_path/s for s in "abcdef"]
+    for path in (a,b):
+        path.write_text("aaa")
+    main(["compare",str(a),str(b),"-o",str(model)])
+    from modules.model import fingerprint
+    record = dict(scope="P001",find="aa",replace="b",evidence="quote")
+    doc = dict(fingerprint=fingerprint(load_model(model)), decisions=[], corrections=[record])
+    cmd = ["merge",str(model),str(dec),"--allow-custom","-o",str(out),"--review-report"]
+    dec.write_text(json.dumps(doc))
+    with pytest.raises(SystemExit):
+        main(cmd+[str(audit)])
+    assert not out.exists() and json.loads(audit.read_text())["provisional"] == "aaa"
+    record["find"] = "aaa"
+    dec.write_text(json.dumps(doc))
+    with pytest.raises(SystemExit):
+        main(cmd+[str(out)])
+    assert main(cmd+[str(audit)]) == 0
+    assert out.read_text() == "b" and json.loads(audit.read_text())["edits"]

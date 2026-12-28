@@ -175,3 +175,36 @@ when mixing fragments. Schema 3 still requires whole physical lines.
 Schema 4 places REVIEW after optional PRESENCE, immediately before the matching
 passage header. Both earlier trailing layouts remain readable.
 Schema 3 keeps the blank line before REVIEW for compatibility.
+
+### Literal corrections and objections
+
+A fingerprint envelope can add either or both arrays. For example, with
+appropriate evidence and identifiers, use these additional fields
+
+```json
+{
+  "corrections": [
+    {"scope":"P012","find":"C_s symmetry","replace":"Cₛ symmetry","evidence":"Point group notation"}
+  ],
+  "objections": [
+    {"passage":"P017","quotes":{"A":"river","B":"well"},"reason":"Different sampling sites"}
+  ]
+}
+```
+
+With `--allow-custom`, resolve each nonempty literal exactly once within
+one retained passage or an ordered list of contiguous retained passage IDs.
+Use the ordinary merge before any correction, including whitespace. Prefix
+whitespace is outside passage scope. Matching is case sensitive. No regex.
+Trim the common prefix then suffix to determine the changed interval.
+Context can overlap. Coalesce identical changes. Reject intersecting edits,
+insertions inside another edit and competing insertions at one position.
+Apply from the end, preserving insertions on either edge. Empty replacement
+deletes the quote. Supply nonempty evidence for each change.
+
+Objections quote one or more original sources in that passage, even where
+all agree. They require a reason and hold the merge for review. They do
+not revise alignments. Keep supplying the provisional decisions.
+A saved report's `merge_digest` (SHA-256 of ordinary UTF-8 output) can
+be copied to the envelope to reject replay after changing the choices.
+The comparison fingerprint still binds the original comparison.
