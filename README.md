@@ -105,3 +105,10 @@ similar surveys. Inspect the exported readings for cell edits and units.
 In the profile, left and right follow the two source labels in the pair.
 `left_matched_pct` and `right_matched_pct` divide shared characters by each
 source's length, rounded to two decimals (null for an empty source).
+
+### Editing the examples
+
+Several tests use the exact bytes and filenames in `examples/`. Copy files
+to a working directory before experimenting. Changing a reading can change
+passage coordinates, change IDs and the comparison fingerprint. Keep edits
+to the originals only when updating the corresponding regression examples.

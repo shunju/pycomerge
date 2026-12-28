@@ -265,3 +265,19 @@ then `python pycomerge.py compare water/*.md --segmentation table -o survey.txt`
 Matching uses a nearby Table caption and column names. Review ambiguous
 blocks, flipped columns, changed units and conversions to prose manually.
 The option preserves the source text and does not reconstruct missing cells.
+
+### From the workshop to a four-reading review
+
+After the workshop, follow the [Jin example](examples/jin-review/README.md).
+Keep the original inputs unchanged. Recreate the comparison with the same
+source order and options as the decisions. Open the comparison and inspect
+the title, affiliations and introduction. Try the adaptive version to see
+both parts of the interrupted introduction. Review the saved decisions,
+then compare your merged document and warnings with the checked-in files.
+
+A presence choice of `absent` suppresses internal decisions. A passage
+present in only one reading instead has a whole-text choice. To omit it,
+select an available empty string. Under strict context validation quote the
+complete omitted text, including line endings. An unavailable null reading
+can never be selected. A fingerprint error means the saved decisions belong
+to a different comparison. Check inputs and options before reusing IDs.
