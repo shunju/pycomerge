@@ -33,3 +33,15 @@ def test_context_checks_same_interval_without_number_rules():
     result = run(texts,[])
     pairs = [(p["A"],p["B"]) for p in result["context"]["candidates"]]
     assert ([3,4],[3,4]) in pairs and ([7,8],[7,8]) in pairs
+
+
+def test_script_hints_cannot_overwrite_or_cross():
+    from benchmarks.local import seeded
+    region = [[[i,i] for i in range(1,5)] for _ in range(2)]
+    hints = dict(sources=["a","b"], anchors=[[[2,2],[3,3]]])
+    assert seeded([region],["a","b"],hints) == [[[[1,1]],[[1,1],[2,2]]], [[[3,3],[4,4]],[[4,4]]]]
+    with pytest.raises(ValueError,match="digest"):
+        seeded([region],["b","a"],hints)
+    hints["anchors"].append([[3,3],[2,2]])
+    with pytest.raises(ValueError,match="conflicting"):
+        seeded([region],["a","b"],hints)

@@ -2,6 +2,7 @@
 
 ## Changes since 0.3.0
 
+- [Benchmark] Accept source-bound paragraph anchors from external tools.
 - [Example] Correct shared notation in all four Jin decision replays.
 - [Feature] Review literal corrections and alignment objections during merge.
 - [Benchmark] Score local retries and short label alternatives against book ranges.

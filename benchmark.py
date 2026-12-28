@@ -112,16 +112,22 @@ def main():
     parser.add_argument("--adaptive", action="store_true", help="Enable fragment matching")
     parser.add_argument("--profile", action="store_true", help="One JSON record per case")
     parser.add_argument("--config", type=Path, help="Full-book paragraph retry experiment")
+    parser.add_argument("--hints", type=Path, help="Source-bound local anchors")
     args = parser.parse_args()
+    if args.hints and not args.config:
+        parser.error("--hints requires --config")
     if args.config:
         from benchmarks.local import config, run
         if not args.full_books or args.segmentation != "paragraph" or args.adaptive or args.markdown_tables or args.profile:
             parser.error("--config requires --full-books --segmentation paragraph alone")
         try:
             steps = config(json.loads(read_text(args.config)))
+            hints = json.loads(read_text(args.hints)) if args.hints else None
+            if args.hints and hints is None:
+                raise ValueError("Expected a hint object")
+            print(json.dumps(run(full_books(), steps, hints)))
         except (ValueError, OSError) as exc:
             parser.error(str(exc))
-        print(json.dumps(run(full_books(), steps)))
         return
     if args.full_books:
         benchmark_full_books(args.segmentation, args.profile, args.adaptive, args.markdown_tables)

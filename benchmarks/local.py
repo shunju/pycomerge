@@ -71,6 +71,42 @@ def gaps(model):
             yield [[by_id[p][s] for p in group] for s,group in zip("AB", groups)]
 
 
+def subdivide(region, anchors):
+    """Return open two-sided intervals between noncrossing absolute anchors."""
+    anchors = sorted(anchors)
+    if any(x[1][1] >= y[1][0] for x,y in pairwise(anchors)):
+        return []
+    remaining = []
+    last = [0,0]
+    for pair in anchors + [None]:
+        sub = [[r for r in group if last[i] < r[0] and (not pair or r[1] < pair[i][0])]
+               for i,group in enumerate(region)]
+        if all(sub):
+            remaining.append(sub)
+        if pair:
+            last = [r[1] for r in pair]
+    return remaining
+
+
+def seeded(regions, sources, hints):
+    if (not isinstance(hints,dict) or set(hints) != {"sources","anchors"}
+            or hints["sources"] != sources or not isinstance(hints["anchors"],list)):
+        raise ValueError("Expected anchors bound to these source digests")
+    for pair in hints["anchors"]:
+        if (not isinstance(pair,list) or len(pair) != 2 or
+                not all(isinstance(n,list) and len(n)==2 and all(type(i) is int for i in n)
+                        for n in pair)):
+            raise ValueError("Expected two inclusive line ranges")
+        for region in regions:
+            if all(r in g for r,g in zip(pair,region)):
+                regions.remove(region)
+                regions.extend(subdivide(region,[pair]))
+                break
+        else:
+            raise ValueError("Anchor outside available gap or conflicting with another anchor")
+    return regions
+
+
 def retry(lines, regions, step):
     remaining, proposed = [], []
     for region in regions:
@@ -82,26 +118,13 @@ def retry(lines, regions, step):
                         settings=Settings(min_similarity=step.min_similarity, max_group=step.max_group))
         def absolute(r, i):
             return [n+region[i][0][0]-1 for n in r]
-        for x,y in links(local):
-            proposed.append(dict(A=absolute(x,0), B=absolute(y,1), review=True))
-        if not links(local):
-            remaining.append(region)
-            continue
-        # The original outer anchors still bound the first and last subgaps.
-        end = tuple([len(PHYSICAL_LINES.findall(t))+1]*2 for t in chunks)
-        bounds = [([0,0],[0,0])] + links(local) + [end]
-        bounds[1:-1] = sorted(bounds[1:-1])
-        if any(x[1][1] >= y[1][0] for x,y in pairwise(bounds)):
-            continue
-        for lo,hi in pairwise(bounds):
-            sub = [[r for r in group if absolute(lo[i],i)[1] < r[0]
-                    and r[1] < absolute(hi[i],i)[0]] for i,group in enumerate(region)]
-            if all(sub):
-                remaining.append(sub)
+        anchors = [(absolute(x,0),absolute(y,1)) for x,y in links(local)]
+        proposed.extend(dict(A=a,B=b,review=True) for a,b in anchors)
+        remaining.extend(subdivide(region,anchors))
     return remaining, proposed
 
 
-def run(texts, steps):
+def run(texts, steps, hints=None):
     start = perf_counter()
     model = compare(*texts, segmentation="paragraph")
     if any(reconstruct(model,s) != t for s,t in zip("AB", texts)):
@@ -118,6 +141,10 @@ def run(texts, steps):
     revised = [(a,b) for a,b in pairs if tuple(a) not in touched["A"] and tuple(b) not in touched["B"]]
     revised.extend((p["A"],p["B"]) for p in alternatives)
     result["context"] = dict(candidates=alternatives, scores=assess(revised,key))
+    if hints is not None:
+        regions = seeded(regions, result["sources"], hints)
+        pairs.extend((a,b) for a,b in hints["anchors"])
+        result["seeded"] = dict(anchors=hints["anchors"], scores=assess(pairs,key))
     for index,step in enumerate(steps):
         for _ in range(step.repeat):
             start = perf_counter()

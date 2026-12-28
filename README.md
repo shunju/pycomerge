@@ -138,3 +138,11 @@ Do not infer accuracy on other works or automatically accept the proposals.
 For example, the open interval before the first long anchor can pair
 a London imprint with a London dateline. Matching a shared word alone
 does not establish the same editorial function.
+
+External scripts may supply `--hints anchors.json` with `--config`.
+Use `{"sources":["digest A","digest B"],"anchors":[[[490,491],[704,705]]]}`
+with the two actual SHA-256 values from the report. Each pair must identify
+two complete unmatched paragraphs in the same available gap. Reused,
+crossing and stale anchors fail. The seeded score includes supplied links
+and is reported separately from the baseline. Keep hints independent of
+the answer key. No script is executed by the benchmark.
