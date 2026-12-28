@@ -1,4 +1,4 @@
-# Schema 3 formats, decisions, and HTML
+# Schemas 3 and 4 formats, decisions, and HTML
 
 The compact format is a complete reversible comparison. Shared text is
 stored once, and each variant contains one positional JSON string or null
@@ -158,3 +158,16 @@ The default fixed-width layout works without scripts. Optional JavaScript
 enables Fit width and recalculates spacers/connectors. Fixed wrapping
 approximates glyph cell widths; unusual font metrics and Unicode can
 affect appearance. The viewer is review-only, not an interchange format.
+
+## Schema 4 (experimental)
+
+The compact header is `pycomerge 4`. META (or the JSON root) adds
+`spans[source][passage]` for each present passage, e.g. `[12,37]`.
+Offsets are zero-based Unicode code points in the unmodified source,
+start inclusive and end exclusive. CRLF counts as two. The prefix precedes
+the first span. In source order, slices partition the remainder exactly.
+Readers check them against the selected readings and source digest.
+Physical line ranges may overlap at a fragment boundary. Line counts
+count nonblank lines touched within each fragment and need not sum to
+the document line count. The merger inserts no separators. Inspect joins
+when mixing fragments. Schema 3 still requires whole physical lines.

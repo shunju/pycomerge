@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from time import perf_counter
 from collections import defaultdict
+from .boundaries import split_interruptions
 from .matching import PHYSICAL_LINES, Settings, normalized, segment_text, group_text, physical_range
 from .clustering import cluster_sources, intervals, pair_scores, aggregate
 from .model import SCHEMA_VERSION, SIDES, counter, digest, part_lists, reconstruct
@@ -10,10 +11,12 @@ from .textdiff import diff_parts, markup_dependencies
 from .ordering import stable_backbone, move_groups, presentation_scores, choose_presentation, display_order, group_location
 
 
-def align_passages(texts, orientation, settings, mode, timings, segmentation):
+def align_passages(texts, orientation, settings, mode, timings, segmentation, adaptive):
     sides=list(texts)
     split={s:segment_text(t, segmentation) for s,t in texts.items()}
     segments={s:pair[1] for s,pair in split.items()}
+    if adaptive:
+        segments = split_interruptions(segments)
     clusters,owner,links,rejected=cluster_sources(texts,segments,orientation,settings,mode,timings)
     start = perf_counter()
     pid_by_cluster={c:f"P{i:03}" for i,c in enumerate(clusters,1)}
@@ -127,13 +130,15 @@ def number_changes(model,grouped):
 
 
 def compare(*inputs: str, settings: Settings=Settings(), presentation_order="auto",
-            group_repeated=False, cluster_similarity_mode="min", timings=None, segmentation="line"):
+            group_repeated=False, cluster_similarity_mode="min", timings=None, segmentation="line", adaptive=False):
     """Compare two to four independent source texts. Labels follow argument order."""
     if not 2<=len(inputs)<=4:
         raise ValueError("Supply two to four sources")
     texts=dict(zip(SIDES,inputs))
     orientation=sorted(texts,key=lambda s:texts[s].encode("utf-8"))
-    model=align_passages(texts,orientation,settings,cluster_similarity_mode,timings,segmentation)
+    model=align_passages(texts,orientation,settings,cluster_similarity_mode,timings,segmentation,adaptive)
+    if adaptive:
+        model["settings"]["adaptive"] = True
     if segmentation != "line":
         model["settings"]["segmentation"] = segmentation
     start = perf_counter()
@@ -161,6 +166,10 @@ def compare(*inputs: str, settings: Settings=Settings(), presentation_order="aut
     model.update(presentation_side=side,presentation_scores=scores)
     model["settings"].update(presentation_order=presentation_order,group_repeated=group_repeated,cluster_similarity_mode=cluster_similarity_mode)
     number_changes(model,group_repeated)
+    if adaptive:
+        from .model import character_spans
+        model["schema"] = 4
+        model["spans"] = character_spans(model)
     if timings is not None:
         timings["presentation"] = perf_counter()-start
     for s,t in texts.items():

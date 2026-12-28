@@ -54,7 +54,7 @@ The CLI, example generator and benchmark are separate entry points.
 Functions are preferred over service classes. Frozen dataclasses are used
 for bounded typed records (e.g. Settings, Segment, Candidate, Link and
 Decision); nested dictionaries and lists are used for the serializable model.
-There is one schema and one pipeline rather than version compatibility paths.
+Both schemas share a pipeline. Schema 4 adds validated character spans.
 There is no database, network call, external LLM dependency or implicit
 stateful service.
 
@@ -332,3 +332,13 @@ solution provide contextual support at offsets ±1 and ±2 (weights 2 and 1).
 Repeat set packing once if supported. The maximum objective bonus is five
 or 30% of shorter length, whichever is less. It does not change candidate
 eligibility, reported lexical weights, similarity or ambiguity diagnostics.
+
+### Interrupted paragraphs
+
+Before generating candidates, optional boundaries.py searches for two
+flanks of at least 40 normalized characters separated by 1–8 segments
+in a different source. Require matching outer 16-character anchors, a
+unique 20-character continuation and at least .90 similarity on both
+sides. Split only a single unambiguous supported word boundary per
+segment, leaving inter-word whitespace on the left. The lexical cutoffs
+still apply. This conservative heuristic can miss edited starts and ends.

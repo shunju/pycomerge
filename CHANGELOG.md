@@ -2,6 +2,7 @@
 
 ## Changes since 0.3.0
 
+- Add experimental --adaptive matching with schema 4 character spans.
 - Resolve competing repeated passages using distinctive neighbours.
 - Add replayable Jin editorial decisions and a review log for both modes.
 - Accept the exact omitted reading as evidence for whole-passage deletion.

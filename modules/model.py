@@ -87,3 +87,31 @@ def changes(model: dict) -> dict[str, dict]:
 
 def fingerprint(model: dict) -> str:
     return digest(json.dumps(model, sort_keys=True, ensure_ascii=False, separators=(",", ":")))
+
+
+def character_spans(model):
+    """Derive half-open offsets and check physical labels even on shared lines."""
+    from .matching import PHYSICAL_LINES, segment_text
+    passages = {p["pid"]: p for p in model["passages"]}
+    spans = {}
+    for side, order in model["order"].items():
+        text = reconstruct(model, side)
+        prefix = segment_text(text)[0]
+        if prefix != read_parts(model["prefix"], lambda _: side):
+            raise ValueError("Invalid leading whitespace")
+        offset = len(prefix)
+        line = 1 + len(PHYSICAL_LINES.findall(prefix))
+        spans[side] = {}
+        for pid in order:
+            p = passages[pid]
+            raw = read_parts(p["parts"], lambda _: side)
+            lines = PHYSICAL_LINES.findall(raw)
+            end = offset + len(raw)
+            if (not raw.strip() or text[end-1:end+1] == "\r\n"
+                    or p["lines"][side] != [line, line + len(lines)-1]
+                    or p["line_counts"][side] != sum(bool(t.strip()) for t in lines)):
+                raise ValueError(f"Invalid fragment geometry for {pid}, source {side}")
+            spans[side][pid] = [offset, end]
+            offset = end
+            line += len(lines) - int(not raw.endswith(("\r", "\n")))
+    return spans

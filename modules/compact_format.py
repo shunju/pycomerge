@@ -1,4 +1,4 @@
-"""Lossless version-3 compact text grammar, independent of JSON file storage."""
+"""Lossless schema 3/4 compact text grammar, independent of JSON file storage."""
 from __future__ import annotations
 
 import json
@@ -116,7 +116,7 @@ def parse_range(text):
 def compact(model):
     sides=list(model["sources"])
     omitted={"prefix","passages","order","backbone","moves","presence","dependencies","groups","rejected_links"}
-    result=[MAGIC,"META "+j({k:v for k,v in model.items() if k not in omitted})]
+    result=[HEADER_PREFIX + str(model["schema"]),"META "+j({k:v for k,v in model.items() if k not in omitted})]
     for s in sides:
         result.append(f"ORDER {s}: "+" ".join(model["order"][s]))
     result+=["BACKBONE: "+" ".join(model["backbone"]),"PREFIX\t"+encode_parts(model["prefix"],sides)]
@@ -157,12 +157,12 @@ def _require_supported_schema(version):
     """Reject unsupported schemas with release guidance where available."""
     if type(version) is not int or version < 1:
         raise ValueError("Invalid comparison schema: expected a positive integer")
-    if version == SCHEMA_VERSION:
+    if version in (SCHEMA_VERSION, 4):
         return
-    if version > SCHEMA_VERSION:
+    if version > 4:
         raise ValueError(
-            f"Unsupported comparison schema {version}: this {FORMAT_NAME} supports schema "
-            f"{SCHEMA_VERSION}. Upgrade {FORMAT_NAME} to read newer comparisons."
+            f"Unsupported comparison schema {version}: this {FORMAT_NAME} supports schemas "
+            f"3 and 4. Upgrade {FORMAT_NAME} to read newer comparisons."
         )
     if version in SCHEMA_RELEASES:
         first, latest = SCHEMA_RELEASES[version]
@@ -184,7 +184,7 @@ def _parse_compact(text):
     if len(lines)<6 or not lines[1].startswith("META "):
         raise ValueError("Missing or incomplete compact comparison metadata")
     model=json.loads(lines[1][5:])
-    if not isinstance(model, dict) or type(model.get("schema")) is not int or model["schema"] != SCHEMA_VERSION:
+    if not isinstance(model, dict) or type(model.get("schema")) is not int or model["schema"] != int(header):
         raise ValueError("Compact metadata schema does not match the header")
     sides=source_labels(model)
     model.update(prefix=[],passages=[],order={},backbone=[],moves=[],presence=[],dependencies=[],groups={},rejected_links=[])
@@ -456,8 +456,17 @@ def _validate_model(model):
             raise ValueError("Invalid rejected-link sources or ranges")
         for side, span in zip(labels, ranges):
             _check_range(span, f"rejected link, source {side}")
-    for s in sides:
-        _check_source_geometry(model, passages, s)
+    if model["schema"] == 4:
+        from .model import character_spans
+        spans = model.get("spans")
+        if spans != character_spans(model) or any(
+                type(x) is not int for row in spans.values() for span in row.values() for x in span):
+            raise ValueError("Invalid source character spans")
+    else:
+        if "spans" in model:
+            raise ValueError("Character spans require schema 4")
+        for s in sides:
+            _check_source_geometry(model, passages, s)
 
 
 def load_model(path):

@@ -27,3 +27,34 @@ def test_pair_coverage():
         shared = sum(row[k] for k in ("backbone", "moved", "other"))
         for side, key in zip(pair, ("left_only", "right_only")):
             assert shared + row[key] == len(texts["ABC".index(side)])
+
+
+@pytest.mark.parametrize("mode", ["line", "paragraph"])
+def test_interrupted_jin(mode):
+    from pathlib import Path
+    from modules.html_viewer import render_html
+    from modules.model import read_text
+    from .helpers import roundtrip
+    root = Path(__file__).resolve().parents[1] / "examples"
+    inputs = [read_text(p) for p in sorted(root.glob("Jin2023-*.txt"))]
+    m = roundtrip(*inputs, segmentation=mode, adaptive=True)
+    assert m["schema"] == 4
+    halves = [p for p in m["passages"] if (p["lines"]["A"] or [0])[0] == 14]
+    assert [p["lines"]["B"][0] for p in halves] == [20, 28]
+    assert all(all(p["lines"].values()) for p in halves)
+    x, y = [m["spans"]["A"][p["pid"]] for p in halves]
+    assert x[1] == y[0] and inputs[0][y[0]:].startswith("to metal centers")
+    assert f"chars [{x[0]}, {x[1]})" in render_html(m, javascript=False)
+    x[1] += 1
+    with pytest.raises(ValueError, match="character spans"):
+        validate_model(m)
+
+
+def test_fragment_coordinates_count_unicode_and_crlf():
+    from .helpers import roundtrip
+    left = "Échantillon α collected at the upper reservoir 🌊"
+    right = "showed unusual concentrations near the southern intake."
+    a = "\r\n" + left + " " + right
+    b = left + "\r\nNote from the laboratory.\r\n" + right
+    m = roundtrip(a, b, adaptive=True)
+    assert list(m["spans"]["A"].values()) == [[2, len(left)+3], [len(left)+3, len(a)]]

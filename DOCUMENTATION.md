@@ -126,7 +126,7 @@ The converted JSON carries the same comparison as the compact file.
 ## Command reference
 
 All commands accept `-h` or `--help`. Commands that read a comparison accept
-the current schema 3 JSON or compact format. For older schemas, regenerate
+schema 3 or 4 in JSON or compact format. For older schemas, regenerate
 the comparison from the original sources. See [FORMAT.md](FORMAT.md) for the
 format and [ARCHITECTURE.md](ARCHITECTURE.md) for the matching algorithm.
 
@@ -246,3 +246,11 @@ tables or entire files without blank lines. Group limits and penalties apply
 to segments. Recreate decisions when the comparison changes.
 
 See the [four-source mock review](examples/jin-review/README.md) for complete decisions, custom substitutions and review notes.
+
+### Interrupted paragraphs
+
+Try `python pycomerge.py compare examples/Jin2023-*.txt --adaptive -o jin.txt --html jin.html`.
+The two pieces around Granite's affiliations can then match distinct
+fragments of the other sources. Combine with either segmentation mode.
+This experimental switch always writes schema 4. Keep the corresponding
+reader and obtain fresh decisions. Inspect the fragment junctions before use.

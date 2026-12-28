@@ -75,6 +75,8 @@ def main(argv: list[str] | None = None) -> int:
                                   "Use A–D for a specific source, auto to pick based on moved passages, "
                                   "or lexical to pick the source whose text sorts first "
                                   "(default: %(default)s).")
+    compare_cmd.add_argument("--adaptive", action="store_true",
+                             help="Split interrupted passages at supported word boundaries (schema 4)")
     compare_cmd.add_argument("--segmentation", choices=("line", "paragraph"), default="line",
                              help="Start with nonblank lines or blank-line-separated paragraphs")
     compare_cmd.add_argument("--group-repeated", action="store_true",
@@ -151,7 +153,7 @@ def main(argv: list[str] | None = None) -> int:
             if not any((args.output, args.json, args.html)):
                 raise ValueError("Supply at least one of -o, --json or --html")
             settings = Settings(**{k: getattr(args, k) for k in vars(Settings())})
-            model = compare(*(read_text(p) for p in args.inputs), settings=settings, segmentation=args.segmentation,
+            model = compare(*(read_text(p) for p in args.inputs), settings=settings, segmentation=args.segmentation, adaptive=args.adaptive,
                             cluster_similarity_mode=args.cluster_similarity_mode,
                             presentation_order=args.presentation_order, group_repeated=args.group_repeated)
             model["source_names"] = dict(zip(model["sources"], (p.name for p in args.inputs)))
