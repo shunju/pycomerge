@@ -73,3 +73,12 @@ def test_closings_follow_unique_neighbours_despite_crossed_commas():
         assert [(p["lines"]["A"][0], p["lines"]["B"][0]) for p in m["passages"]
                 if p["lines"]["A"] and p["lines"]["B"]
                 and p["lines"]["A"][0] in (2, 5)] == expected
+
+
+def test_scoring_pools_keep_duplicate_candidates_and_shapes():
+    rows = segment_text("aa\naa\naa\naa\n")[1]
+    result = generate_candidates(rows, rows, Settings(min_similarity=.1, group_penalty=0))
+    assert [(c.a[0], c.b[0]) for c in result if len(c.a) == len(c.b) == 1] == [
+        (i,j) for i in range(4) for j in range(4)]
+    assert {(len(c.a), len(c.b)) for c in result} == {
+        (1,1), (1,2), (1,3), (2,1), (3,1), (2,2)}

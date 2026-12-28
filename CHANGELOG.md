@@ -2,6 +2,7 @@
 
 ## Changes since 0.3.0
 
+- Batch candidate scoring and index alternatives by matching interval.
 - Pair captioned Markdown tables before aligning rows in table mode.
 - Add a four-reading water survey benchmark with known row identities.
 - Add experimental --adaptive matching with schema 4 character spans.

@@ -1,6 +1,7 @@
 """Pairwise set packing followed by conservative multi-source cluster reconciliation."""
 from __future__ import annotations
 
+from collections import defaultdict
 from dataclasses import dataclass
 from itertools import combinations
 from time import perf_counter
@@ -46,8 +47,13 @@ def pairwise_links(texts: dict[str, str], segments: dict[str, list[Segment]],
                 timings["solver"] += perf_counter() - middle
                 timings["generation"] += middle - start
                 timings["candidates"] += len(candidates)
+        by_left, by_right = defaultdict(list), defaultdict(list)
+        for option in candidates:
+            by_left[option.a].append(option)
+            by_right[option.b].append(option)
         for c in selected:
-            notes = ambiguity_notes(c, candidates, settings.ambiguity_margin,
+            options = by_left[c.a] + by_right[c.b]
+            notes = ambiguity_notes(c, options, settings.ambiguity_margin,
                                     {"a": sa, "b": sb})
             # Replace local pair labels, not arbitrary letters in diagnostic text.
             notes = [f"Pair {a}/{b}: Alternative {a if n.startswith('Alternative A ') else b} "

@@ -79,8 +79,8 @@ and scoring, not for rendering or reconstruction.
 
 Candidate intervals cover 1:1, 1:k, k:1 and 2:2 contiguous segment groups
 (up to the configured group limit). RapidFuzz computes normalized
-Levenshtein similarity s; a length-ratio bound cheaply eliminates impossible
-matches before scoring. The weight is:
+Levenshtein similarity s in ordered, shape-filtered candidate pools.
+The scorer applies the configured cutoff. The weight is:
 
 ```text
 min(normalized lengths) * s² - group_penalty * (count_a + count_b - 2)

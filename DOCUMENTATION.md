@@ -145,6 +145,8 @@ text and line endings for reconstruction.
 | `-o PATH` | Write the reversible compact text comparison. |
 | `--json PATH` | Write the same comparison as structured JSON, suitable for programmatic use. |
 | `--html PATH` | Write a standalone HTML viewer for review. |
+| `--segmentation {line,paragraph,table}` | Choose initial matching units (default line). |
+| `--adaptive` | Allow supported fragment boundaries and write schema 4. |
 | `--presentation-order MODE` | Choose which source's passage order guides display and change numbering. `auto` uses a score based on moved passages. `lexical` picks the source whose full text sorts first. An available label such as `B` selects that source. The default is `auto`. The merge applies its own placement decisions. |
 | `--group-repeated` | Enable experimental shared decisions for repeated text differences with identical alternatives and matching adjacent shared characters. See [experimental groups](FORMAT.md#experimental-groups). |
 | `--cluster-similarity-mode {min,mean}` | In a multi-source cluster, require the minimum pairwise similarity (default) or the mean to meet the threshold. `mean` may retain weaker individual pairs and flags them for review. |
@@ -157,8 +159,8 @@ reusing decision files, since different matches can change the IDs.
 | --- | --- | --- |
 | `--min-similarity NUMBER` | `0.75` | Minimum normalised similarity for a candidate, greater than 0 and at most 1. Also used for the cluster threshold. |
 | `--min-weight NUMBER` | `0.0` | Nonnegative minimum candidate weight. Raising it can remove low-weight matches, including some short ones. |
-| `--max-group INTEGER` | `3` | Maximum meaningful lines in a matched group, from 1 to 5. Candidate shapes also limit which splits and joins can be considered. |
-| `--group-penalty NUMBER` | `4.0` | Nonnegative weight deducted for each extra line in a grouped candidate. Raising it makes grouped matches less competitive. |
+| `--max-group INTEGER` | `3` | Maximum segments in a matched group, from 1 to 5. Candidate shapes also limit which splits and joins can be considered. |
+| `--group-penalty NUMBER` | `4.0` | Nonnegative weight deducted for each extra segment in a grouped candidate. Raising it makes grouped matches less competitive. |
 | `--ambiguity-margin NUMBER` | `0.05` | Relative weight margin for flagging competing matches, from 0 to 1. A larger margin flags more alternatives. |
 | `--review-similarity NUMBER` | `0.85` | Similarity below which to flag an accepted pair for review, from 0 to 1. |
 

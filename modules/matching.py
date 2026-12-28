@@ -8,6 +8,7 @@ import re
 from typing import Iterator
 
 import numpy as np
+from rapidfuzz import process
 from rapidfuzz.distance import Levenshtein
 from scipy.optimize import Bounds, LinearConstraint, milp
 from scipy.sparse import coo_matrix
@@ -107,23 +108,20 @@ def generate_candidates(a: list[Segment], b: list[Segment], settings: Settings) 
                 yield r, normalized(group_text(rows, r))
     ga, gb = list(groups(a)), list(groups(b))
     paired = {s.table for s in a if s.table} & {s.table for s in b if s.table}
+    # Keep insertion order so equal scores reach the optimizer as before.
+    pools = {limit: {r: text for r, text in gb if len(r) <= limit}
+             for limit in {1, 2, settings.max_group}}
     candidates = []
     for ia, x in ga:
-        for ib, y in gb:
-            if len(ia) > 1 and len(ib) > 1 and (len(ia) != 2 or len(ib) != 2):
-                continue
+        limit = settings.max_group if len(ia) == 1 else 2 if len(ia) == 2 else 1
+        for y, similarity, ib in process.extract_iter(
+                x, pools[limit], scorer=Levenshtein.normalized_similarity,
+                score_cutoff=settings.min_similarity):
             if paired:
                 xkey, ykey = a[ia[0]].table, b[ib[0]].table
                 if xkey != ykey and (xkey in paired or ykey in paired):
                     continue
-            short, long = sorted((len(x), len(y)))
-            if short / long < settings.min_similarity:
-                continue
-            similarity = Levenshtein.normalized_similarity(
-                x, y, score_cutoff=settings.min_similarity
-            )
-            if similarity < settings.min_similarity:
-                continue
+            short = min(len(x), len(y))
             weight = short * similarity**2 - settings.group_penalty * (len(ia) + len(ib) - 2)
             if weight <= 0 or weight < settings.min_weight:
                 continue
