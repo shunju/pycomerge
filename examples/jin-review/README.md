@@ -9,7 +9,7 @@ From the repository root, run the following with each mode.
 
 ```sh
 mode=line  # then repeat with mode=paragraph
-python pycomerge.py compare examples/Jin2023-{gemma,granite,ornith,quark}.txt --segmentation "$mode" -o comparison.txt
+python pycomerge.py compare examples/jin2023/Jin2023-{gemma,granite,ornith,quark}.txt --segmentation "$mode" -o comparison.txt
 python pycomerge.py merge comparison.txt "examples/jin-review/$mode.json" --allow-custom --context-required -o result.md --warnings warnings.json
 cmp result.md examples/jin-review/merged.md
 ```

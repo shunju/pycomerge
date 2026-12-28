@@ -99,7 +99,7 @@ def test_mock_review(mode):
     from modules.compact_format import compact, parse_compact
     from modules.model import read_text
     root = Path(__file__).resolve().parents[1] / "examples"
-    paths = sorted(root.glob("Jin2023-*.txt"))
+    paths = sorted(root.glob("jin2023/Jin2023-*.txt"))
     m = compare(*map(read_text, paths), segmentation=mode.removeprefix("adaptive-"),
                 adaptive=mode.startswith("adaptive-"))
     m["source_names"] = dict(zip("ABCD", (p.name for p in paths)))

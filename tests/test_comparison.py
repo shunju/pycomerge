@@ -46,7 +46,7 @@ def test_settings_are_not_mutated():
 
 
 def test_nist_reverse_permutation():
-    paths=sorted(EXAMPLES.glob("nist-*.txt"))
+    paths=sorted(EXAMPLES.glob("nist/nist-*.txt"))
     texts=[read_text(p) for p in paths]
     a=roundtrip(*texts,group_repeated=True)
     b=roundtrip(*texts[::-1],group_repeated=True)
@@ -61,7 +61,7 @@ def test_nist_reverse_permutation():
 @pytest.mark.parametrize("n", [2, 3, 4])
 @pytest.mark.parametrize("mode", ["min", "mean"])
 def test_nist_readings(n, mode):
-    paths = sorted(EXAMPLES.glob("nist-*.txt"))
+    paths = sorted(EXAMPLES.glob("nist/nist-*.txt"))
     texts = [read_text(p) for p in paths[:n]]
     model = roundtrip(*texts, cluster_similarity_mode=mode)
     assert len(model["sources"]) == n
@@ -100,7 +100,7 @@ def test_table_row_reconciliation_modes():
     assert any("Mean accepted weak pair" in note for p in flexible["passages"] for note in p["review"])
 
 def test_edition_chapters_align_story_lines():
-    a, b = [read_text(path) for path in sorted(EXAMPLES.glob("frankenstein-*.txt"))]
+    a, b = [read_text(path) for path in sorted(EXAMPLES.glob("frankenstein/frankenstein-*-ch*.txt"))]
     assert all(10_000 <= len(text.encode("utf-8")) <= 50_000 for text in (a, b))
     model = roundtrip(a, b)
     body = {
@@ -122,7 +122,7 @@ def test_edition_chapters_align_story_lines():
 @pytest.mark.parametrize("count", (2, 3, 4))
 @pytest.mark.parametrize("mode", ("min", "mean"))
 def test_jin_readings_roundtrip(count, mode):
-    files = sorted(EXAMPLES.glob("Jin2023-*.txt"))
+    files = sorted(EXAMPLES.glob("jin2023/Jin2023-*.txt"))
     assert len(files) == 4
     texts = [read_text(path) for path in files[:count]]
     model = roundtrip(*texts, cluster_similarity_mode=mode)
@@ -136,7 +136,7 @@ def test_jin_readings_roundtrip(count, mode):
 
 
 def test_jin_reverse_permutation():
-    texts = [read_text(p) for p in sorted(EXAMPLES.glob("Jin2023-*.txt"))]
+    texts = [read_text(p) for p in sorted(EXAMPLES.glob("jin2023/Jin2023-*.txt"))]
     a = roundtrip(*texts, group_repeated=True)
     b = roundtrip(*texts[::-1], group_repeated=True)
     labels = dict(zip("ABCD", "DCBA"))

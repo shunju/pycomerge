@@ -20,9 +20,9 @@ schema 2.
 
 ## Examples
 
-- [Jin compact comparison](example_output/Jin2023-4.txt) shows independent OCR and model readings of a scientific excerpt. [HTML](example_output/Jin2023-4.html) · [JSON](example_output/Jin2023-4.json)
-- [NIST compact comparison](example_output/nist-4.txt) shows independent OCR and model readings of a technical checklist. [HTML](example_output/nist-4.html) · [JSON](example_output/nist-4.json)
-- [Frankenstein compact comparison](example_output/frankenstein.txt) compares the full creation chapter in the 1818 and 1831 editions, volume I, chapter IV and chapter V respectively. Original line breaks are preserved. Around the bookkeeping passage, a revision shifts the line wrapping and the matcher misses some passages with nearly identical wording. [HTML](example_output/frankenstein.html) · [JSON](example_output/frankenstein.json)
+- [Jin compact comparison](examples/output/Jin2023-4.txt) shows independent OCR and model readings of a scientific excerpt. [HTML](examples/output/Jin2023-4.html) · [JSON](examples/output/Jin2023-4.json)
+- [NIST compact comparison](examples/output/nist-4.txt) shows independent OCR and model readings of a technical checklist. [HTML](examples/output/nist-4.html) · [JSON](examples/output/nist-4.json)
+- [Frankenstein compact comparison](examples/output/frankenstein.txt) compares the full creation chapter in the 1818 and 1831 editions, volume I, chapter IV and chapter V respectively. Original line breaks are preserved. Around the bookkeeping passage, a revision shifts the line wrapping and the matcher misses some passages with nearly identical wording. [HTML](examples/output/frankenstein.html) · [JSON](examples/output/frankenstein.json)
 
 To use the HTML viewer from GitHub, download the HTML file and open it locally
 in a browser. The [workshop tutorial](DOCUMENTATION.md#workshop-tutorial) walks

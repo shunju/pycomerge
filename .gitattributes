@@ -1,3 +1,2 @@
-examples/*.txt -text
-benchmark_inputs/*.txt -text
-example_output/* -text
+examples/**/*.txt -text
+examples/output/* -text

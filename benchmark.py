@@ -19,7 +19,7 @@ def cases():
     directory = ROOT / "examples"
     prefixes = ("Jin2023", "nist")
     for prefix in prefixes:
-        reads = {label: directory / f"{prefix}-{label}.txt"
+        reads = {label: directory / prefix.lower() / f"{prefix}-{label}.txt"
                  for label in ("gemma", "granite", "ornith", "quark")}
         order = ("gemma", "ornith", "quark", "granite")
         for count in (2, 3, 4):
@@ -28,7 +28,8 @@ def cases():
             yield f"{prefix}-{count}", paths, "min"
             if count == 4:
                 yield f"{prefix}-{count}-mean", paths, "mean"
-    editions = sorted(directory.glob("frankenstein-*.txt"))
+    editions = [directory / "frankenstein" / f"frankenstein-{edition}.txt"
+                for edition in ("1818-ch4", "1831-ch5")]
     yield "frankenstein", editions, "min"
 
 
@@ -78,7 +79,8 @@ def profile(texts, segmentation, mode="min", adaptive=False, markdown_tables=Fal
 
 
 def benchmark_full_books(segmentation="line", detailed=False, adaptive=False, markdown_tables=False):
-    paths = sorted((ROOT / "benchmark_inputs").glob("frankenstein-*.txt"))
+    paths = [ROOT / "examples" / "frankenstein" / f"frankenstein-{year}.txt"
+             for year in (1818, 1831)]
     texts = [read_text(path) for path in paths]
     if detailed:
         print(json.dumps(profile(texts, segmentation, adaptive=adaptive, markdown_tables=markdown_tables)))

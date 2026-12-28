@@ -36,7 +36,7 @@ def test_interrupted_jin(mode):
     from modules.model import read_text
     from .helpers import roundtrip
     root = Path(__file__).resolve().parents[1] / "examples"
-    inputs = [read_text(p) for p in sorted(root.glob("Jin2023-*.txt"))]
+    inputs = [read_text(p) for p in sorted(root.glob("jin2023/Jin2023-*.txt"))]
     m = roundtrip(*inputs, segmentation=mode, adaptive=True)
     assert m["schema"] == 4
     halves = [p for p in m["passages"] if (p["lines"]["A"] or [0])[0] == 14]
@@ -79,7 +79,7 @@ def test_rewrapped_bookkeeping_paragraph():
     from modules.model import read_text
     from .helpers import roundtrip
     root = Path(__file__).resolve().parents[1] / "examples"
-    texts = [read_text(p) for p in sorted(root.glob("frankenstein-*.txt"))]
+    texts = [read_text(p) for p in sorted(root.glob("frankenstein/frankenstein-*-ch*.txt"))]
     m = roundtrip(*texts, segmentation="paragraph")
     p = next(p for p in m["passages"] if p["lines"]["A"] == [105, 122])
     assert p["lines"]["B"] == [112, 129]

@@ -12,8 +12,8 @@ repository root. Each subcommand has its own `--help`.
 ## Workshop tutorial
 
 You can start with your own files. If this is your first comparison, start
-with [workshop-a.txt](examples/workshop-a.txt) and
-[workshop-b.txt](examples/workshop-b.txt). Their differences are small and
+with [workshop-a.txt](examples/workshop/workshop-a.txt) and
+[workshop-b.txt](examples/workshop/workshop-b.txt). Their differences are small and
 easy to check. Your own files may have ambiguous matches, moved passages, or
 changed line wrapping that need more review.
 
@@ -21,7 +21,7 @@ changed line wrapping that need more review.
 
 ```sh
 mkdir -p workshop-output
-python pycomerge.py compare examples/workshop-a.txt examples/workshop-b.txt \
+python pycomerge.py compare examples/workshop/workshop-a.txt examples/workshop/workshop-b.txt \
   -o workshop-output/comparison.txt \
   --json workshop-output/comparison.json \
   --html workshop-output/comparison.html
@@ -119,7 +119,7 @@ python pycomerge.py render workshop-output/comparison.txt --no-js -o workshop-ou
 python pycomerge.py convert workshop-output/comparison.txt --format json -o workshop-output/converted.json
 ```
 
-The recovered text should match `examples/workshop-a.txt` byte for byte.
+The recovered text should match `examples/workshop/workshop-a.txt` byte for byte.
 Open `static.html` in a browser to view the same comparison without scripts.
 The converted JSON carries the same comparison as the compact file.
 
@@ -240,7 +240,7 @@ Specify `--format` explicitly. The output filename extension is optional.
 
 ### Paragraph segmentation
 
-Use `python pycomerge.py compare examples/frankenstein-1818.txt examples/frankenstein-1831.txt --segmentation paragraph`
+Use `python pycomerge.py compare examples/frankenstein/frankenstein-1818-ch4.txt examples/frankenstein/frankenstein-1831-ch5.txt --segmentation paragraph`
 to group consecutive nonblank lines before matching. Supply the desired output
 options as for line mode. The default `--segmentation line` preserves row-level
 matching. Paragraphs can recover hard-wrapped prose but may combine whole
@@ -251,7 +251,7 @@ See the [four-source mock review](examples/jin-review/README.md) for complete de
 
 ### Interrupted paragraphs
 
-Try `python pycomerge.py compare examples/Jin2023-*.txt --adaptive -o jin.txt --html jin.html`.
+Try `python pycomerge.py compare examples/jin2023/Jin2023-*.txt --adaptive -o jin.txt --html jin.html`.
 The two pieces around Granite's affiliations can then match distinct
 fragments of the other sources. Combine with either segmentation mode.
 This experimental switch writes schema 4 only when a physical line is shared. Keep the corresponding

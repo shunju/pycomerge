@@ -9,7 +9,7 @@ from modules.decisions import merge
 from modules.html_viewer import render_html
 
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT / "example_output"
+OUT = ROOT / "examples" / "output"
 
 
 def main():

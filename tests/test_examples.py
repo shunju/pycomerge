@@ -18,7 +18,7 @@ def test_jin_attribution_reconstructs_from_compact():
     comparison = generate_examples.OUT / "Jin2023-4.txt"
     model = load_model(comparison)
     for side, filename in model["source_names"].items():
-        original = read_text(generate_examples.ROOT / "examples" / filename)
+        original = read_text(generate_examples.ROOT / "examples" / "jin2023" / filename)
         header, _ = original.split("\n\n", 1)
         assert "https://doi.org/10.1039/D2CP05802B" in header
         assert "https://creativecommons.org/licenses/by/4.0/" in header

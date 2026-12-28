@@ -2,12 +2,13 @@
 
 ## Changes since 0.3.0
 
+- [Example] Group inputs by project and move generated files to examples/output.
 - [Format] Keep REVIEW inside its passage block in schema 4.
 - [Example] Store the survey readings, intervening prose and row key.
 - [Example] Apply editorial corrections to the Jin replay and review notes.
 - [Benchmark] Report matched percentages and rename unmatched counts.
 - [Performance] Batch candidate scoring and index alternatives by matching interval.
-- [Feature] [Feature] Match rows independently with --markdown-tables.
+- [Feature] Match rows independently with --markdown-tables.
 - [Example] Add a four-reading water survey benchmark with known row identities.
 - [Feature] Add --adaptive matching with sparse schema 4 fragment offsets.
 - [Fix] Resolve competing repeated passages using distinctive neighbours.
