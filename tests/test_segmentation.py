@@ -58,3 +58,13 @@ def test_fragment_coordinates_count_unicode_and_crlf():
     b = left + "\r\nNote from the laboratory.\r\n" + right
     m = roundtrip(a, b, adaptive=True)
     assert list(m["spans"]["A"].values()) == [[2, len(left)+3], [len(left)+3, len(a)]]
+
+
+def test_profile_reports_blocks_and_case_totals():
+    from benchmark import profile
+    result = profile(["\n", "a\nb\n"], "paragraph", adaptive=True)
+    assert result["segments"] == [0, 1]
+    assert result["longest"] == [0, 4]
+    assert result["coverage"]["AB"]["right_only"] == 4
+    assert result["timings"]["candidates"] == 0
+    assert result["peak_kib"] is None or result["peak_kib"] > 0

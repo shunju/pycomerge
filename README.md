@@ -83,7 +83,9 @@ Use `python benchmark.py --profile` for one JSON record per case. Add
 `--full-books` for the two editions or `--segmentation paragraph` for
 blank-line matching. Times are seconds. Generation and solver are contained
 in pairwise time. Total excludes diagnostics. Longest reports raw segment
-lengths. For each pair, exact Unicode characters in a minimum-edit alignment
+lengths before optional `--adaptive` cuts. Peak KiB reports the cumulative
+process high-water mark on Linux/macOS, null elsewhere. Run one fresh process
+per full-book measurement for comparable memory values. For each pair, exact Unicode characters in a minimum-edit alignment
 within corresponding passages count once in backbone, moved, or other
 (prefix and remaining passages). Left/right only include substitutions,
 whitespace and unpaired material. Each source length equals shared plus

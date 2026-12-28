@@ -10,7 +10,7 @@
 - Replay Jin editorial decisions in both modes with and without fragments.
 - Accept the exact omitted reading as evidence for whole-passage deletion.
 - Avoid redundant inversion scans and chain copies for long comparisons.
-- Report comparison stage timings and pairwise character coverage.
+- Report stage times, peak memory and pairwise character coverage.
 - Compare blank-line-separated paragraphs with --segmentation paragraph.
 - Reject shared output paths and require opt-in to overwrite an input.
 - all commands: Write output files to temp. staging directory and replace atomically. Report output progress before and after file write.

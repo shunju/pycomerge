@@ -1,6 +1,7 @@
 """Measure real-source pairwise matching and cluster reconciliation separately."""
 import argparse
 import json
+import sys
 from itertools import combinations
 from rapidfuzz.distance import Levenshtein
 from modules.matching import segment_text
@@ -49,28 +50,38 @@ def coverage(model):
         yield a+b, counts
 
 
-def profile(texts, segmentation, mode="min"):
+def peak_kib():
+    """Process high-water mark, including earlier cases, on Linux or macOS."""
+    if sys.platform not in ("linux", "darwin"):
+        return None
+    import resource
+    peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    return peak // 1024 if sys.platform == "darwin" else peak
+
+
+def profile(texts, segmentation, mode="min", adaptive=False):
     timings = {}
     start = perf_counter()
-    model = compare(*texts, timings=timings, segmentation=segmentation, cluster_similarity_mode=mode)
+    model = compare(*texts, timings=timings, segmentation=segmentation, cluster_similarity_mode=mode, adaptive=adaptive)
     timings["total"] = perf_counter()-start
     blocks = [segment_text(t, segmentation)[1] for t in texts]
     result = dict(segmentation=segmentation, segments=list(map(len, blocks)),
                   longest=[max((len(s.raw) for s in group), default=0) for group in blocks],
                   timings=timings, coverage=dict(coverage(model)),
                   rejected=len(model["rejected_links"]), decisions=len(changes(model)))
+    result.update(peak_kib=peak_kib(), adaptive=adaptive, passages=len(model["passages"]))
     return result
 
 
-def benchmark_full_books(segmentation="line", detailed=False):
+def benchmark_full_books(segmentation="line", detailed=False, adaptive=False):
     paths = sorted((ROOT / "benchmark_inputs").glob("frankenstein-*.txt"))
     texts = [read_text(path) for path in paths]
     if detailed:
-        print(json.dumps(profile(texts, segmentation)))
+        print(json.dumps(profile(texts, segmentation, adaptive=adaptive)))
         return
     start = perf_counter()
     timings = {}
-    model = compare(*texts, timings=timings, segmentation=segmentation)
+    model = compare(*texts, timings=timings, segmentation=segmentation, adaptive=adaptive)
     assert all(reconstruct(model, side) == text for side, text in zip("AB", texts))
     print("Physical lines per source:", [len(text.splitlines()) for text in texts])
     print(f"Pairwise: {timings['pairwise']:.3f}s")
@@ -85,14 +96,15 @@ def main():
         help="Compare the full historical editions (computationally costly)",
     )
     parser.add_argument("--segmentation", choices=("line", "paragraph", "table"), default="line")
+    parser.add_argument("--adaptive", action="store_true", help="Enable fragment matching")
     parser.add_argument("--profile", action="store_true", help="One JSON record per case")
     args = parser.parse_args()
     if args.full_books:
-        benchmark_full_books(args.segmentation, args.profile)
+        benchmark_full_books(args.segmentation, args.profile, args.adaptive)
         return
     if args.profile:
         for name, paths, mode in cases():
-            print(json.dumps(dict(case=name, **profile([read_text(p) for p in paths], args.segmentation, mode))))
+            print(json.dumps(dict(case=name, **profile([read_text(p) for p in paths], args.segmentation, mode, args.adaptive))))
         return
     print("case,clusters,text_and_structural_decisions,presence,moves,rejected_links,review_passages,weak_pairs,pairwise_s,reconcile_s,total_s")
     for name, paths, mode in cases():
@@ -101,7 +113,7 @@ def main():
         for _ in range(3):
             timings = {}
             start = perf_counter()
-            model = compare(*texts, cluster_similarity_mode=mode, segmentation=args.segmentation, timings=timings)
+            model = compare(*texts, cluster_similarity_mode=mode, segmentation=args.segmentation, adaptive=args.adaptive, timings=timings)
             measurements.append((timings["pairwise"], timings["reconciliation"], perf_counter() - start))
         weak = sum(note.startswith("Mean accepted weak pair") for p in model["passages"] for note in p["review"])
         review = {p["pid"] for p in model["passages"] if p["review"]}
