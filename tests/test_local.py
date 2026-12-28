@@ -45,3 +45,11 @@ def test_script_hints_cannot_overwrite_or_cross():
     hints["anchors"].append([[3,3],[2,2]])
     with pytest.raises(ValueError,match="conflicting"):
         seeded([region],["a","b"],hints)
+
+
+def test_context_configuration():
+    data = dict(version=1,passes=[],context={"long":80})
+    assert config(data) == ([],{"short":48,"long":80})
+    for invalid in ({"short":120},{"extra":1},{"long":True}):
+        with pytest.raises(ValueError):
+            config(dict(data,context=invalid))

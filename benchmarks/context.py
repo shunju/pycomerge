@@ -4,7 +4,7 @@ from collections import defaultdict
 from modules.model import read_parts
 
 
-def proposals(model, *, short=48, long=120):
+def proposals(model, *, short, long):
     rows = {p["pid"]:p for p in model["passages"]}
     def reading(pid,side):
         return read_parts(rows[pid]["parts"],lambda _:side).strip()

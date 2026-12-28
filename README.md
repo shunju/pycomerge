@@ -146,3 +146,8 @@ two complete unmatched paragraphs in the same available gap. Reused,
 crossing and stale anchors fail. The seeded score includes supplied links
 and is reported separately from the baseline. Keep hints independent of
 the answer key. No script is executed by the benchmark.
+
+Override these diagnostic lengths with an optional top-level
+`"context":{"short":48,"long":120}` in the configuration file.
+Both limits are positive integer character counts with short below long.
+The result records the effective limits.

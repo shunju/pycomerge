@@ -121,11 +121,11 @@ def main():
         if not args.full_books or args.segmentation != "paragraph" or args.adaptive or args.markdown_tables or args.profile:
             parser.error("--config requires --full-books --segmentation paragraph alone")
         try:
-            steps = config(json.loads(read_text(args.config)))
+            steps, limits = config(json.loads(read_text(args.config)))
             hints = json.loads(read_text(args.hints)) if args.hints else None
             if args.hints and hints is None:
                 raise ValueError("Expected a hint object")
-            print(json.dumps(run(full_books(), steps, hints)))
+            print(json.dumps(run(full_books(), steps, hints, limits=limits)))
         except (ValueError, OSError) as exc:
             parser.error(str(exc))
         return

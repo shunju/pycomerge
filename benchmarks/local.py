@@ -10,6 +10,8 @@ from modules.comparison import compare
 from modules.matching import Settings, PHYSICAL_LINES
 from modules.model import read_text, reconstruct, digest
 
+CONTEXT = {"short":48, "long":120}
+
 
 @dataclass(frozen=True)
 class Retry:
@@ -26,12 +28,18 @@ class Retry:
 
 
 def config(data):
-    if (not isinstance(data, dict) or set(data) != {"version", "passes"}
-            or type(data["version"]) is not int or data["version"] != 1
-            or not isinstance(data["passes"], list)):
+    if (not isinstance(data, dict) or set(data) - {"version", "passes","context"}
+            or type(data.get("version")) is not int or data["version"] != 1
+            or not isinstance(data.get("passes"), list)):
         raise ValueError("Expected version 1 and passes")
     try:
-        return [Retry(**item) for item in data["passes"]]
+        context = data.get("context", {})
+        if not isinstance(context,dict) or set(context) - {"short","long"}:
+            raise ValueError("Expected short and long context limits")
+        limits = {**CONTEXT, **context}
+        if not all(type(v) is int for v in limits.values()) or not 0 < limits["short"] < limits["long"]:
+            raise ValueError("Expected positive context limits with short < long")
+        return [Retry(**item) for item in data["passes"]], limits
     except TypeError as exc:
         raise ValueError(f"Invalid pass: {exc}") from exc
 
@@ -124,7 +132,7 @@ def retry(lines, regions, step):
     return remaining, proposed
 
 
-def run(texts, steps, hints=None):
+def run(texts, steps, hints=None, *, limits=None):
     start = perf_counter()
     model = compare(*texts, segmentation="paragraph")
     if any(reconstruct(model,s) != t for s,t in zip("AB", texts)):
@@ -135,12 +143,14 @@ def run(texts, steps, hints=None):
     key = json.loads(read_text(Path(__file__).with_name("book-key.json")))
     result = dict(version=1, sources=list(map(digest,texts)), passes=list(map(asdict,steps)),
                   baseline=assess(pairs,key), baseline_seconds=perf_counter()-start, runs=[])
-    alternatives = list(proposals(model))
+    if limits is None:
+        limits = CONTEXT
+    alternatives = list(proposals(model, **limits))
     # Replace incident edges in a diagnostic copy only.
     touched = {s:{tuple(p[s]) for p in alternatives} for s in "AB"}
     revised = [(a,b) for a,b in pairs if tuple(a) not in touched["A"] and tuple(b) not in touched["B"]]
     revised.extend((p["A"],p["B"]) for p in alternatives)
-    result["context"] = dict(candidates=alternatives, scores=assess(revised,key))
+    result["context"] = dict(limits=limits, candidates=alternatives, scores=assess(revised,key))
     if hints is not None:
         regions = seeded(regions, result["sources"], hints)
         pairs.extend((a,b) for a,b in hints["anchors"])
