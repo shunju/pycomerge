@@ -292,3 +292,8 @@ provisional text, pending items and any resolved proposals awaiting approval.
 Keep this file private. Use only the affected excerpts for follow-up.
 A malformed envelope or invalid quotation can fail before a report is
 available. Always check exit status before using existing files.
+
+Adaptive segmentation can split the same paragraph more than once.
+Inspect both sides of each join. Changed outer wording is allowed when
+distinct internal phrases still support every fragment. Short readings,
+repeated phrases and contradictory boundaries can leave passages unsplit.

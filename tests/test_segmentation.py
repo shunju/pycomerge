@@ -124,3 +124,19 @@ def test_review_stays_with_fragment_and_accepts_prior_layout():
                     parse_compact(bad)
         else:
             assert "\n\n"+note in encoded
+
+
+@pytest.mark.parametrize("mode", ["line","paragraph"])
+def test_two_interruptions_edited_ends(mode):
+    from .helpers import roundtrip
+    parts = ["The first long reading describes a stream near the dam.",
+             "At station two the observer found a very different result.",
+             "The final observation recorded the temperature as 23 °C."]
+    a = " ".join(parts)
+    b = "\r\n\r\n".join(["A"+parts[0][3:], "Page 1", parts[1], "Fig. 2", parts[2].replace("23","24")])
+    m = roundtrip(a,b,segmentation=mode,adaptive=True)
+    assert len(m["spans"]["A"]) == 3
+    assert [p["lines"]["B"][0] for p in m["passages"] if p["lines"]["A"]] == [1,5,9]
+    m["spans"]["A"].popitem()
+    with pytest.raises(ValueError,match="character spans"):
+        validate_model(m)

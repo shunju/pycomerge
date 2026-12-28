@@ -335,13 +335,16 @@ eligibility, reported lexical weights, similarity or ambiguity diagnostics.
 
 ### Interrupted paragraphs
 
-Before generating candidates, optional boundaries.py searches for two
-flanks of at least 40 normalized characters separated by 1–8 segments
-in a different source. Require matching outer 16-character anchors, a
-unique 20-character continuation and at least .90 similarity on both
-sides. Split only a single unambiguous supported word boundary per
-segment, leaving inter-word whitespace on the left. The lexical cutoffs
-still apply. This conservative heuristic can miss edited starts and ends.
+Before candidate generation, optional boundaries.py indexes unique runs
+of four words in eligible prose. An interrupted witness must provide an
+ordered chain of long readings separated by 1–8 segments. Internal anchors
+predict word boundaries. Sentence punctuation offers competing cuts.
+Require a unique best score at each cut and at least .90 normalized
+Levenshtein similarity for every flank against a reading of 40 or more
+characters. Reject conflicting proposals. BoundaryPolicy collects these
+experimental defaults. The greedy search can miss a globally better cut.
+Preserve whitespace on the left and derive physical ranges from raw text.
+This remains a pre-pass and can miss repeated or heavily edited prose.
 
 ### Markdown row matching
 
