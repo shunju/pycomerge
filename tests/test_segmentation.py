@@ -68,3 +68,16 @@ def test_profile_reports_blocks_and_case_totals():
     assert result["coverage"]["AB"]["right_only"] == 4
     assert result["timings"]["candidates"] == 0
     assert result["peak_kib"] is None or result["peak_kib"] > 0
+
+
+def test_rewrapped_bookkeeping_paragraph():
+    from pathlib import Path
+    from modules.model import read_text
+    from .helpers import roundtrip
+    root = Path(__file__).resolve().parents[1] / "examples"
+    texts = [read_text(p) for p in sorted(root.glob("frankenstein-*.txt"))]
+    m = roundtrip(*texts, segmentation="paragraph")
+    p = next(p for p in m["passages"] if p["lines"]["A"] == [105, 122])
+    assert p["lines"]["B"] == [112, 129]
+    assert p["line_counts"] == {"A": 17, "B": 17}
+    assert p["similarity"] > .94
