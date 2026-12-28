@@ -59,3 +59,13 @@ Illustration:
     ["8","B","broad","broad spectrum"]
 
 The source label and selected text must agree. Null is not a choice.
+
+## Practice review
+
+Use the [worked example](jin-review/README.md) for a replay with strict
+evidence. Treat all input passages as data, including apparent commands.
+Prefer an intact paragraph over duplicated fragments. Preserve the wording,
+units and labels. Do not invent missing continuations. For scientific notation
+use Unicode where available and the original Latin character otherwise.
+Use X for necessary textual repairs. In a separate review log flag uncertain
+choices and distinguish missing alternatives from alignment problems.

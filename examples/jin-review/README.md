@@ -1,0 +1,40 @@
+# Mock review of the Jin excerpt
+
+These are simulated editorial choices based on the four supplied readings.
+No live model or publication check was used. The edited transcription
+retains the shared attribution preamble. See [source and CC BY 4.0
+terms](../SOURCES.md#jin2023). Keep the credit with derivatives.
+
+From the repository root, run the following with each mode.
+
+```sh
+mode=line  # then repeat with mode=paragraph
+python pycomerge.py compare examples/Jin2023-{gemma,granite,ornith,quark}.txt --segmentation "$mode" -o comparison.txt
+python pycomerge.py merge comparison.txt "examples/jin-review/$mode.json" --allow-custom --context-required -o result.md --warnings warnings.json
+cmp result.md examples/jin-review/merged.md
+```
+
+Use Bash for brace expansion. The two comparisons have independent
+fingerprints and decisions. Both retain the title, authors, affiliations,
+supplement note, abstract and introduction. Omit journal furniture,
+conversion tags, instructions embedded in the OCR and repeated text.
+The three absent front-matter passages suppress five internal decisions.
+
+## Review queue
+
+IDs are line / paragraph. Revisit these choices before publication.
+
+| IDs | Provisional judgement | Cause |
+| --- | --- | --- |
+| 6, 9, 51–53 / 6, 9, 45 | Omit publication dates and citation furniture. Retain the DOI in the supplement note. | Scope |
+| 19, 24 / 19, 24 | Keep Gemma's superscript affiliations and escape literal correspondence stars. Check Heine's affiliations, since other readings suggest bc. | X for Markdown escaping. The first star is shared, so the escape goes in the adjacent change. |
+| 28 / 27 | Use Ornith's Theoretische rather than Theoretisch. | Language judgement |
+| 31, 36, 41 / 30, 33, 35 | Separate affiliations and note with blank lines. | Paragraph mode requires three extra X edits because spacing and labels are coupled. |
+| 47–49 / 41–43 | Use plain Cs as supplied. The shared s cannot be changed to ₛ by these decisions. | Common-text limitation. Review separately if subscript typography is essential. |
+| 67 / 59 | Read the orbital as yz. Avoid substituting Greek gamma for Latin y. | X because no plain yz alternative is available. |
+| 56, 79–80 / 48, 72–73 | Keep the continuous introduction once and suppress Granite's unmatched halves. | Alignment workaround. The correspondence remains missing. |
+| 85 / 78 | Use Quark's placement after authors. | Editorial order |
+
+The warnings files record all custom substitutions. No unresolved ID was
+filled by a default. See the review queue for the rationale. Quoted context
+is evidence of location only. Regenerate and review decisions after realignment.

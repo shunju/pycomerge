@@ -67,3 +67,7 @@ for corresponding readings. The input headers record the source and reuse terms.
 - **Quark** ([Jin2023](Jin2023-quark.txt), [NIST](nist-quark.txt)). [FirstPrinciplesLabs Quark](https://huggingface.co/shunju26/quark-Q4_K_M-GGUF/resolve/main/quark-q4_k_m.gguf), downloaded 2026-12-23.
   SHA-256 `f6bd649f973853f9c0a9993e7e39e47d19d981c41ef36f846e7217faeac77a32`.
   Model inputs: Extracted Markdown and OCR text.
+
+The [mock Jin review](jin-review/README.md) combines the four Jin2023
+transcriptions under the same CC BY 4.0 attribution above. It changes
+formatting, paragraph order and selected readings, and removes OCR debris.

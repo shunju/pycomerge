@@ -90,3 +90,21 @@ def test_strict_whole_passage_deletion():
     for quote in ("unique", "", "invented"):
         with pytest.raises(ValueError, match="context"):
             merge(m, [["1", "B", "", quote]], context_required=True)
+
+
+@pytest.mark.parametrize("mode", ["line", "paragraph"])
+def test_mock_review(mode):
+    import json
+    from pathlib import Path
+    from modules.compact_format import compact, parse_compact
+    from modules.model import read_text
+    root = Path(__file__).resolve().parents[1] / "examples"
+    paths = sorted(root.glob("Jin2023-*.txt"))
+    m = compare(*map(read_text, paths), segmentation=mode)
+    m["source_names"] = dict(zip("ABCD", (p.name for p in paths)))
+    review = root / "jin-review"
+    records = json.loads(read_text(review / f"{mode}.json"))
+    result, warnings = merge(parse_compact(compact(m)), records,
+                             allow_custom=True, context_required=True)
+    assert result == read_text(review / "merged.md")
+    assert warnings == json.loads(read_text(review / f"{mode}-warnings.json"))

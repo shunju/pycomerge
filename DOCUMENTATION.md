@@ -244,3 +244,5 @@ options as for line mode. The default `--segmentation line` preserves row-level
 matching. Paragraphs can recover hard-wrapped prose but may combine whole
 tables or entire files without blank lines. Group limits and penalties apply
 to segments. Recreate decisions when the comparison changes.
+
+See the [four-source mock review](examples/jin-review/README.md) for complete decisions, custom substitutions and review notes.
