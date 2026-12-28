@@ -1,5 +1,6 @@
 [
   "Custom change 19: A=',ᵃᵇᶜ', B=' ', C=' ', D=' ', X=',ᵇᶜ\\\\'",
   "Custom change 24: A='*', B='</sup>', C='', D='*', X='\\\\*'",
-  "Custom change 77: A='ᵧ𝓏', B='<sub>yz', C='_yz', D='_yz', X='yz'"
+  "Custom change 77: A='ᵧ𝓏', B='<sub>yz', C='_yz', D='_yz', X='yz'",
+  "Literal correction at 2104: '_s' to 'ₛ'"
 ]

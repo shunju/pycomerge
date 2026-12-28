@@ -69,3 +69,29 @@ units and labels. Do not invent missing continuations. For scientific notation
 use Unicode where available and the original Latin character otherwise.
 Use X for necessary textual repairs. In a separate review log flag uncertain
 choices and distinguish missing alternatives from alignment problems.
+
+## Optional single-response review protocol
+
+When the caller supplies a fingerprint and enables editorial review, return
+one object with that fingerprint and the complete decisions array as above.
+Add arrays named `corrections` and `objections`. Use [] when empty.
+Inspect the supplied page or crop when available. Transcribe the evidence,
+including inequalities, units and row labels. Never claim to see an image
+you were not given. Flag disagreement between the page and your reading.
+
+* All readings can share a mistake. For authorised corrections beyond a
+  change ID, quote the exact text that your ordinary choices will produce.
+  Example `{"scope":"P015","find":"C_s symmetry","replace":"Cₛ symmetry","evidence":"Unicode subscript requested"}`.
+  Include enough context to occur once. For a join use a list of adjacent
+  retained IDs in output order. Each search sees the same uncorrected
+  merge. Quote unchanged context freely, keeping actual edits disjoint.
+* Challenge a pairing even if the strings agree. For example, identical
+  numbers may be from incompatible tables. Return
+  `{"passage":"P018","quotes":{"A":"Intake 3","C":"Outlet 3"},"reason":"Different sampling sites"}`.
+  Quote only text actually present in each named reading of that passage.
+  A matching chapter number followed by unrelated events is another
+  reason to challenge. Give provisional choices even for held passages.
+  For uncertainty about the reading itself, explain what is illegible
+  in the reason. Never force a correction to hide a bad alignment.
+* A held merge needs review. If asked once for repairs, use the supplied
+  excerpts and evidence. Leave unresolved issues flagged for a human.

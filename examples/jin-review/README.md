@@ -30,7 +30,7 @@ IDs are line / paragraph. These decisions incorporate editor feedback. The ESI s
 | 19, 24 / 19, 24 | Use superscripts, correct Heine to ᵇᶜ and escape the literal correspondence stars. | X for Markdown escaping. The first star is shared, so the escape goes in the adjacent change. |
 | 28 / 27 | Adopt Theoretische as a deliberate correction of a typo. | The editor confirms that Theoretisch is faithful to the original. Do not penalise that transcription. |
 | 31, 36, 41 / 30, 33, 35 | Separate affiliations with single newlines. Keep a blank line before the ESI note for now. | Only the ESI break needs an extra X in paragraph mode. |
-| 47–49 / 41–43 | Select Gemma’s underscore between C and s and omit the dollar signs. | C_s preserves the distinction. The shared s cannot be replaced with ₛ at a variant ID. |
+| 47–49 / 41–43 | Select Gemma’s underscore between C and s and omit the dollar signs. | The shared s lies outside the variant. A literal correction in P015 or P010 then converts C_s symmetry to Cₛ symmetry. |
 | 67 / 59 | Read the orbital as yz. Avoid substituting Greek gamma for Latin y. | X because no plain yz alternative is available. |
 | 56, 79–80 / 48, 72–73 | Keep the continuous introduction once and suppress Granite's unmatched halves. | Alignment workaround. The correspondence remains missing. |
 | 85 / 78 | Use Quark's placement after authors. | Editorial order |

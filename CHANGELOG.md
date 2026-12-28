@@ -2,6 +2,7 @@
 
 ## Changes since 0.3.0
 
+- [Example] Correct shared notation in all four Jin decision replays.
 - [Feature] Review literal corrections and alignment objections during merge.
 - [Benchmark] Score bounded paragraph retries against annotated book ranges.
 - [Example] Group inputs by project and move generated files to examples/output.

@@ -1,5 +1,6 @@
 {
   "fingerprint": "30ab80d356926ab3c57282a7f7edb4c962d5651fb55c5a8040b440c40612e829",
+  "corrections": [{"scope": "P015", "find": "C_s symmetry", "replace": "Cₛ symmetry", "evidence": "Use Unicode subscript for the symmetry label"}],
   "decisions": [
     ["1", "A", "", "<think>\n\n"],
     ["2", "A", "", "</think>\n\n"],
