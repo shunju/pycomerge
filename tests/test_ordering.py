@@ -33,3 +33,23 @@ def test_mixed_precedence_cycle_warning():
     text,w=merge(m,records)
     assert sorted(text.splitlines())==sorted((a+b+c).splitlines())
     assert any("cycle" in x for x in w)
+
+
+def test_backbone_and_moves_against_exhaustive_subsequences():
+    from itertools import combinations, permutations
+    from modules.ordering import move_groups
+    common = ("a", "b", "c", "d", "e")
+    for right in permutations(common):
+        orders = {"A": ["left", *common], "B": [*right, "right"]}
+        increasing = [seq for n in range(1, len(common)+1)
+                      for seq in combinations(common, n)
+                      if tuple(sorted(seq, key=right.index)) == seq]
+        for values in ((1, 1, 1, 1, 1), (1, 2, 5, 2, 1)):
+            weights = dict(zip(common, values))
+            expected = min(increasing, key=lambda seq: (-sum(map(weights.get, seq)), seq))
+            actual, demoted = stable_backbone(orders, weights, "AB")
+            assert tuple(actual) == expected and not demoted
+            inverted = {p for pair in combinations(common, 2)
+                        if right.index(pair[0]) > right.index(pair[1]) for p in pair}
+            groups = move_groups({"order": orders, "backbone": actual})
+            assert {p for g in groups for p in g} == inverted.difference(expected)
