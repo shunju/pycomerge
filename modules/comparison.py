@@ -1,6 +1,7 @@
 """Orchestrate n-way passage alignment, exact variants and presentation numbering."""
 from __future__ import annotations
 
+from time import perf_counter
 from collections import defaultdict
 from .matching import PHYSICAL_LINES, Settings, normalized, segment_text, group_text, physical_range
 from .clustering import cluster_sources, intervals, pair_scores, aggregate
@@ -14,6 +15,7 @@ def align_passages(texts, orientation, settings, mode, timings, segmentation):
     split={s:segment_text(t, segmentation) for s,t in texts.items()}
     segments={s:pair[1] for s,pair in split.items()}
     clusters,owner,links,rejected=cluster_sources(texts,segments,orientation,settings,mode,timings)
+    start = perf_counter()
     pid_by_cluster={c:f"P{i:03}" for i,c in enumerate(clusters,1)}
     ids=counter()
     prefix=diff_parts({s:split[s][0] for s in sides},sides,ids)
@@ -53,7 +55,10 @@ def align_passages(texts, orientation, settings, mode, timings, segmentation):
             "review":list(dict.fromkeys(notes)),"parts":parts})
         dependencies.extend({"passage":pid,"ids":list(pair)} for pair in markup_dependencies(parts,present))
     order={s:[p for _,p in sorted(v)] for s,v in orders.items()}
+    middle = perf_counter()
     backbone,demoted=stable_backbone(order,weights,orientation)
+    if timings is not None:
+        timings.update(passages=middle-start, backbone=perf_counter()-middle)
     bypid={p["pid"]:p for p in passages}
     for p in demoted:
         bypid[p]["review"].append("Order ambiguity: cyclic stable precedence; excluded from alignment anchors")
@@ -126,6 +131,7 @@ def compare(*inputs: str, settings: Settings=Settings(), presentation_order="aut
     model=align_passages(texts,orientation,settings,cluster_similarity_mode,timings,segmentation)
     if segmentation != "line":
         model["settings"]["segmentation"] = segmentation
+    start = perf_counter()
     groups=move_groups(model)
     scores=presentation_scores(model,groups)
     side=choose_presentation(model,scores,presentation_order,orientation)
@@ -150,6 +156,8 @@ def compare(*inputs: str, settings: Settings=Settings(), presentation_order="aut
     model.update(presentation_side=side,presentation_scores=scores)
     model["settings"].update(presentation_order=presentation_order,group_repeated=group_repeated,cluster_similarity_mode=cluster_similarity_mode)
     number_changes(model,group_repeated)
+    if timings is not None:
+        timings["presentation"] = perf_counter()-start
     for s,t in texts.items():
         assert reconstruct(model,s)==t
     return model

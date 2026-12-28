@@ -2,6 +2,7 @@
 
 ## Changes since 0.3.0
 
+- Report comparison stage timings and pairwise character coverage.
 - Compare blank-line-separated paragraphs with --segmentation paragraph.
 - Reject shared output paths and require opt-in to overwrite an input.
 - all commands: Write output files to temp. staging directory and replace atomically. Report output progress before and after file write.

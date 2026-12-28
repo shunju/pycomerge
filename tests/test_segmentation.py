@@ -16,3 +16,14 @@ def test_paragraph_physical_lines():
     assert [reconstruct(restored, s) for s in "AB"] == [a, b]
     with pytest.raises(ValueError, match="segmentation"):
         compare(a, b, segmentation="bad")
+
+
+def test_pair_coverage():
+    from benchmark import coverage
+    texts = ["long stable paragraph\nshort\n", "short\nlong stable paragraph\n", "short\n"]
+    stats = dict(coverage(compare(*texts)))
+    assert stats["AB"]["moved"] == 6
+    for pair, row in stats.items():
+        shared = sum(row[k] for k in ("backbone", "moved", "other"))
+        for side, key in zip(pair, ("left_only", "right_only")):
+            assert shared + row[key] == len(texts["ABC".index(side)])

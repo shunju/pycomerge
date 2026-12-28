@@ -78,3 +78,14 @@ dependency combinations remains to be verified.
 - [CHANGELOG.md](CHANGELOG.md) records changes and format compatibility by release.
 - [examples/SOURCES.md](examples/SOURCES.md) records the inputs, attribution, and reuse terms.
 - [examples/PROMPT_EXAMPLE.md](examples/PROMPT_EXAMPLE.md) illustrates a prompt for producing editorial decisions.
+
+Use `python benchmark.py --profile` for one JSON record per case. Add
+`--full-books` for the two editions or `--segmentation paragraph` for
+blank-line matching. Times are seconds. Generation and solver are contained
+in pairwise time. Total excludes diagnostics. Longest reports raw segment
+lengths. For each pair, exact Unicode characters in a minimum-edit alignment
+within corresponding passages count once in backbone, moved, or other
+(prefix and remaining passages). Left/right only include substitutions,
+whitespace and unpaired material. Each source length equals shared plus
+its own unmatched count. This measures coverage, not correctness. Repeated
+text can match the wrong occurrence. Compare against known correspondences.

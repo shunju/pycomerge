@@ -28,7 +28,7 @@ class Link:
 
 
 def pairwise_links(texts: dict[str, str], segments: dict[str, list[Segment]],
-                   orientation: list[str], settings: Settings) -> list[Link]:
+                   orientation: list[str], settings: Settings, timings=None) -> list[Link]:
     links = []
     for a, b in combinations(orientation, 2):
         sa, sb = segments[a], segments[b]
@@ -37,8 +37,14 @@ def pairwise_links(texts: dict[str, str], segments: dict[str, list[Segment]],
                                   len(normalized(seg.raw))) for i, seg in enumerate(sa)]
             candidates = []
         else:
+            start = perf_counter()
             candidates = generate_candidates(sa, sb, settings)
+            middle = perf_counter()
             selected = optimize_candidates(candidates, len(sa), len(sb))
+            if timings is not None:
+                timings["solver"] += perf_counter() - middle
+                timings["generation"] += middle - start
+                timings["candidates"] += len(candidates)
         for c in selected:
             notes = ambiguity_notes(c, candidates, settings.ambiguity_margin,
                                     {"a": sa, "b": sb})
@@ -110,7 +116,9 @@ def reconcile(segments: dict[str, list[Segment]], orientation: list[str],
 
 def cluster_sources(texts, segments, orientation, settings, mode, timings=None):
     start = perf_counter()
-    links = pairwise_links(texts, segments, orientation, settings)
+    if timings is not None:
+        timings.update(generation=0., solver=0., candidates=0)
+    links = pairwise_links(texts, segments, orientation, settings, timings)
     middle = perf_counter()
     clusters, owner, rejected = reconcile(segments, orientation, links, settings, mode)
     if timings is not None:
