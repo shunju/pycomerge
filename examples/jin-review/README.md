@@ -38,3 +38,20 @@ IDs are line / paragraph. Revisit these choices before publication.
 The warnings files record all custom substitutions. No unresolved ID was
 filled by a default. See the review queue for the rationale. Quoted context
 is evidence of location only. Regenerate and review decisions after realignment.
+
+## Repeating the review with fragments
+
+For each mode, add `--adaptive` to compare and use
+`examples/jin-review/adaptive-$mode.json` for merge. These new records
+produce the same merged bytes. The introductory paragraph now has two
+four-source matches. Both Granite pieces are available for inspection.
+The higher decision count reflects newly visible differences.
+
+| Line / paragraph IDs | Provisional judgement |
+| --- | --- |
+| 60–61 / 52–53 | Keep (>10) and (>77 K). Granite loses the first expression and reads 477. The other three support the inequalities. Check against an image before scientific reuse. |
+| 64 / 56 | Choose one space at the fragment boundary. Granite's blank line belongs to the interruption. |
+| 77 / 69 | Preserve plain yz as in the earlier review. |
+| 93 / 86 | Keep affiliations after authors, outside the two fragments. |
+
+Earlier decisions before the introductory paragraph retain their IDs.

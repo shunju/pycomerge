@@ -7,7 +7,7 @@
 - Add a four-reading water survey benchmark with known row identities.
 - Add experimental --adaptive matching with schema 4 character spans.
 - Resolve competing repeated passages using distinctive neighbours.
-- Add replayable Jin editorial decisions and a review log for both modes.
+- Replay Jin editorial decisions in both modes with and without fragments.
 - Accept the exact omitted reading as evidence for whole-passage deletion.
 - Avoid redundant inversion scans and chain copies for long comparisons.
 - Report comparison stage timings and pairwise character coverage.

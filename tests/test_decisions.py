@@ -92,7 +92,7 @@ def test_strict_whole_passage_deletion():
             merge(m, [["1", "B", "", quote]], context_required=True)
 
 
-@pytest.mark.parametrize("mode", ["line", "paragraph"])
+@pytest.mark.parametrize("mode", ["line", "paragraph", "adaptive-line", "adaptive-paragraph"])
 def test_mock_review(mode):
     import json
     from pathlib import Path
@@ -100,7 +100,8 @@ def test_mock_review(mode):
     from modules.model import read_text
     root = Path(__file__).resolve().parents[1] / "examples"
     paths = sorted(root.glob("Jin2023-*.txt"))
-    m = compare(*map(read_text, paths), segmentation=mode)
+    m = compare(*map(read_text, paths), segmentation=mode.removeprefix("adaptive-"),
+                adaptive=mode.startswith("adaptive-"))
     m["source_names"] = dict(zip("ABCD", (p.name for p in paths)))
     review = root / "jin-review"
     records = json.loads(read_text(review / f"{mode}.json"))
