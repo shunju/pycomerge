@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any, Iterator
 
 SCHEMA_VERSION = 3
+FRAGMENT_SCHEMA = 4
 SIDES = ("A", "B", "C", "D")
 
 
@@ -115,3 +116,45 @@ def character_spans(model):
             offset = end
             line += len(lines) - int(not raw.endswith(("\r", "\n")))
     return spans
+
+
+def _check_source_geometry(model, passages, side):
+    """Check that saved passages partition the reconstructed physical lines.
+
+    Reconstruction checks the source digest, which covers the text but
+    cannot detect incorrect range or line-count metadata. Derive those
+    boundaries from the restored source, including blank separators.
+    """
+    from .matching import segment_text
+    prefix, segments = segment_text(reconstruct(model, side))
+    choose = lambda _: side
+    if prefix != read_parts(model["prefix"], choose):
+        raise ValueError(f"Invalid leading whitespace for source {side}")
+    offset = 0
+    for pid in model["order"][side]:
+        passage = passages[pid]
+        end = offset + passage["line_counts"][side]
+        where = f"passage {pid}, source {side}"
+        if end > len(segments):
+            raise ValueError(f"Invalid meaningful-line count for {where}")
+        if passage["lines"][side] != [segments[offset].first, segments[end - 1].last]:
+            raise ValueError(f"Source range for {where} does not match reconstructed lines")
+        if read_parts(passage["parts"], choose) != "".join(seg.raw for seg in segments[offset:end]):
+            raise ValueError(f"Meaningful-line count for {where} does not match the passage text")
+        offset = end
+    if offset != len(segments):
+        raise ValueError(f"Passages do not cover all meaningful lines of source {side}")
+
+
+def validate_geometry(model, passages):
+    sides = source_labels(model)
+    if model["schema"] == FRAGMENT_SCHEMA:
+        spans = model.get("spans")
+        if spans != character_spans(model) or any(
+                type(x) is not int for row in spans.values() for span in row.values() for x in span):
+            raise ValueError("Invalid source character spans")
+    else:
+        if "spans" in model:
+            raise ValueError("Character spans require schema 4")
+        for s in sides:
+            _check_source_geometry(model, passages, s)

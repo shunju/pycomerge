@@ -188,7 +188,7 @@ def apply_decisions(model: dict, picks: dict[str, Decision], warnings: list[str]
     order, notes = merge_order(model, active, {cid: d.side for cid, d in picks.items()})
     warnings.extend(notes)
     for p, q in zip(order, order[1:]):
-        if model["schema"] == 4 and text[p][-1].isspace() and any(
+        if "spans" in model and text[p][-1].isspace() and any(
                 p in spans and q in spans and spans[p][1] == spans[q][0]
                 for spans in model["spans"].values()):
             continue

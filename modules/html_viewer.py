@@ -171,7 +171,7 @@ def render_html(model, *, javascript=True, columns=None):
             count=sum(pid in model["order"][t] for t in model["sources"]) if rec else sum(pid in o for o in orders.values())
             status="moved" if pid in moves else "only" if count==1 else "matched"
             meta=f"{pid} · lines {range_text(rec['lines'][s] if rec else None)}"
-            if rec and model.get("schema") == 4 and pid in model["spans"][s]:
+            if rec and "spans" in model and pid in model["spans"][s]:
                 start, end = model["spans"][s][pid]
                 meta += f" · chars [{start}, {end})"
             if pid in gates:

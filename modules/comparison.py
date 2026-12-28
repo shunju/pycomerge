@@ -6,7 +6,7 @@ from collections import defaultdict
 from .boundaries import split_interruptions
 from .matching import PHYSICAL_LINES, Settings, normalized, segment_text, group_text, physical_range
 from .clustering import cluster_sources, intervals, pair_scores, aggregate
-from .model import SCHEMA_VERSION, SIDES, counter, digest, part_lists, reconstruct
+from .model import SCHEMA_VERSION, FRAGMENT_SCHEMA, SIDES, counter, digest, part_lists, reconstruct
 from .textdiff import diff_parts, markup_dependencies
 from .ordering import stable_backbone, move_groups, presentation_scores, choose_presentation, display_order, group_location
 
@@ -173,7 +173,7 @@ def compare(*inputs: str, settings: Settings=Settings(), presentation_order="aut
     number_changes(model,group_repeated)
     if adaptive:
         from .model import character_spans
-        model["schema"] = 4
+        model["schema"] = FRAGMENT_SCHEMA
         model["spans"] = character_spans(model)
     if timings is not None:
         timings["presentation"] = perf_counter()-start

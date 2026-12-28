@@ -6,9 +6,9 @@ from math import isfinite
 from pathlib import Path
 import re
 
-from .matching import Settings, segment_text
-from .model import (SCHEMA_VERSION, presentation_source, read_parts, read_text,
-                    reconstruct, source_labels)
+from .matching import Settings
+from .model import (SCHEMA_VERSION, FRAGMENT_SCHEMA, presentation_source, read_text,
+                    validate_geometry, source_labels)
 
 FORMAT_NAME = "pycomerge"
 HEADER_PREFIX = f"{FORMAT_NAME} "
@@ -157,12 +157,12 @@ def _require_supported_schema(version):
     """Reject unsupported schemas with release guidance where available."""
     if type(version) is not int or version < 1:
         raise ValueError("Invalid comparison schema: expected a positive integer")
-    if version in (SCHEMA_VERSION, 4):
+    if version in (SCHEMA_VERSION, FRAGMENT_SCHEMA):
         return
-    if version > 4:
+    if version > FRAGMENT_SCHEMA:
         raise ValueError(
             f"Unsupported comparison schema {version}: this {FORMAT_NAME} supports schemas "
-            f"3 and 4. Upgrade {FORMAT_NAME} to read newer comparisons."
+            f"{SCHEMA_VERSION} and {FRAGMENT_SCHEMA}. Upgrade {FORMAT_NAME} to read newer comparisons."
         )
     if version in SCHEMA_RELEASES:
         first, latest = SCHEMA_RELEASES[version]
@@ -279,33 +279,6 @@ def _check_range(span, where):
             or any(type(value) is not int for value in span)
             or not 1 <= span[0] <= span[1]):
         raise ValueError(f"Invalid source range for {where}: expected two ordered positive integers")
-
-
-def _check_source_geometry(model, passages, side):
-    """Check that saved passages partition the reconstructed physical lines.
-
-    Reconstruction checks the source digest, which covers the text but
-    cannot detect incorrect range or line-count metadata. Derive those
-    boundaries from the restored source, including blank separators.
-    """
-    prefix, segments = segment_text(reconstruct(model, side))
-    choose = lambda _: side
-    if prefix != read_parts(model["prefix"], choose):
-        raise ValueError(f"Invalid leading whitespace for source {side}")
-    offset = 0
-    for pid in model["order"][side]:
-        passage = passages[pid]
-        end = offset + passage["line_counts"][side]
-        where = f"passage {pid}, source {side}"
-        if end > len(segments):
-            raise ValueError(f"Invalid meaningful-line count for {where}")
-        if passage["lines"][side] != [segments[offset].first, segments[end - 1].last]:
-            raise ValueError(f"Source range for {where} does not match reconstructed lines")
-        if read_parts(passage["parts"], choose) != "".join(seg.raw for seg in segments[offset:end]):
-            raise ValueError(f"Meaningful-line count for {where} does not match the passage text")
-        offset = end
-    if offset != len(segments):
-        raise ValueError(f"Passages do not cover all meaningful lines of source {side}")
 
 
 def _validate_model(model):
@@ -456,17 +429,7 @@ def _validate_model(model):
             raise ValueError("Invalid rejected-link sources or ranges")
         for side, span in zip(labels, ranges):
             _check_range(span, f"rejected link, source {side}")
-    if model["schema"] == 4:
-        from .model import character_spans
-        spans = model.get("spans")
-        if spans != character_spans(model) or any(
-                type(x) is not int for row in spans.values() for span in row.values() for x in span):
-            raise ValueError("Invalid source character spans")
-    else:
-        if "spans" in model:
-            raise ValueError("Character spans require schema 4")
-        for s in sides:
-            _check_source_geometry(model, passages, s)
+    validate_geometry(model, passages)
 
 
 def load_model(path):
