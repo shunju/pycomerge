@@ -106,7 +106,8 @@ python pycomerge.py merge comp.txt decisions.json --allow-custom \
 
 Context is a contiguous phrase from the selected local reading, covering
 the changed text and some surrounding characters if possible. For an empty
-reading it should straddle the deletion junction; for presence and moves,
+reading it should straddle the deletion junction. If the entire part list becomes empty,
+quote a complete nonempty alternative exactly instead. For presence and moves,
 use a nonempty substring of the selected displayed description. For X it
 must match the locally substituted reading in an available source.
 Invalid provided context warns by default; `--context-required` rejects

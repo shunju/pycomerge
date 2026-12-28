@@ -82,3 +82,11 @@ def test_markup_dependency_warning_uses_readings_not_labels():
     assert merge(m,[[i,"B",""],[j,"C",""]])==(b,[])
     out,w=merge(m,[[i,"A","_"],[j,"B",""]])
     assert out=="**_Research Article**\n" and any("Paired markup" in x for x in w)
+
+
+def test_strict_whole_passage_deletion():
+    m = compare("unique note\n", "")
+    assert merge(m, [["1", "B", "", "unique note\n"]], context_required=True) == ("", [])
+    for quote in ("unique", "", "invented"):
+        with pytest.raises(ValueError, match="context"):
+            merge(m, [["1", "B", "", quote]], context_required=True)

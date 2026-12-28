@@ -36,6 +36,7 @@ Use any additional evidence supplied separately to make editorial decisions.
   Never introduce new text while claiming to have selected an existing source.
 - If context is requested, include the selected reading plus surrounding text
   when possible. For an empty reading, quote across its deletion junction.
+  If nothing survives in the passage, quote the entire omitted alternative.
   For presence and move choices quote a nonempty substring of the description.
   For X use the locally corrected passage. The exact third field is mandatory
   independently of the context field.

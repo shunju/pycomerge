@@ -45,6 +45,9 @@ def evidence_valid(index: dict[str, list], cid: str, decision: Decision) -> bool
     if cid not in index:  # structural position
         return bool(context) and context in decision.text
     parts = index[cid]
+    if len(parts) == 1 and not decision.text:
+        # No surviving junction to quote when deleting an entire reading.
+        return bool(context) and any(context == parts[0].get(s) for s in SIDES)
     for side in (s for s in SIDES if all(isinstance(p,str) or isinstance(p.get(s),str) for p in parts)) if decision.side == "X" else (decision.side,):
         before, after = [], []
         target_seen = False

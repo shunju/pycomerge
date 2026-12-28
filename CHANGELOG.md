@@ -2,6 +2,7 @@
 
 ## Changes since 0.3.0
 
+- Accept the exact omitted reading as evidence for whole-passage deletion.
 - Avoid redundant inversion scans and chain copies for long comparisons.
 - Report comparison stage timings and pairwise character coverage.
 - Compare blank-line-separated paragraphs with --segmentation paragraph.
