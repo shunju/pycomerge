@@ -254,3 +254,12 @@ The two pieces around Granite's affiliations can then match distinct
 fragments of the other sources. Combine with either segmentation mode.
 This experimental switch always writes schema 4. Keep the corresponding
 reader and obtain fresh decisions. Inspect the fragment junctions before use.
+
+### Markdown tables
+
+Use `--segmentation table` to match line by line while keeping rows of
+confidently paired pipe tables together. Try `python water_report.py --export water`
+then `python pycomerge.py compare water/*.md --segmentation table -o survey.txt`.
+Matching uses a nearby Table caption and column names. Review ambiguous
+blocks, flipped columns, changed units and conversions to prose manually.
+The option preserves the source text and does not reconstruct missing cells.

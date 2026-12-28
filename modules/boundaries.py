@@ -13,7 +13,7 @@ def split_interruptions(segments):
     for side, rows in segments.items():
         for i, row in enumerate(rows):
             text = normalized(row.raw)
-            if len(text) >= 40:
+            if row.table is None and len(text) >= 40:
                 starts[text[:16]].append((side, i, text))
     result = {}
     for side, rows in segments.items():
@@ -21,13 +21,13 @@ def split_interruptions(segments):
         for row in rows:
             text = normalized(row.raw)
             cuts = set()
-            if len(text) >= 80:
+            if row.table is None and len(text) >= 80:
                 for other, i, left in starts[text[:16]]:
                     if other == side or len(left) > len(text)-30:
                         continue
                     for tail in segments[other][i+2:i+10]:
                         right = normalized(tail.raw)
-                        if len(right) < 40 or right[-16:] != text[-16:]:
+                        if tail.table is not None or len(right) < 40 or right[-16:] != text[-16:]:
                             continue
                         # Require a unique continuation, even in repetitive prose.
                         if text.count(right[:20]) != 1:

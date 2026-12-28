@@ -77,8 +77,8 @@ def main(argv: list[str] | None = None) -> int:
                                   "(default: %(default)s).")
     compare_cmd.add_argument("--adaptive", action="store_true",
                              help="Split interrupted passages at supported word boundaries (schema 4)")
-    compare_cmd.add_argument("--segmentation", choices=("line", "paragraph"), default="line",
-                             help="Start with nonblank lines or blank-line-separated paragraphs")
+    compare_cmd.add_argument("--segmentation", choices=("line", "paragraph", "table"), default="line",
+                             help="Match lines, blank-line paragraphs or captioned Markdown table rows")
     compare_cmd.add_argument("--group-repeated", action="store_true",
                              help="Allow one editorial decision for repeated text differences "
                                   "with the same alternatives and matching adjacent characters")

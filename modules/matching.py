@@ -46,6 +46,7 @@ class Segment:
     raw: str
     first: int  # 1-based inclusive physical line
     last: int
+    table: tuple | None = None
 
 
 @dataclass(frozen=True)
@@ -59,7 +60,7 @@ class Candidate:
 
 def segment_text(text: str, mode="line") -> tuple[str, list[Segment]]:
     """Attach blank lines to the preceding nonblank line; keep a leading prefix."""
-    if mode not in ("line", "paragraph"):
+    if mode not in ("line", "paragraph", "table"):
         raise ValueError(f"Unknown segmentation: {mode}")
     lines = PHYSICAL_LINES.findall(text)
     starts = [i for i, line in enumerate(lines) if line.strip()]
@@ -72,6 +73,9 @@ def segment_text(text: str, mode="line") -> tuple[str, list[Segment]]:
         Segment("".join(lines[i:j]), i + 1, j)
         for i, j in zip(starts, starts[1:] + [len(lines)])
     ]
+    if mode == "table":
+        from .tables import table_rows
+        segments = table_rows(segments)
     assert prefix + "".join(s.raw for s in segments) == text
     return prefix, segments
 
@@ -97,13 +101,21 @@ def generate_candidates(a: list[Segment], b: list[Segment], settings: Settings) 
     Every candidate competes globally. Weight rewards matching content instead
     of the number of lines; a small group penalty favours simple correspondences.
     """
-    ga = [(r, normalized(group_text(a, r))) for r in ranges(len(a), settings.max_group)]
-    gb = [(r, normalized(group_text(b, r))) for r in ranges(len(b), settings.max_group)]
+    def groups(rows):
+        for r in ranges(len(rows), settings.max_group):
+            if len(r) == 1 or all(rows[i].table is None for i in r):
+                yield r, normalized(group_text(rows, r))
+    ga, gb = list(groups(a)), list(groups(b))
+    paired = {s.table for s in a if s.table} & {s.table for s in b if s.table}
     candidates = []
     for ia, x in ga:
         for ib, y in gb:
             if len(ia) > 1 and len(ib) > 1 and (len(ia) != 2 or len(ib) != 2):
                 continue
+            if paired:
+                xkey, ykey = a[ia[0]].table, b[ib[0]].table
+                if xkey != ykey and (xkey in paired or ykey in paired):
+                    continue
             short, long = sorted((len(x), len(y)))
             if short / long < settings.min_similarity:
                 continue

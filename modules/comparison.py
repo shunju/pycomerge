@@ -41,6 +41,8 @@ def align_passages(texts, orientation, settings, mode, timings, segmentation, ad
         scores=pair_scores(spans,segments)
         score=aggregate(scores,mode)
         notes=[]
+        if any(segments[s][i].table == () for s in present for i in spans[s]):
+            notes.append("Table identity uncertain: check row correspondence")
         valid_links=accepted[cluster]
         for link in valid_links:
             notes.extend(link.notes)

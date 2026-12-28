@@ -84,7 +84,7 @@ def main():
         "--full-books", action="store_true",
         help="Compare the full historical editions (computationally costly)",
     )
-    parser.add_argument("--segmentation", choices=("line", "paragraph"), default="line")
+    parser.add_argument("--segmentation", choices=("line", "paragraph", "table"), default="line")
     parser.add_argument("--profile", action="store_true", help="One JSON record per case")
     args = parser.parse_args()
     if args.full_books:

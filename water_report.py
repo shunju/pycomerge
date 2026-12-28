@@ -123,7 +123,7 @@ def main():
         args.export.mkdir(parents=True, exist_ok=True)
         for s, (text, _) in data.items():
             (args.export/f"{s}.md").write_bytes(text.encode())
-    for mode in ("line", "paragraph"):
+    for mode in ("line", "paragraph", "table"):
         start = perf_counter()
         m = compare(*(t for t,_ in data.values()), segmentation=mode)
         elapsed = perf_counter()-start
