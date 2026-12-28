@@ -56,3 +56,20 @@ def test_rejects_nonfinite_matching_settings(setting, value):
     """Reject non-finite objectives and penalties at settings construction."""
     with pytest.raises(ValueError, match=setting + " must be a finite number"):
         Settings(**{setting: value})
+
+
+def test_closings_follow_unique_neighbours_despite_crossed_commas():
+    from modules.comparison import compare
+    closing = "Your affectionate brother"
+    north = ["The northern entrance is beside the old clock.", closing,
+             "A red lantern hangs above the eastern windows."]
+    south = ["The southern exit leads into the covered market.", closing + ",",
+             "A little bridge passes over the deep canal."]
+    a = "\n".join(north + south)
+    for remaining, expected in [(north + south, [(2, 2), (5, 5)]), (south, [(5, 2)])]:
+        b = "\n".join(closing if t.endswith(",") else t + "," if t == closing else t
+                      for t in remaining)
+        m = compare(a, b, settings=Settings(max_group=1))
+        assert [(p["lines"]["A"][0], p["lines"]["B"][0]) for p in m["passages"]
+                if p["lines"]["A"] and p["lines"]["B"]
+                and p["lines"]["A"][0] in (2, 5)] == expected

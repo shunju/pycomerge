@@ -324,3 +324,11 @@ For two readings every shared passage has positive weight. A shared
 passage outside the maximum-weight common subsequence must invert with
 an anchor, otherwise it could be inserted to increase the weight.
 This avoids building the inversion graph for two-source comparisons.
+
+### Context pass
+
+For competing 1:1 links only, unique exact singleton matches in the first
+solution provide contextual support at offsets ±1 and ±2 (weights 2 and 1).
+Repeat set packing once if supported. The maximum objective bonus is five
+or 30% of shorter length, whichever is less. It does not change candidate
+eligibility, reported lexical weights, similarity or ambiguity diagnostics.

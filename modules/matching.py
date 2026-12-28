@@ -1,6 +1,7 @@
 """Nonblank segmentation, candidate scoring and global set packing."""
 from __future__ import annotations
 
+from collections import Counter
 from dataclasses import dataclass
 from math import isfinite
 import re
@@ -143,7 +144,7 @@ def _solve_packing(candidates: list[Candidate], na: int, nb: int,
     return [c for c, selected in zip(candidates, result.x) if selected > 0.5]
 
 
-def optimize_candidates(candidates: list[Candidate], na: int, nb: int) -> list[Candidate]:
+def optimize_candidates(candidates: list[Candidate], na: int, nb: int, bonuses=None) -> list[Candidate]:
     """Maximum-weight packing, secondarily preferring positional proximity.
 
     Each meaningful line can be used at most once. Primary scores are rounded
@@ -154,6 +155,8 @@ def optimize_candidates(candidates: list[Candidate], na: int, nb: int) -> list[C
     if not candidates:
         return []
     weights = np.array([round(c.weight * 1000) for c in candidates], dtype=float)
+    if bonuses:
+        weights += np.array([round(bonuses.get(c, 0) * 1000) for c in candidates])
     proximity = np.array([
         1 - abs((c.a[0] + c.a[-1] + 1) / (2 * na) -
                 (c.b[0] + c.b[-1] + 1) / (2 * nb))
@@ -189,3 +192,29 @@ def ambiguity_notes(chosen: Candidate, candidates: list[Candidate], margin: floa
             notes.append(f"Alternative {other.upper()} {span}: "
                          f"similarity {best.similarity:.3f}, weight {best.weight:.2f}")
     return notes
+
+
+def contextual_matches(a, b, candidates, selected):
+    """Use unique exact first-pass neighbours to resolve competing singletons."""
+    singles = [c for c in candidates if len(c.a) == len(c.b) == 1]
+    left = Counter(c.a for c in singles)
+    right = Counter(c.b for c in singles)
+    contested = [c for c in singles if left[c.a] > 1 or right[c.b] > 1]
+    if not contested:
+        return selected
+    counts = [Counter(normalized(s.raw) for s in side) for side in (a, b)]
+    anchors = set()
+    for c in selected:
+        if c.similarity == 1 and len(c.a) == len(c.b) == 1:
+            text = normalized(a[c.a[0]].raw)
+            if all(count[text] == 1 for count in counts):
+                anchors.add((c.a[0], c.b[0]))
+    bonuses = {}
+    for c in contested:
+        support = sum(3 - abs(d) for d in (-2, -1, 1, 2)
+                      if (c.a[0]+d, c.b[0]+d) in anchors)
+        if support:
+            bonuses[c] = min(5, .30 * c.length) * support / 6
+    if not bonuses:
+        return selected
+    return optimize_candidates(candidates, len(a), len(b), bonuses)

@@ -7,7 +7,7 @@ from time import perf_counter
 from rapidfuzz.distance import Levenshtein
 
 from .matching import (
-    Candidate, Settings, Segment, generate_candidates, optimize_candidates,
+    Candidate, contextual_matches, Settings, Segment, generate_candidates, optimize_candidates,
     normalized, group_text, physical_range, ambiguity_notes,
 )
 
@@ -41,6 +41,7 @@ def pairwise_links(texts: dict[str, str], segments: dict[str, list[Segment]],
             candidates = generate_candidates(sa, sb, settings)
             middle = perf_counter()
             selected = optimize_candidates(candidates, len(sa), len(sb))
+            selected = contextual_matches(sa, sb, candidates, selected)
             if timings is not None:
                 timings["solver"] += perf_counter() - middle
                 timings["generation"] += middle - start
